@@ -18,11 +18,22 @@ export function arrive(home: boolean) {
   if (!dest || !outline) return;
   const to = dest.getBoundingClientRect();
   if (!to.width) return;
+  const opener = document.activeElement;
   let frame = 0;
   const finish = () => {
+    if (outline.hidden) return;
     cancelAnimationFrame(frame);
     outline.hidden = true;
     if (wordpad) wordpad.style.visibility = '';
+    // The route tries to focus the reader while the caption is travelling.
+    // A hidden window cannot take focus. Complete that handoff on reveal
+    // only if the user has not already moved to another control.
+    if (
+      !home &&
+      (document.activeElement === document.body || document.activeElement === opener) &&
+      !document.querySelector('dialog[open]')
+    )
+      wordpad?.querySelector<HTMLElement>('.w98-document-scroll')?.focus({ preventScroll: true });
   };
   animation(finish);
   if (wordpad) wordpad.style.visibility = 'hidden';

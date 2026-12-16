@@ -1,8 +1,17 @@
+import { journey } from '../edition/journey';
 // The viewport belongs to the current world. Offsets inside a line of text
 // survive rewrapping much better than scroll percentages across the document.
 export function viewport() {
+  if (document.documentElement.dataset.theme === 'bauhaus') {
+    const height = (q: string) => document.querySelector(q)?.getBoundingClientRect().height ?? 0;
+    return { pane: null, top: height('.site-header') + height('#receipt'), y: window.scrollY };
+  }
   const win = document.documentElement.dataset.theme === 'windows-98';
-  const pane = win ? document.querySelector<HTMLElement>('.w98-document-scroll') : null;
+  const pane = win
+    ? document.querySelector<HTMLElement>(
+        '#win98-root.home .w98-folder-pane, #win98-root.reader .w98-document-scroll',
+      )
+    : null;
   const mast = document.querySelector<HTMLElement>('.masthead');
   const mastHeight = mast?.getBoundingClientRect().height ?? 0;
   const top = pane
@@ -70,22 +79,36 @@ export function capture() {
 export type Position = ReturnType<typeof capture>;
 export function restore(p?: Position, fragment = '') {
   const { top, y } = viewport();
+  // A deep landing compacts the title. Account for it synchronously
+  // before the browser can paint the destination under the title.
+  const align = (goal: number) => {
+    scrollToPoint(goal);
+    journey()?.updateReceipt();
+    const delta = viewport().top - top;
+    if (delta) scrollToPoint(goal - delta);
+  };
   if (!p && fragment) {
     const el = document.getElementById(fragment);
     if (el) {
-      scrollToPoint(y + el.getBoundingClientRect().top - top - 16);
+      align(
+        y +
+          el.getBoundingClientRect().top -
+          top -
+          (document.documentElement.dataset.theme === 'bauhaus' ? 24 : 16),
+      );
       return;
     }
   }
   if (!p?.y) {
     scrollToPoint(0);
+    journey()?.updateReceipt();
     return;
   }
   if (p.block) {
     const el = document.querySelector<HTMLElement>('[data-block="' + CSS.escape(p.block) + '"]');
     if (el?.getClientRects().length) {
       const rect = textRects(el, p.offset)?.rect || el.getBoundingClientRect();
-      scrollToPoint(y + rect.top - top - p.delta);
+      align(y + rect.top - top - p.delta);
       return;
     }
     return restore(undefined, p.heading);
@@ -107,7 +130,7 @@ export function focusAt(key: string) {
           k +
           '"],[href="' +
           k +
-          '"],[id="' +
+          '"]:not([data-focus]),[id="' +
           k +
           '"],[data-block="' +
           k +

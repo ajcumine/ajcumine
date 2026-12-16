@@ -2,8 +2,20 @@ import { useSyncExternalStore } from 'react';
 
 import type { NextRouter } from 'next/router';
 
+import { journey, feature } from '../edition/journey';
+import { mountWriting, writingRoute } from '../edition/writing';
+
 import { capture, focusAt, focusKey, restore, viewport, type Position } from './position';
-import { defaults, resolveWorld, simple, windows, type Settings, type World } from './registry';
+import {
+  bauhaus,
+  connected,
+  defaults,
+  resolveWorld,
+  simple,
+  windows,
+  type Settings,
+  type World,
+} from './registry';
 
 type Entry = {
   id: string;
@@ -38,6 +50,7 @@ const base: State = {
   memory: false,
 };
 let current = base;
+let writing: ReturnType<typeof mountWriting> | undefined;
 const listeners = new Set<() => void>();
 const subscribe = (fn: () => void) => {
   listeners.add(fn);
@@ -59,7 +72,10 @@ let path = '',
   lastFocus = '',
   cancelMotion = () => {},
   pendingFrame = 0;
+let clearMargin: (() => void) | undefined;
 export function interrupt() {
+  clearMargin?.();
+  journey()?.cancelSection();
   cancelAnimationFrame(pendingFrame);
   stopMotion();
 }
@@ -72,11 +88,13 @@ export function animation(stop: () => void) {
   cancelMotion = stop;
 }
 function settle(position?: Position, fragment = '') {
+  clearMargin?.();
   restore(position, fragment);
   // Next scrolls to the URL's heading again after routeChangeComplete and
   // on a timer. During history restoration align that scroll with the saved
   // line, even if the reader stopped halfway through a chapter movement.
-  const target = position && fragment && document.getElementById(fragment);
+  const target =
+    (position || current.world === bauhaus) && fragment && document.getElementById(fragment);
   if (target) {
     const paneTop = viewport().pane?.getBoundingClientRect().top || 0;
     const margin = target.getBoundingClientRect().top - paneTop;
@@ -84,15 +102,26 @@ function settle(position?: Position, fragment = '') {
     // Keep the target rectangle positive in WebKit when the heading is
     // already above the reader's line.
     target.style.scrollMarginBottom = Math.max(0, -margin) + 'px';
-    setTimeout(() => {
+    // A query-bearing SSR route may trigger two asynchronous fragment
+    // scrolls, including one after hydration's second animation frame.
+    // This only adjusts the target margin. It never schedules a late scroll.
+    const release = () => {
+      clearTimeout(timer);
       target.style.scrollMarginTop = '';
       target.style.scrollMarginBottom = '';
-    }, 0);
+      clearMargin = undefined;
+    };
+    const timer = window.setTimeout(release, 500);
+    clearMargin = release;
   }
   cancelAnimationFrame(pendingFrame);
   pendingFrame = requestAnimationFrame(() => {
     restore(position, fragment);
-    if (location.hash) pendingFrame = requestAnimationFrame(() => restore(position, fragment));
+    if (location.hash)
+      pendingFrame = requestAnimationFrame(() => {
+        restore(position, fragment);
+        if (!history.state?.pair) store();
+      });
   });
 }
 export function reduced() {
@@ -143,6 +172,10 @@ export function forgetFocus() {
   lastFocus = '';
 }
 export function settings(change: Partial<Settings>) {
+  if (change.motion === false) {
+    writing?.stop();
+    journey()?.stop();
+  }
   const position = capture(),
     s = { ...current.settings, ...change };
   const { size, spacing, narrow, colours, font, points } = s;
@@ -200,7 +233,9 @@ function clean(push: boolean) {
   else history.replaceState(state, '', url);
 }
 export function switchTo(world: World) {
+  writing?.stop();
   interrupt();
+  journey()?.stop();
   if (world === current.world) {
     preference(true);
     return;
@@ -210,7 +245,7 @@ export function switchTo(world: World) {
   store(snapshot(position, focus));
   clean(true);
   const ok = write('site-theme', world);
-  const name = world === simple ? 'Side by side' : 'Windows 98';
+  const name = world === bauhaus ? 'Bauhaus' : world === simple ? 'Side by side' : 'Windows 98';
   apply({
     id: uid(),
     world,
@@ -219,6 +254,7 @@ export function switchTo(world: World) {
     override: false,
     message: name + (ok ? ' selected.' : ' selected for this visit. Saving is unavailable.'),
   });
+  journey()?.route(world === bauhaus, '', page(), false);
   settle(position);
   focusAt(focus === 'invite' ? 'themes' : focus);
   store(snapshot(capture(), focusKey()));
@@ -238,6 +274,10 @@ let reopening = '';
 export function reopen(href: string) {
   reopening = href;
 }
+// Explorer folders share the homepage URL but have independent scroll panes.
+function positionKey(world: World) {
+  return path === '/' && world === windows ? 'explorer:' + current.folder : path;
+}
 function updatePath(next: string) {
   path = next;
   const isDoc = path !== '/';
@@ -245,8 +285,7 @@ function updatePath(next: string) {
   const inLife = /^\/(projects|walkthroughs)/.test(path);
   const folder = inLife
     ? '/life'
-    : path.startsWith('/blog/') &&
-        (current.folder === '/work' || path !== '/blog/designing-a-bug-process')
+    : path.startsWith('/blog/') && current.folder !== '/'
       ? '/work'
       : current.folder;
   return { open, folder, selected: isDoc ? path : current.selected };
@@ -254,11 +293,19 @@ function updatePath(next: string) {
 function enter(entry?: Entry, first = false) {
   const toc = document.querySelector<HTMLDetailsElement>('.toc details');
   if (toc && matchMedia('(min-width:58.1rem)').matches) toc.open = true;
+  const from = path,
+    previous = current.world;
   const route = updatePath(page());
   const query = new URLSearchParams(location.search);
   const override = query.has('world');
-  const world = override ? resolveWorld(query.get('world'), [simple, windows]) : current.world;
-  const position = entry?.position ?? (reopening === path ? positions.get(path) : undefined);
+  const world = override ? resolveWorld(query.get('world'), connected) : current.world;
+  const returningHome =
+    path === '/' &&
+    previous === world &&
+    ((world === bauhaus && writingRoute(from, path)) || (world === windows && from !== '/'));
+  const position =
+    entry?.position ??
+    (reopening === path || returningHome ? positions.get(positionKey(world)) : undefined);
   reopening = '';
   apply({
     ...route,
@@ -268,7 +315,43 @@ function enter(entry?: Entry, first = false) {
     ...entry,
     message: '',
   });
-  settle(position, location.hash.slice(1));
+
+  const fragment = location.hash.slice(1);
+  const edition = current.world === bauhaus;
+  const through = edition && previous === bauhaus && !first;
+  // Preserve the source line on a history return. Chapter-to-chapter
+  // history uses the same easing as a direct selection.
+  if (
+    through &&
+    from === path &&
+    (fragment || path.startsWith('/blog/')) &&
+    entry &&
+    journey()?.goSection(fragment || 'article-slot', position?.y)
+  )
+    return;
+  if (
+    // Deep history entries already have a reading position. Replaying
+    // the opening and then jumping to their paragraph would show two endpoints.
+    journey()?.route(
+      edition,
+      from,
+      path,
+      through && !(path === feature && (position?.y || fragment)),
+      (fallback) => {
+        if (position || fragment) settle(position, fragment);
+        // Restore the opener only after the travelling sheet has settled
+        // and the destination is no longer inert.
+        if (fallback) {
+          if (entry?.focus && path === '/') focusAt(entry.focus);
+          else fallback.focus({ preventScroll: true });
+        }
+        store();
+      },
+    )
+  ) {
+    if (journey()?.busy()) store(snapshot(position ?? { y: 0, heading: '' }, entry?.focus));
+    return;
+  }
   // Late fonts or router fragment scrolling can change a direct landing.
   // Corrections are one-shot, and stop on the first user input.
   if (first && location.hash) {
@@ -284,14 +367,23 @@ function enter(entry?: Entry, first = false) {
       once: true,
     });
   }
+  settle(position, fragment);
   if (!first)
     focusAt(entry?.focus || (path === '/' && current.world === windows ? current.selected : ''));
   store(snapshot(position ?? capture(), entry?.focus));
+  if (through) writing?.arrive(from, path, entry?.focus || '', current.id, !!entry);
+  else writing?.stop();
 }
 export function start(router: NextRouter) {
   const boot = (
     window as Window & {
-      pairBoot?: { theme: World; prefs: Settings; saved: string | null; override: boolean };
+      pairBoot?: {
+        entry?: Entry;
+        theme: World;
+        prefs: Settings;
+        saved: string | null;
+        override: boolean;
+      };
     }
   ).pairBoot;
   current = {
@@ -303,24 +395,30 @@ export function start(router: NextRouter) {
     override: !!boot?.override,
   };
   history.scrollRestoration = 'manual';
-  const initial = history.state?.pair;
+  // Next can replace the SSR entry before hydration. Restore the per-entry
+  // anchor captured by the head script, keeping the current preferences.
+  const initial =
+    history.state?.pair ?? (boot?.entry?.world === current.world ? boot.entry : undefined);
+  writing = mountWriting(() => current.world === bauhaus && !reduced());
   enter(initial, true);
   let popping: Entry | undefined;
+  let pendingPath = '';
   let timer = 0;
   const saveScroll = () => {
-    if (path !== page() || popping) return;
+    if (path !== page() || pendingPath || popping || journey()?.busy()) return;
     const entry = snapshot();
     clearTimeout(timer);
     timer = window.setTimeout(() => {
-      if (entry.id === current.id && history.state?.pair?.id === entry.id) store(entry);
+      if (entry.id === current.id && (!history.state?.pair || history.state.pair.id === entry.id))
+        store(entry);
     }, 100);
   };
   function leave() {
     interrupt();
-    if (path === page()) {
+    if (path === page() && !journey()?.busy()) {
       const entry = snapshot();
       store(entry);
-      if (entry.position) positions.set(path, entry.position);
+      if (entry.position) positions.set(positionKey(current.world), entry.position);
     }
     lastFocus = '';
   }
@@ -331,7 +429,10 @@ export function start(router: NextRouter) {
     lastFocus = '';
     const entry = event.state?.pair;
     popping = entry && (entries.get(entry.id) || entry);
-    if (popping && path === page()) {
+    // Back may arrive after Next has changed the URL but before its page
+    // has mounted. Let the router cancel that page, even if our last
+    // completed visit happens to share the destination pathname.
+    if (popping && path === page() && !pendingPath) {
       event.stopImmediatePropagation();
       document
         .querySelector('dialog[open]')
@@ -366,20 +467,70 @@ export function start(router: NextRouter) {
       history.pushState({ ...history.state, key: uid(), as }, '', as);
       apply({ id: uid() });
     }
+    if (journey()?.goSection(id)) {
+      store();
+      return;
+    }
     restore(undefined, id);
-    element.focus({ preventScroll: true });
+    (element instanceof HTMLDetailsElement ? element.querySelector('summary') : element)?.focus({
+      preventScroll: true,
+    });
     store();
   };
-  document.addEventListener('click', onFragment);
-  const begin = () => {
-    if (!popping) leave();
+  // A tapped link does not always receive focus in WebKit. Save the
+  // actual opener before the router snapshots the outgoing list.
+  const focusLink = (event: MouseEvent) => {
+    if (
+      current.world !== simple ||
+      event.button ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey ||
+      event.shiftKey
+    )
+      return;
+    if (event.target instanceof Element)
+      event.target
+        .closest<HTMLElement>('.covers a, .shelves a, [data-collection] .exp-content-link')
+        ?.focus({ preventScroll: true });
   };
-  const end = () => {
+  document.addEventListener('click', focusLink, true);
+  document.addEventListener('click', onFragment);
+  const routePath = (url: string) => new URL(url, location.href).pathname;
+  const begin = (url: string) => {
+    if (!popping) leave();
+    pendingPath = routePath(url);
+  };
+  const beforeCommit = (url: string) => {
+    writing?.leave(path, routePath(url), focusKey(), current.id);
+  };
+  const end = (url: string) => {
+    if (routePath(url) !== page()) return;
+    pendingPath = '';
     if (popping || path !== page()) enter(popping);
     else store();
     popping = undefined;
   };
-  const cancel = () => {
+  const cancel = (error: { cancelled?: boolean }, url: string) => {
+    const cancelled = routePath(url);
+    // A Back between the history write and the React commit can leave a
+    // cancellation on a cached Next route. Its next successful render then
+    // emits routeChangeError instead of routeChangeComplete. Only finish an
+    // actual new mount that agrees with both the request and the browser.
+    if (pendingPath === cancelled) {
+      if (
+        error?.cancelled &&
+        path !== cancelled &&
+        page() === cancelled &&
+        document.getElementById('reader')?.dataset.route === cancelled
+      ) {
+        end(url);
+        return;
+      }
+      writing?.stop();
+      pendingPath = '';
+    }
+    if (popping && cancelled !== page()) return;
     popping = undefined;
     reopening = '';
   };
@@ -401,6 +552,7 @@ export function start(router: NextRouter) {
       event.preventDefault();
     interrupt();
   };
+  router.events.on('beforeHistoryChange', beforeCommit);
   router.events.on('routeChangeStart', begin);
   router.events.on('routeChangeComplete', end);
   router.events.on('routeChangeError', cancel);
@@ -412,7 +564,11 @@ export function start(router: NextRouter) {
     clearTimeout(timer);
     interrupt();
     delete runtime.pairPop;
+    document.removeEventListener('click', focusLink, true);
     document.removeEventListener('click', onFragment);
+    writing?.dispose();
+    writing = undefined;
+    router.events.off('beforeHistoryChange', beforeCommit);
     router.events.off('routeChangeStart', begin);
     router.events.off('routeChangeComplete', end);
     router.events.off('routeChangeError', cancel);

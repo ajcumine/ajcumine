@@ -32,7 +32,7 @@ import { arrive, depart, moveWindow } from './windowMotion';
 const homeFolders = ['/work', '/life'];
 const title = (href: string) => getEntryForPath(href)?.title || 'Andy Cumine';
 const filename = (href: string) =>
-  (href === writingEntries[0]!.href ? 'Bug process' : title(href)) + '.rtf';
+  (href === '/blog/designing-a-bug-process' ? 'Bug process' : title(href)) + '.rtf';
 function Icon({ name, big = false }: { name: string; big?: boolean }) {
   const size = big ? 32 : 16;
   return (
@@ -206,7 +206,7 @@ export function Explorer({ home, show }: { home: boolean; show: Show }) {
       ? [...walkthroughEntries, ...projectEntries]
       : folder === '/work'
         ? [...writingEntries, getEntryForPath('/about')!]
-        : [writingEntries[0]!];
+        : writingEntries;
   const chosen = files.find((x) => x.href === selected) ?? files[0]!;
   function folderAction(href: string) {
     hide(false);
@@ -214,7 +214,9 @@ export function Explorer({ home, show }: { home: boolean; show: Show }) {
     if (!home) void router.push('/');
   }
   const open = () => {
-    depart(document.querySelector('.w98-file-row[aria-pressed=true]'));
+    const file = document.querySelector<HTMLElement>('.w98-file-row[aria-pressed=true]');
+    file?.focus({ preventScroll: true });
+    depart(file);
     void router.push(chosen.href);
   };
   return (
@@ -334,7 +336,7 @@ export function Explorer({ home, show }: { home: boolean; show: Show }) {
               </button>
             ))}
           </nav>
-          <div className="w98-folder-pane">
+          <div className="w98-folder-pane" data-collection={folder === '/' || undefined}>
             <div role="heading" aria-level={home ? 1 : 2} className="w98-folder-heading">
               {title(folder)}
             </div>
@@ -364,7 +366,7 @@ export function Explorer({ home, show }: { home: boolean; show: Show }) {
                     </button>
                   ))}
                 </div>
-                <h2 className="w98-folder-subheading">From the collection</h2>
+                <h2 className="w98-folder-subheading">All posts ({writingEntries.length})</h2>
               </>
             )}
             {files.map((file) => (
@@ -381,6 +383,7 @@ export function Explorer({ home, show }: { home: boolean; show: Show }) {
                     e.detail === 2 ||
                     (e.nativeEvent instanceof PointerEvent && e.nativeEvent.pointerType === 'touch')
                   ) {
+                    e.currentTarget.focus({ preventScroll: true });
                     depart(e.currentTarget);
                     void router.push(file.href);
                   }
@@ -390,7 +393,18 @@ export function Explorer({ home, show }: { home: boolean; show: Show }) {
                 <span className="w98-file-copy">
                   <span className="w98-file-name">{file.title}</span>
                   <span className="w98-file-detail">
-                    {file.writtenDate ? 'Rich Text Document' : file.description}
+                    {file.writtenDate ? (
+                      <time dateTime={file.writtenDate}>
+                        {new Date(file.writtenDate).toLocaleDateString('en-GB', {
+                          day: 'numeric',
+                          month: 'long',
+                          year: 'numeric',
+                          timeZone: 'UTC',
+                        })}
+                      </time>
+                    ) : (
+                      file.description
+                    )}
                   </span>
                 </span>
               </button>
@@ -405,6 +419,7 @@ export function Explorer({ home, show }: { home: boolean; show: Show }) {
         </div>
         <div className="w98-status">
           <span>
+            {folder === '/' && homeFolders.length + ' folders, '}
             {files.length} {files.length === 1 ? 'document' : 'documents'}
           </span>
           <span>My Computer</span>

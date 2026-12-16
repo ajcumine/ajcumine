@@ -53,7 +53,7 @@ export function Article({
   const title = content.match(/^# (.+)$/m)?.[1];
   const id = ids.values().next().value;
   const list = chapters(content);
-  const bug = path === '/blog/designing-a-bug-process';
+  const bug = id === 'designing-a-bug-process-that-closes-the-loop';
   const back = project ? '/projects' : path === '/about' ? '/' : '/blog';
   const label = project ? 'Projects' : back === '/' ? 'Home' : 'Writing';
   return (

@@ -43,6 +43,8 @@ export default class SiteDocument extends Document {
           <link rel="stylesheet" href="/pair/reference.css" />
           {/* eslint-disable-next-line @next/next/no-css-tags */}
           <link rel="stylesheet" href="/pair/connection.css" />
+          {/* eslint-disable-next-line @next/next/no-css-tags */}
+          <link rel="stylesheet" href="/pair/edition.css" />
           <link
             rel="preload"
             href="/fonts/dm-sans-latin-0.woff2"
