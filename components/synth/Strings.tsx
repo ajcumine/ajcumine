@@ -150,7 +150,15 @@ export function FieldNotes({ path, children }: React.PropsWithChildren<{ path: s
     <div className="wave-wrap wave-page">
       <aside className="wave-only" aria-hidden="true">
         <div className="still" />
-        <p>{project ? 'Project notes' : 'Field notes'}</p>
+        <p>
+          {project
+            ? 'Project notes'
+            : path.startsWith('/walkthroughs/')
+              ? 'Walkthrough'
+              : path === '/404'
+                ? 'Lost signal'
+                : 'Field notes'}
+        </p>
       </aside>
       <div className="wave-wrap wave-paper">
         {(writing || project) && (
@@ -163,7 +171,11 @@ export function FieldNotes({ path, children }: React.PropsWithChildren<{ path: s
           <Link href="/" scroll={false}>
             ← Return to the strings
           </Link>
-          <Link href="/blog">All posts ↗</Link>
+          {path.startsWith('/walkthroughs/') ? (
+            <Link href="/walkthroughs">All walkthroughs ↗</Link>
+          ) : (
+            <Link href="/blog">All posts ↗</Link>
+          )}
         </footer>
       </div>
     </div>

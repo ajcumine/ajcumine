@@ -9,7 +9,7 @@ interface ContentIndexProps {
   description: string;
   eyebrow: string;
   entries: SiteEntry[];
-  collection?: 'writing' | 'projects';
+  collection: 'writing' | 'projects' | 'work' | 'life' | 'walkthroughs';
 }
 
 export const ContentIndex = ({
@@ -20,27 +20,34 @@ export const ContentIndex = ({
   collection,
 }: ContentIndexProps) => (
   <section className="exp-index" data-collection={collection}>
-    {collection && (
-      <Link className="side back" href="/">
-        ← Home
-      </Link>
-    )}
+    <Link className="side back" href="/">
+      ← Home
+    </Link>
     <span className="exp-eyebrow" data-enter>
       {eyebrow}
     </span>
     <h1
-      className={collection ? 'exp-index-title strip ' + collection : 'exp-index-title'}
+      className={
+        'exp-index-title w98-document-title strip ' +
+        (collection === 'work' || collection === 'writing' ? 'writing' : 'projects')
+      }
       data-enter
     >
-      {title}
-      {collection && (
+      {title === 'Walkthroughs' ? (
         <>
-          <span className="index-stop">.</span>
-          <span
-            aria-hidden="true"
-            className={'side art ' + (collection === 'writing' ? 'pen' : 'robot')}
-          />
+          Walk
+          <wbr />
+          throughs
         </>
+      ) : (
+        title
+      )}
+      <span className="index-stop">.</span>
+      {(collection === 'writing' || collection === 'projects') && (
+        <span
+          aria-hidden="true"
+          className={'side art ' + (collection === 'writing' ? 'pen' : 'robot')}
+        />
       )}
     </h1>
     <p className="exp-index-description" data-enter>
@@ -62,11 +69,9 @@ export const ContentIndex = ({
             <strong className="exp-link-title">{entry.title}</strong>
             <span className="exp-link-description">{entry.description}</span>
           </span>
-          {collection && (
-            <span className="side arr" aria-hidden="true">
-              →
-            </span>
-          )}
+          <span className="side arr" aria-hidden="true">
+            →
+          </span>
           <span className="exp-link-arrow" aria-hidden="true">
             ↗
           </span>

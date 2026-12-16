@@ -11,6 +11,19 @@ const compiled = ts.transpileModule(source, {
 const { parseWalkthrough, stableInstructionId, decodeProgress, legacyPositions } = await import(
   `data:text/javascript;base64,${Buffer.from(compiled).toString('base64')}`
 );
+test('reference bullets remain separate from steps and numbered instructions', () => {
+  const doc = parseWalkthrough(
+    '# Sample\n## Year 1\n- One\n- Two\n1. Three\n- [ ] Do this\n- Four',
+  );
+  assert.deepEqual(
+    doc.sections[0].blocks.map((b) => b.type),
+    ['bullet-list', 'ordered-list', 'checklist', 'bullet-list'],
+  );
+  assert.deepEqual(doc.sections[0].blocks[0].items, ['One', 'Two']);
+  assert.equal(doc.items.length, 1);
+  assert.equal(doc.items[0].legacyId, 'item-0');
+});
+
 const skyrim = parseWalkthrough(
   await readFile(new URL('../public/docs/walkthroughs/skyrim.md', import.meta.url), 'utf8'),
 );

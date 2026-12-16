@@ -73,7 +73,8 @@ export function Reader({ path, children }: React.PropsWithChildren<{ path: strin
         </div>
         <div className="reader-path">
           <span>
-            {file.folder} <i>›</i> Markdown preview
+            {file.folder} <i>›</i>{' '}
+            {file.folder === 'guides' ? 'Interactive guide' : 'Markdown preview'}
           </span>
           {sections.length > 0 && (
             <>
@@ -136,6 +137,8 @@ export function Reader({ path, children }: React.PropsWithChildren<{ path: strin
             <Link href="/projects/pokelm">Read PokElm ↗</Link>
           ) : drawing ? (
             <Link href="/blog/designing-a-bug-process">Read the bug-process article ↗</Link>
+          ) : file.folder === 'guides' ? (
+            <Link href="/walkthroughs">All walkthroughs ↗</Link>
           ) : (
             <Link href="/blog">All posts ↗</Link>
           )}

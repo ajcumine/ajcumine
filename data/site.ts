@@ -89,7 +89,7 @@ const aboutEntry: SiteEntry = {
 };
 
 export const workEntries: SiteEntry[] = [writingIndex, projectEntries[0]!, aboutEntry];
-export const lifeEntries: SiteEntry[] = [...walkthroughEntries, projectEntries[0]!];
+export const lifeEntries: SiteEntry[] = [...walkthroughEntries, ...projectEntries];
 
 export const siteEntries: SiteEntry[] = [
   {

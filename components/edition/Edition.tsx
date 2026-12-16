@@ -74,7 +74,7 @@ export function EditionHeader({ path, show }: { path: string; show: Show }) {
             scroll={false}
             aria-current={path === feature ? 'page' : undefined}
           >
-            Article
+            Bug process
           </Link>
           <Link
             href="/blog"
@@ -268,6 +268,11 @@ function Collection({ sheet }: { sheet: boolean }) {
       </div>
       <div className="collection-end">
         <MoreWriting />
+        <nav className="edition-directory" aria-label="Explore the collection">
+          <Link href="/projects">All projects ↗</Link>
+          <Link href="/walkthroughs">Walkthroughs ↗</Link>
+          <Link href="/colophon">About this site ↗</Link>
+        </nav>
         <footer className="home-foot">
           <p>
             Engineering manager.
@@ -385,7 +390,11 @@ export function EditionPages({
             )}
           </div>
           <footer className="edition article-foot">
-            <span>End of {docPath.startsWith('/blog/') ? 'article' : 'page'} / Andy Cumine</span>
+            {docPath.startsWith('/walkthroughs/') ? (
+              <Link href="/walkthroughs">← All walkthroughs</Link>
+            ) : (
+              <span>End of {docPath.startsWith('/blog/') ? 'article' : 'page'} / Andy Cumine</span>
+            )}
             <Link href="/" scroll={false}>
               ← Back to homepage
             </Link>

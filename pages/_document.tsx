@@ -53,6 +53,8 @@ export default class SiteDocument extends Document {
           <link rel="stylesheet" href="/pair/solar.css" />
           {/* eslint-disable-next-line @next/next/no-css-tags */}
           <link rel="stylesheet" href="/pair/synth.css" />
+          {/* eslint-disable-next-line @next/next/no-css-tags */}
+          <link rel="stylesheet" href="/pair/catalogue.css" />
           <link
             rel="preload"
             href="/fonts/dm-sans-latin-0.woff2"
