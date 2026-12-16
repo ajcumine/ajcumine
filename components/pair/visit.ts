@@ -14,6 +14,7 @@ import {
   defaults,
   resolveWorld,
   simple,
+  swap,
   windows,
   type Settings,
   type World,
@@ -29,6 +30,7 @@ type Entry = {
   folder: string;
   selected: string;
   max: boolean;
+  notes?: boolean;
 };
 type State = Entry & {
   ready: boolean;
@@ -69,7 +71,8 @@ export const useVisit = () =>
   );
 const entries = new Map<string, Entry>();
 const positions = new Map<string, Position>();
-let signalOpener = '';
+let signalOpener = '',
+  sheetOpener = '';
 const uid = () => Math.random().toString(36).slice(2);
 const page = () => location.pathname;
 let path = '',
@@ -98,7 +101,10 @@ function settle(position?: Position, fragment = '') {
   // on a timer. During history restoration align that scroll with the saved
   // line, even if the reader stopped halfway through a chapter movement.
   const target =
-    (position || current.world === bauhaus || current.world === cyberpunk) &&
+    (position ||
+      current.world === bauhaus ||
+      current.world === cyberpunk ||
+      current.world === swap) &&
     fragment &&
     document.getElementById(fragment);
   if (target) {
@@ -148,6 +154,7 @@ function apply(next: Partial<State>) {
   const root = document.documentElement,
     s = current.settings;
   root.dataset.theme = current.world;
+  root.toggleAttribute('data-project-notes', !!current.notes);
   root.dataset.motion = s.motion ? 'on' : 'off';
   root.dataset.monitor = String(s.monitor);
   root.dataset.ready = 'true';
@@ -164,7 +171,18 @@ function apply(next: Partial<State>) {
 }
 function snapshot(position = capture(), focus = lastFocus || focusKey()): Entry {
   const { id, world, override, settings, folder, selected, max } = current;
-  const entry = { id, world, override, position, focus, settings, folder, selected, max };
+  const entry = {
+    id,
+    world,
+    override,
+    position,
+    focus,
+    settings,
+    folder,
+    selected,
+    max,
+    notes: current.notes,
+  };
   entries.set(id, entry);
   return entry;
 }
@@ -259,16 +277,21 @@ export function switchTo(world: World) {
   clean(true);
   const ok = write('site-theme', world);
   const name =
-    world === cyberpunk
-      ? 'Cyberpunk'
-      : world === bauhaus
-        ? 'Bauhaus'
-        : world === simple
-          ? 'Side by side'
-          : 'Windows 98';
+    world === swap
+      ? 'The Swap Sheet'
+      : world === cyberpunk
+        ? 'Cyberpunk'
+        : world === bauhaus
+          ? 'Bauhaus'
+          : world === simple
+            ? 'Side by side'
+            : 'Windows 98';
   apply({
     id: uid(),
     world,
+    // An inline copy of Learning Elm is part of this PokElm visit. Keep
+    // the same text available when changing worlds midway through it.
+    notes: current.notes || (current.world === swap && page() === '/projects/pokelm'),
     saved: world,
     memory: !ok,
     override: false,
@@ -296,6 +319,7 @@ export function reopen(href: string) {
 }
 // Explorer folders share the homepage URL but have independent scroll panes.
 function positionKey(world: World) {
+  if (path === '/' && world === swap) return 'sheet:home';
   if (path === '/' && world === cyberpunk) return 'signal:home';
   return path === '/' && world === windows ? 'explorer:' + current.folder : path;
 }
@@ -323,7 +347,7 @@ function enter(entry?: Entry, first = false) {
   const returningHome =
     path === '/' &&
     previous === world &&
-    ((world === cyberpunk && from !== '/') ||
+    (((world === cyberpunk || world === swap) && from !== '/') ||
       (world === bauhaus && writingRoute(from, path)) ||
       (world === windows && from !== '/'));
   const position =
@@ -336,6 +360,7 @@ function enter(entry?: Entry, first = false) {
     world,
     override: override || current.override,
     ...entry,
+    notes: entry?.notes || (path === '/projects/pokelm' && location.hash.startsWith('#elm-')),
     message: '',
   });
 
@@ -393,7 +418,12 @@ function enter(entry?: Entry, first = false) {
     });
   }
   settle(position, fragment);
-  const returningLink = returningHome && current.world === cyberpunk ? signalOpener : '';
+  const returningLink =
+    returningHome && current.world === swap
+      ? sheetOpener
+      : returningHome && current.world === cyberpunk
+        ? signalOpener
+        : '';
   if (!first)
     focusAt(
       entry?.focus ||
@@ -450,6 +480,7 @@ export function start(router: NextRouter) {
     if (path === page() && !journey()?.busy()) {
       const entry = snapshot();
       store(entry);
+      if (path === '/' && current.world === swap) sheetOpener = entry.focus || '';
       if (path === '/' && current.world === cyberpunk) signalOpener = entry.focus || '';
       if (entry.position) positions.set(positionKey(current.world), entry.position);
     }
@@ -494,7 +525,7 @@ export function start(router: NextRouter) {
     const element = id && document.getElementById(id);
     if (!element || !id) return;
     event.preventDefault();
-    const panel = link.closest<HTMLDetailsElement>('.signal-chapters');
+    const panel = link.closest<HTMLDetailsElement>('.signal-chapters, .sheet-contents');
     if (panel) {
       // Store the visible opener so Back returns to the closed menu.
       panel.open = false;
@@ -510,7 +541,11 @@ export function start(router: NextRouter) {
       store();
       return;
     }
-    if (current.world === cyberpunk && link.closest('.reading-aside') && !reduced()) {
+    if (
+      ((current.world === cyberpunk && link.closest('.reading-aside')) ||
+        (current.world === swap && panel)) &&
+      !reduced()
+    ) {
       const start = scrollY;
       const end = start + element.getBoundingClientRect().top - viewport().top - 16;
       const duration = Math.min(880, 390 + Math.abs(end - start) * 0.105);
@@ -541,7 +576,7 @@ export function start(router: NextRouter) {
   // actual opener before the router snapshots the outgoing list.
   const focusLink = (event: MouseEvent) => {
     if (
-      (current.world !== simple && current.world !== cyberpunk) ||
+      (current.world !== simple && current.world !== cyberpunk && current.world !== swap) ||
       event.button ||
       event.ctrlKey ||
       event.metaKey ||
@@ -552,7 +587,7 @@ export function start(router: NextRouter) {
     if (event.target instanceof Element)
       event.target
         .closest<HTMLElement>(
-          '.signal-only a, .signal-page .exp-content-link, .covers a, .shelves a, [data-collection] .exp-content-link',
+          '.sheet-only a, .sheet-reader .exp-content-link, .signal-only a, .signal-page .exp-content-link, .covers a, .shelves a, [data-collection] .exp-content-link',
         )
         ?.focus({ preventScroll: true });
   };

@@ -6,10 +6,11 @@ import { useRouter } from 'next/router';
 import { getEntryForPath } from '../../data/site';
 import { EditionHeader, EditionPages } from '../edition/Edition';
 import { SignalHeader, SignalHome, SignalReader } from '../signal/Signal';
+import { SheetBar, SheetHome, SheetReader } from '../swap/Sheet';
 
 import { Chooser } from './Chooser';
 import { Explorer, Taskbar } from './Desktop';
-import { bauhaus, cyberpunk, simple, windows } from './registry';
+import { bauhaus, cyberpunk, simple, swap, windows } from './registry';
 import { Covers, Footer, Mast } from './Side';
 import { rememberFocus, switchTo, useVisit } from './visit';
 
@@ -61,13 +62,15 @@ export function PairShell({ title, children }: React.PropsWithChildren<{ title?:
         <meta
           name="theme-color"
           content={
-            world === cyberpunk
-              ? '#f5fb26'
-              : world === bauhaus
-                ? '#eee9dd'
-                : world === windows
-                  ? '#008080'
-                  : '#fffdf6'
+            world === swap
+              ? '#fff2cd'
+              : world === cyberpunk
+                ? '#f5fb26'
+                : world === bauhaus
+                  ? '#eee9dd'
+                  : world === windows
+                    ? '#008080'
+                    : '#fffdf6'
           }
         />
         {router.pathname === '/404' && <meta name="robots" content="noindex" />}
@@ -93,6 +96,7 @@ export function PairShell({ title, children }: React.PropsWithChildren<{ title?:
         <button className="skip win" onClick={() => show()}>
           Themes
         </button>
+        <SheetBar path={path} show={show} />
         <SignalHeader show={show} />
         <EditionHeader path={path} show={show} />
         <Mast home={home} show={show} />
@@ -100,11 +104,14 @@ export function PairShell({ title, children }: React.PropsWithChildren<{ title?:
           <Explorer home={home} show={show} />
           {home && <Covers show={show} />}
           {home && <SignalHome />}
-          <SignalReader path={path}>
-            <EditionPages path={path} show={show}>
-              {children}
-            </EditionPages>
-          </SignalReader>
+          {home && <SheetHome />}
+          <SheetReader path={path} paused={!!modal}>
+            <SignalReader path={path}>
+              <EditionPages path={path} show={show}>
+                {children}
+              </EditionPages>
+            </SignalReader>
+          </SheetReader>
         </main>
         <Taskbar home={home} show={show} />
         <Footer />
