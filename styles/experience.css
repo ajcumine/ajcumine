@@ -1,0 +1,3477 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans-latin-0.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url('/fonts/space-mono-latin-0.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url('/fonts/space-mono-latin-1.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/fonts/barlow-condensed-latin-0.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/fonts/barlow-condensed-latin-1.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/fonts/barlow-condensed-latin-2.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MS Sans Serif';
+  src: url('/fonts/ms-sans-serif.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: PCSans;
+  src: url('/fonts/ms-sans-serif.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 3rem;
+  background: #eee9dd;
+}
+body,
+#__next {
+  min-height: 100%;
+  height: auto;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a,
+input,
+select,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+.exp-site {
+  --world-paper: #eee9dd;
+  --world-ink: #191a18;
+  --world-muted: #606056;
+  --world-line: #b5b1a5;
+  --world-panel: #e4dece;
+  --world-accent: #ce3627;
+  --world-link: #164f81;
+  --world-heading: 'DM Sans', Arial, sans-serif;
+  --world-body: 'DM Sans', Arial, sans-serif;
+  --journey: 0;
+  --reading-progress: 0;
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: var(--world-paper);
+  color: var(--world-ink);
+  font: 1.6rem/1.5 var(--world-body);
+  width: 100%;
+}
+.exp-site *,
+.exp-site *::before,
+.exp-site *::after {
+  box-sizing: border-box;
+}
+.exp-site a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+.exp-site button {
+  cursor: pointer;
+}
+.exp-site a:focus-visible,
+.exp-site button:focus-visible,
+.exp-site summary:focus-visible,
+.exp-site input:focus-visible,
+.exp-site select:focus-visible {
+  outline: 3px solid var(--world-accent);
+  outline-offset: 5px;
+}
+.exp-site :target {
+  scroll-margin-top: 4rem;
+}
+.exp-site ::selection {
+  background: var(--world-accent);
+  color: var(--world-paper);
+}
+.exp-header {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  padding: 2.4rem clamp(2.4rem, 5vw, 8rem);
+  position: sticky;
+  top: 0;
+  background: var(--world-paper);
+  z-index: 10;
+  border-bottom: 1px solid var(--world-line);
+  min-height: 9.6rem;
+}
+.exp-is-reading .exp-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--world-accent);
+  transform: scaleX(var(--reading-progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+.exp-wordmark {
+  text-decoration: none;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  margin-right: auto;
+}
+.exp-main-nav {
+  display: flex;
+  gap: 2.8rem;
+  align-items: center;
+}
+.exp-main-nav a {
+  font-size: 1.3rem;
+  text-decoration: none;
+  white-space: nowrap;
+  min-height: 4.4rem;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.exp-main-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.4rem;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms;
+}
+.exp-main-nav a:hover::after,
+.exp-main-nav a[aria-current='page']::after {
+  transform: scaleX(1);
+}
+.exp-route-content {
+  max-width: 144rem;
+  margin: 0 auto;
+  padding: 5.6rem clamp(2.4rem, 5vw, 8rem) 7rem;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 65svh;
+}
+.exp-is-home .exp-route-content {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.exp-eyebrow {
+  font:
+    1.1rem/1.6 'Space Mono',
+    monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  display: block;
+  color: var(--world-muted);
+}
+.exp-breadcrumb {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  font-size: 1.2rem;
+  color: var(--world-muted);
+  margin: 0 0 4rem;
+  overflow-wrap: anywhere;
+}
+.exp-breadcrumb a {
+  color: var(--world-ink);
+}
+.exp-page-heading,
+.exp-index-title {
+  font: 600 clamp(4rem, 6.2vw, 8.4rem)/1.04 var(--world-heading);
+  letter-spacing: -0.065em;
+  max-width: 100rem;
+  margin: 1.6rem 0 2.6rem;
+  overflow-wrap: break-word;
+}
+.exp-index-description {
+  font: 1.9rem/1.65 var(--world-body);
+  max-width: 67rem;
+  color: var(--world-muted);
+  margin-bottom: 5rem;
+}
+.exp-link-list {
+  display: grid;
+  border-top: 1px solid var(--world-line);
+  margin-top: 4rem;
+}
+.exp-content-link {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) 4rem;
+  align-items: center;
+  gap: 2.4rem;
+  padding: 3.2rem 0;
+  text-decoration: none;
+  border-bottom: 1px solid var(--world-line);
+  transition:
+    padding 250ms,
+    background 250ms;
+}
+.exp-link-number,
+.exp-entry-number {
+  font:
+    1.2rem 'Space Mono',
+    monospace;
+  color: var(--world-muted);
+  align-self: start;
+  padding-top: 0.5rem;
+}
+.exp-link-meta {
+  font:
+    1rem/1.6 'Space Mono',
+    monospace;
+  color: var(--world-muted);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 1rem;
+}
+.exp-link-title {
+  font: 500 clamp(2.2rem, 3.1vw, 4rem)/1.2 var(--world-heading);
+  letter-spacing: -0.04em;
+  display: block;
+}
+.exp-link-description {
+  display: block;
+  max-width: 69rem;
+  font-size: 1.5rem;
+  line-height: 1.65;
+  margin-top: 1.2rem;
+  color: var(--world-muted);
+}
+.exp-link-arrow {
+  font-size: 3rem;
+  justify-self: end;
+  transition: transform 250ms;
+}
+.exp-content-link:hover .exp-link-arrow {
+  transform: translate(4px, -4px);
+}
+.exp-reading-surface {
+  max-width: 108rem;
+  padding-block: 4rem 7rem;
+}
+.exp-prose {
+  max-width: 76rem !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+  min-width: 0;
+  overflow-wrap: break-word;
+  color: var(--world-ink);
+}
+.exp-site .exp-prose h1 {
+  font: 600 clamp(3.6rem, 5.5vw, 6.4rem)/1.08 var(--world-heading);
+  letter-spacing: -0.055em;
+  color: var(--world-ink);
+  text-transform: none;
+  transform: none;
+  margin: 1rem 0 3rem;
+}
+.exp-site .exp-prose h2 {
+  font: 600 clamp(2.6rem, 3.2vw, 3.6rem)/1.2 var(--world-heading);
+  letter-spacing: -0.035em;
+  color: var(--world-ink);
+  transform: none;
+  text-transform: none;
+  margin-top: 4rem;
+}
+.exp-site .exp-prose h3 {
+  font: 600 2.3rem/1.3 var(--world-heading);
+  letter-spacing: -0.025em;
+  color: var(--world-ink);
+  transform: none;
+  text-transform: none;
+}
+.exp-site .exp-prose h4 {
+  font: 600 1.9rem/1.4 var(--world-heading);
+  color: var(--world-ink);
+}
+.exp-site .exp-prose p,
+.exp-site .exp-prose li {
+  font-size: 1.7rem;
+  line-height: 1.8;
+  color: inherit;
+}
+.exp-site .exp-prose p {
+  margin-bottom: 2.2rem;
+}
+.exp-site .exp-prose a {
+  color: var(--world-link);
+  text-decoration: underline;
+}
+.exp-site .exp-prose code {
+  font-family: 'Space Mono', monospace;
+  word-break: break-word;
+}
+.exp-site .exp-prose pre {
+  max-width: 100%;
+  overflow: auto;
+  font-size: 1.4rem;
+}
+.exp-site .exp-prose th,
+.exp-site .exp-prose td {
+  font-size: 1.4rem;
+  line-height: 1.65;
+}
+.exp-site .exp-prose table {
+  min-width: 0;
+  width: 100%;
+}
+.exp-prose .exp-h1 + div {
+  display: none;
+}
+.exp-site .exp-prose strong {
+  font-weight: 700;
+}
+.exp-reading-end {
+  max-width: 76rem;
+  margin: 6rem auto 0;
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--world-line);
+  padding-top: 2.4rem;
+  font-size: 1.3rem;
+}
+.exp-footer {
+  padding: 3.2rem clamp(2.4rem, 5vw, 8rem);
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--world-line);
+  position: relative;
+  z-index: 2;
+  font:
+    1.1rem/1.6 'Space Mono',
+    monospace;
+}
+.exp-footer > a {
+  text-decoration: none;
+}
+.exp-footer > div {
+  display: flex;
+  gap: 2.4rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.exp-footer button {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0.6rem 0;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  min-height: 3rem;
+}
+.exp-skip {
+  position: absolute;
+  left: 1.2rem;
+  top: 1.2rem;
+  z-index: 1000;
+  padding: 1.2rem 2rem;
+  color: var(--world-paper) !important;
+  background: var(--world-ink);
+  transform: translateY(-160%);
+}
+.exp-skip:focus {
+  transform: none;
+}
+.exp-home {
+  position: relative;
+}
+.exp-hero {
+  position: relative;
+  min-height: 68rem;
+  padding-block: 7rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.exp-hero-name {
+  font: 600 clamp(8rem, 13vw, 20rem)/0.87 var(--world-heading);
+  letter-spacing: -0.08em;
+  margin: 3rem 0;
+  position: relative;
+  max-width: 100%;
+  z-index: 1;
+}
+.exp-hero-name span {
+  display: block;
+}
+.exp-hero-intro {
+  font: clamp(2rem, 2.5vw, 3.2rem)/1.4 var(--world-body);
+  letter-spacing: -0.035em;
+  position: relative;
+  z-index: 1;
+}
+.exp-hero-note {
+  font-size: 1.6rem;
+  line-height: 1.7;
+  color: var(--world-muted);
+  margin-top: 1.8rem;
+  position: relative;
+  z-index: 1;
+  max-width: 50rem;
+}
+.exp-explore-cue {
+  font:
+    1rem 'Space Mono',
+    monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  position: absolute;
+  bottom: 3rem;
+  left: 0;
+}
+.exp-explore-cue span {
+  font-size: 2.5rem;
+  animation: exp-cue 2s ease-in-out infinite;
+}
+.exp-crossroads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  padding-block: 3.2rem 6rem;
+  border-top: 1px solid var(--world-line);
+}
+.exp-door {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 2rem;
+  border-top: 6px solid var(--world-ink);
+  padding-top: 2.4rem;
+  text-decoration: none;
+  align-items: start;
+  position: relative;
+}
+.exp-door-life {
+  border-color: #175c98;
+}
+.exp-door-number {
+  font:
+    1.1rem/1.6 'Space Mono',
+    monospace;
+  color: var(--world-muted);
+  padding-top: 0.7rem;
+}
+.exp-door h2 {
+  font: 500 clamp(2.8rem, 3.4vw, 4.4rem)/1.06 var(--world-heading);
+  letter-spacing: -0.055em;
+}
+.exp-door p {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: var(--world-muted);
+  margin-top: 1.4rem;
+  max-width: 34rem;
+}
+.exp-door-arrow {
+  font-size: 2.8rem;
+  transition: transform 220ms;
+}
+.exp-door:hover .exp-door-arrow {
+  transform: translate(5px, -5px);
+}
+.exp-home-chapter {
+  padding-block: 8rem 6rem;
+  border-top: 1px solid var(--world-line);
+}
+.exp-chapter-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 3rem;
+  margin-bottom: 4.5rem;
+}
+.exp-chapter-heading h2 {
+  font: 500 clamp(3.4rem, 5vw, 6.8rem)/1.05 var(--world-heading);
+  letter-spacing: -0.055em;
+  margin-top: 1.8rem;
+}
+.exp-chapter-heading > a {
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+.exp-journal-list {
+  display: grid;
+  border-top: 1px solid var(--world-line);
+}
+.exp-journal-entry {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) 3rem;
+  gap: 2rem;
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--world-line);
+  text-decoration: none;
+}
+.exp-journal-entry h3 {
+  font: 500 clamp(2.4rem, 3vw, 3.6rem)/1.15 var(--world-heading);
+  letter-spacing: -0.04em;
+  margin-top: 0.8rem;
+  max-width: 78rem;
+}
+.exp-journal-entry p {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: var(--world-muted);
+  max-width: 67rem;
+  margin-top: 1.2rem;
+}
+.exp-journal-entry > span:last-child {
+  font-size: 2.6rem;
+  justify-self: end;
+}
+.exp-quest-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.4rem;
+}
+.exp-quest {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--world-line);
+  min-width: 0;
+}
+.exp-quest-art {
+  height: 22rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 500 12rem/1 var(--world-heading);
+  letter-spacing: -0.08em;
+  background: var(--world-panel);
+  margin-bottom: 2rem;
+  overflow: hidden;
+  position: relative;
+  transition:
+    background 350ms,
+    letter-spacing 350ms;
+}
+.exp-quest-0 .exp-quest-art {
+  background: #1a4e4d;
+  color: #ece6d5;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.exp-quest-0 .exp-quest-art::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  background: #ffffff0c;
+  clip-path: polygon(0 100%, 30% 0, 55% 70%, 77% 15%, 100% 100%);
+}
+.exp-quest-1 .exp-quest-art {
+  background: #175c98;
+  color: #eee9dd;
+}
+.exp-quest-2 .exp-quest-art {
+  background: #dcbf3b;
+  color: #232523;
+  font-family: 'Space Mono', monospace;
+  font-size: 8rem;
+}
+.exp-quest:hover .exp-quest-art {
+  letter-spacing: -0.02em;
+}
+.exp-quest h3 {
+  font: 500 2.6rem/1.1 var(--world-heading);
+  letter-spacing: -0.045em;
+  margin-top: 1.2rem;
+}
+.exp-quest p {
+  font-size: 1.4rem;
+  line-height: 1.65;
+  color: var(--world-muted);
+  margin: 1.4rem 0 2rem;
+}
+.exp-quest-open {
+  font-size: 1.2rem;
+  margin-top: auto;
+}
+.exp-home-signoff {
+  padding-block: 8rem 10rem;
+  border-top: 1px solid var(--world-line);
+}
+.exp-home-signoff p {
+  font: 500 clamp(3.5rem, 5.7vw, 7.2rem)/1.05 var(--world-heading);
+  letter-spacing: -0.055em;
+  margin: 2rem 0 3rem;
+}
+.exp-home-signoff > a {
+  display: inline-block;
+  font-size: 1.3rem;
+  margin: 0 3rem 1rem 0;
+}
+/* Bauhaus: flat planes assemble, then shift along a shared axis as you explore. */
+[data-world='bauhaus'] .exp-bau-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  min-height: 76rem;
+  align-items: center;
+}
+.exp-bau-hero .exp-hero-copy {
+  position: relative;
+  z-index: 2;
+}
+.exp-bau-hero .exp-hero-note {
+  max-width: 40rem;
+}
+.exp-bau-orbit {
+  position: relative;
+  height: 52rem;
+  align-self: center;
+  transform: translateY(calc(var(--journey) * -65px)) rotate(calc(var(--journey) * 18deg));
+  transform-origin: 55% 50%;
+}
+.exp-bau-circle {
+  position: absolute;
+  right: 5%;
+  top: 1rem;
+  width: 31rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ce3627;
+}
+.exp-bau-square {
+  position: absolute;
+  right: 0;
+  bottom: 3rem;
+  width: 20rem;
+  aspect-ratio: 1;
+  background: #e7bd24;
+}
+.exp-bau-bar {
+  position: absolute;
+  left: 15%;
+  top: 0;
+  width: 4.5rem;
+  height: 49rem;
+  background: #175c98;
+}
+.exp-bau-orbit > span {
+  font:
+    1rem 'Space Mono',
+    monospace;
+  writing-mode: vertical-rl;
+  position: absolute;
+  left: 0;
+  bottom: 3rem;
+  letter-spacing: 0.1em;
+}
+[data-world='bauhaus'] .exp-journal-entry:nth-child(2) {
+  margin-left: 5rem;
+}
+[data-world='bauhaus'] .exp-sidequests .exp-chapter-heading {
+  border-left: 8px solid #ce3627;
+  padding-left: 2.5rem;
+}
+[data-world='bauhaus'].exp-is-reading .exp-prose {
+  border-left: 1rem solid #175c98;
+  padding-left: 3rem;
+}
+/* Futurism: words as moving matter, force lines, competing typographic scales. */
+[data-world='futurism'] {
+  --world-paper: #e8ddc4;
+  --world-ink: #25221e;
+  --world-muted: #675b49;
+  --world-line: #ac9d85;
+  --world-panel: #d6c8ac;
+  --world-accent: #a22c21;
+  --world-link: #9b2d23;
+  --world-heading: Georgia, 'Times New Roman', serif;
+}
+[data-world='futurism'] .exp-wordmark {
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  transform: rotate(-6deg);
+}
+.exp-fut-hero {
+  min-height: 75rem;
+  justify-content: flex-start;
+  padding-top: 7rem;
+}
+.exp-fut-name-wrap {
+  position: relative;
+  margin: 5rem 0 4rem;
+  transform: rotate(-9deg);
+  transform-origin: 30% 50%;
+  max-width: 75%;
+}
+.exp-fut-name-wrap .exp-hero-name {
+  font-size: clamp(8rem, 12.7vw, 18rem);
+  line-height: 0.85;
+  letter-spacing: -0.075em;
+  margin: 0;
+  font-weight: 700;
+}
+.exp-fut-echo {
+  position: absolute;
+  top: 2.3rem;
+  left: 2rem;
+  font:
+    700 clamp(8rem, 12.7vw, 18rem)/0.85 Georgia,
+    serif;
+  letter-spacing: -0.075em;
+  color: #b2322633;
+  transform: translate(calc(var(--journey) * 30px), calc(var(--journey) * 16px));
+  pointer-events: none;
+}
+.exp-fut-aside {
+  position: absolute;
+  right: 1%;
+  top: 14rem;
+  font:
+    italic 3.6rem/1.25 Georgia,
+    serif;
+  transform: rotate(11deg);
+  text-align: right;
+}
+.exp-fut-aside strong {
+  font:
+    400 6.5rem 'Space Mono',
+    monospace;
+  letter-spacing: 0.12em;
+  color: #a22c21;
+}
+.exp-fut-hero .exp-hero-intro {
+  font:
+    2.3rem/1.45 Georgia,
+    serif;
+  max-width: 48rem;
+  margin-top: 3rem;
+}
+.exp-fut-force {
+  position: absolute;
+  right: 0;
+  bottom: 7rem;
+  width: 38%;
+  height: 23rem;
+  background: repeating-linear-gradient(
+    110deg,
+    transparent 0,
+    transparent 27px,
+    #a22c21 28px,
+    #a22c21 32px,
+    transparent 33px,
+    transparent 48px
+  );
+  clip-path: polygon(45% 0, 100% 0, 100% 100%, 0 100%);
+  transform: translateX(calc(var(--journey) * 40px));
+}
+[data-world='futurism'] .exp-crossroads {
+  grid-template-columns: 1.2fr 1fr;
+  gap: 6rem;
+}
+[data-world='futurism'] .exp-door {
+  display: block;
+  border-top: 4px solid #25221e;
+}
+[data-world='futurism'] .exp-door h2 {
+  font-size: 4.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-top: 1rem;
+}
+[data-world='futurism'] .exp-door-life {
+  color: #a22c21;
+  transform: rotate(-4deg) translateY(2rem);
+  border-color: #a22c21;
+}
+[data-world='futurism'] .exp-door-arrow {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+[data-world='futurism'] .exp-journal-entry:nth-child(2) {
+  margin-left: 4rem;
+}
+[data-world='futurism'] .exp-journal-entry:nth-child(3) {
+  margin-left: 8rem;
+}
+[data-world='futurism'] .exp-quest-art {
+  font-family: Georgia, serif;
+  font-style: italic;
+  transform: skew(-3deg);
+}
+[data-world='futurism'] .exp-quest-1 .exp-quest-art {
+  background: #a22c21;
+}
+[data-world='futurism'] .exp-index-title {
+  transform: rotate(-2deg);
+  transform-origin: left bottom;
+}
+[data-world='futurism'] .exp-content-link:nth-child(even) {
+  margin-left: 4rem;
+}
+[data-world='futurism'].exp-is-reading .exp-prose {
+  padding: 4rem;
+  background: #f1e8d4;
+  box-shadow: 1rem 1rem #cbbc9f;
+}
+[data-world='futurism'] .exp-prose p,
+[data-world='futurism'] .exp-prose li {
+  font-family: Georgia, serif;
+  font-size: 1.9rem;
+}
+/* Solarized: compact, stable application chrome with a quiet reading buffer. */
+[data-world='solarized-dark'] {
+  --world-paper: #002b36;
+  --world-ink: #a9b9b8;
+  --world-muted: #96abad;
+  --world-line: #31545b;
+  --world-panel: #073642;
+  --world-accent: #d0aa30;
+  --world-link: #5bcbc0;
+  --world-heading: 'Space Mono', monospace;
+  --world-body: 'Space Mono', monospace;
+}
+[data-world='solarized-dark'] .exp-header {
+  background: #073642;
+  min-height: 7.2rem;
+  padding-block: 1.4rem;
+}
+[data-world='solarized-dark'] .exp-wordmark {
+  font:
+    1.4rem 'Space Mono',
+    monospace;
+  color: #d0aa30;
+  letter-spacing: 0;
+}
+[data-world='solarized-dark'] .exp-main-nav a {
+  font-size: 1.1rem;
+}
+.exp-workspace {
+  max-width: 160rem;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 24rem minmax(0, 1fr);
+  min-height: calc(100svh - 7.2rem);
+}
+.exp-file-panel {
+  background: #073642;
+  border-right: 1px solid #31545b;
+  position: relative;
+}
+.exp-file-tree {
+  position: sticky;
+  top: 2rem;
+  padding: 3.5rem 2.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.exp-file-tree .exp-eyebrow {
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+.exp-file-tree a {
+  font:
+    1.2rem/1.6 'Space Mono',
+    monospace;
+  padding: 0.9rem 0;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.exp-file-tree a:hover {
+  color: #e1b533;
+}
+.exp-tree-label {
+  font:
+    1rem/1.6 'Space Mono',
+    monospace;
+  margin-top: 2rem;
+  text-transform: uppercase;
+  color: #96abad;
+}
+.exp-workspace-editor {
+  min-width: 0;
+  position: relative;
+}
+.exp-mobile-files {
+  display: none;
+}
+.exp-document-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  background: #073642;
+  border-bottom: 1px solid #31545b;
+}
+.exp-mobile-documents {
+  display: none;
+}
+.exp-document-tab {
+  display: flex;
+  align-items: center;
+  max-width: 25rem;
+  border-right: 1px solid #31545b;
+  border-top: 2px solid transparent;
+  min-height: 4.4rem;
+}
+.exp-document-tab a {
+  font:
+    1rem/1.5 'Space Mono',
+    monospace;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 1.2rem 1.4rem;
+  min-width: 0;
+}
+.exp-document-tab button {
+  background: none;
+  border: 0;
+  color: #96abad;
+  width: 3.6rem;
+  min-height: 4.2rem;
+  flex: none;
+}
+.exp-document-tab[data-active='true'] {
+  background: #002b36;
+  color: #d0aa30;
+  border-top-color: #d0aa30;
+}
+.exp-editor-status {
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  background: #073642;
+  padding: 1rem 2rem;
+  font:
+    1rem 'Space Mono',
+    monospace;
+  color: #96abad;
+}
+[data-world='solarized-dark'] .exp-route-content {
+  padding-inline: clamp(2.8rem, 4vw, 7rem);
+}
+[data-world='solarized-dark'] .exp-hero {
+  min-height: 58rem;
+  padding-top: 6rem;
+  justify-content: flex-start;
+}
+[data-world='solarized-dark'] .exp-hero-name {
+  font:
+    500 clamp(3.2rem, 4.3vw, 6rem)/1.2 'Space Mono',
+    monospace;
+  letter-spacing: -0.065em;
+  color: #d0aa30;
+  margin: 2.5rem 0 3rem;
+}
+[data-world='solarized-dark'] .exp-hero-intro {
+  font:
+    1.5rem/1.9 'Space Mono',
+    monospace;
+  max-width: 60rem;
+  letter-spacing: 0;
+}
+[data-world='solarized-dark'] .exp-hero-intro a {
+  color: #5bcbc0;
+}
+[data-world='solarized-dark'] .exp-hero-note {
+  font:
+    1.3rem/1.95 'Space Mono',
+    monospace;
+  max-width: 56rem;
+  margin-top: 2rem;
+}
+.exp-editor-caret {
+  display: inline-block;
+  width: 1rem;
+  height: 1.8rem;
+  background: #a9b9b8;
+  margin-top: 3rem;
+  animation: exp-caret 1.2s step-end infinite;
+}
+[data-world='solarized-dark'] .exp-crossroads {
+  grid-template-columns: 1fr;
+  padding-top: 0;
+  gap: 0;
+}
+[data-world='solarized-dark'] .exp-door {
+  border-top: 0;
+  border-bottom: 1px solid #31545b;
+  padding-block: 2.4rem;
+  grid-template-columns: 13rem 1fr 2rem;
+}
+[data-world='solarized-dark'] .exp-door-number {
+  color: #5bcbc0;
+  text-transform: none;
+}
+[data-world='solarized-dark'] .exp-door h2 {
+  font:
+    500 2.1rem/1.3 'Space Mono',
+    monospace;
+  letter-spacing: -0.05em;
+}
+[data-world='solarized-dark'] .exp-door p {
+  font-size: 1.2rem;
+}
+[data-world='solarized-dark'] .exp-home-chapter {
+  padding-block: 5rem;
+}
+[data-world='solarized-dark'] .exp-chapter-heading h2 {
+  font-size: 3.2rem;
+  line-height: 1.3;
+  color: #d0aa30;
+}
+[data-world='solarized-dark'] .exp-journal-entry h3 {
+  font-size: 2rem;
+  line-height: 1.4;
+  color: #5bcbc0;
+}
+[data-world='solarized-dark'] .exp-journal-entry p,
+[data-world='solarized-dark'] .exp-quest p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+[data-world='solarized-dark'] .exp-quest-art {
+  height: 15rem;
+  font-size: 8rem;
+  background: #073642;
+  color: #b9ccca;
+}
+[data-world='solarized-dark'] .exp-quest h3 {
+  font-size: 1.8rem;
+  line-height: 1.4;
+  color: #5bcbc0;
+}
+[data-world='solarized-dark'] .exp-home-signoff p {
+  font-size: 3.4rem;
+  line-height: 1.3;
+  color: #d0aa30;
+}
+[data-world='solarized-dark'] .exp-index-title {
+  font-size: 4.5rem;
+  color: #d0aa30;
+  line-height: 1.25;
+}
+[data-world='solarized-dark'] .exp-index-description {
+  font-size: 1.4rem;
+  line-height: 1.9;
+}
+[data-world='solarized-dark'] .exp-link-title {
+  font-size: 2.4rem;
+  color: #5bcbc0;
+}
+[data-world='solarized-dark'] .exp-link-description {
+  font-size: 1.3rem;
+  line-height: 1.8;
+}
+[data-world='solarized-dark'] .exp-prose p,
+[data-world='solarized-dark'] .exp-prose li {
+  font-size: 1.5rem;
+  line-height: 1.9;
+}
+[data-world='solarized-dark'] .exp-prose h1 {
+  color: #d0aa30;
+  font-size: clamp(3.2rem, 4vw, 4.8rem);
+  line-height: 1.25;
+}
+[data-world='solarized-dark'] .exp-prose h2 {
+  color: #5bcbc0;
+  font-size: 2.6rem;
+}
+[data-world='solarized-dark'] .exp-prose h3 {
+  color: #5bcbc0;
+  font-size: 2.1rem;
+}
+/* Synthwave: a persistent environment, approached through depth. */
+[data-world='synthwave'] {
+  --world-paper: #160d2b;
+  --world-ink: #f1e8fa;
+  --world-muted: #c3accd;
+  --world-line: #604d70;
+  --world-panel: #241536;
+  --world-accent: #fb80bd;
+  --world-link: #94e7ee;
+}
+.exp-night {
+  position: fixed;
+  inset: 0;
+  height: 100svh;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(#160d2b 0%, #3a234a 51%, #a25073 72%, #160d2b 72%);
+  overflow: hidden;
+  transition:
+    opacity 850ms,
+    transform 1000ms;
+  transform: scale(calc(1 + var(--journey) * 0.06));
+}
+.exp-stars {
+  position: absolute;
+  inset: 0 0 30%;
+  background-image:
+    radial-gradient(#d6d2ff 1px, transparent 1px), radial-gradient(#f3c2ea 1px, transparent 1px);
+  background-size:
+    89px 113px,
+    179px 171px;
+  background-position:
+    10px 25px,
+    49px 63px;
+  opacity: 0.4;
+}
+.exp-sun {
+  position: absolute;
+  right: 9%;
+  top: 24%;
+  width: clamp(22rem, 24vw, 39rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 3rem,
+      #4b2447 3rem,
+      #4b2447 3.6rem
+    ),
+    linear-gradient(#f9bc74, #f478b8);
+  box-shadow: 0 0 12rem #e86ba735;
+  transform: translateY(calc(var(--journey) * -50px));
+}
+.exp-ridge {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  bottom: 12%;
+  height: 39%;
+  background: #110b22;
+  clip-path: polygon(0 80%, 17% 0, 36% 76%, 52% 44%, 68% 85%, 87% 5%, 100% 70%, 100% 100%, 0 100%);
+}
+.exp-ridge-back {
+  bottom: 22%;
+  background: #2d183c;
+  transform: scaleX(-1);
+  height: 28%;
+}
+.exp-grid-floor {
+  position: absolute;
+  inset: auto -40% -40%;
+  height: 62%;
+  transform: perspective(400px) rotateX(55deg);
+  transform-origin: top;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 79px,
+      #6bd1e168 80px,
+      #6bd1e168 81px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 59px,
+      #f475b868 60px,
+      #f475b868 61px
+    ),
+    #160d2b;
+  animation: exp-cruise 9s linear infinite;
+}
+[data-world='synthwave'] .exp-header {
+  background: #160d2bba;
+  border-color: #bd8db52e;
+}
+[data-world='synthwave'] .exp-wordmark {
+  color: #9de6ee;
+  font-style: italic;
+  letter-spacing: 0;
+}
+.exp-night-hero {
+  text-align: left;
+  min-height: 76rem;
+  justify-content: center;
+  padding-top: 7rem;
+}
+.exp-night-hero .exp-eyebrow {
+  letter-spacing: 0.15em;
+  color: #d0b9df;
+}
+.exp-night-hero .exp-hero-name {
+  font:
+    800 clamp(12rem, 17vw, 24rem)/0.77 'Barlow Condensed',
+    Impact,
+    sans-serif;
+  letter-spacing: -0.035em;
+  font-style: italic;
+  color: #daf9ff;
+  text-shadow: 0 0 4rem #baf6ff33;
+  max-width: 70rem;
+  margin: 5rem 0 4rem;
+}
+.exp-night-hero .exp-hero-name span {
+  font:
+    italic 0.57em/1.1 Georgia,
+    serif;
+  color: #ff83c1;
+  text-shadow:
+    0 2px 2px #160d2b,
+    0 0 3rem #e96ab833;
+  letter-spacing: -0.06em;
+  margin-top: 0.13em;
+}
+.exp-night-hero .exp-hero-intro {
+  font-size: 2.2rem;
+  text-shadow: 0 2px 3px #160d2b;
+}
+.exp-night-hero .exp-hero-note {
+  color: #e0cbe8;
+  text-shadow: 0 2px 3px #160d2b;
+}
+[data-world='synthwave'] .exp-crossroads {
+  border: 0;
+  gap: 2.6rem;
+  padding-top: 0;
+}
+[data-world='synthwave'] .exp-door {
+  display: block;
+  border-top: 2px solid #f478b8;
+  background: #1a102de8;
+  padding: 3rem;
+  min-height: 22rem;
+}
+[data-world='synthwave'] .exp-door-life {
+  border-color: #8ee4e8;
+}
+[data-world='synthwave'] .exp-door h2 {
+  font-size: 4rem;
+  margin-top: 2rem;
+}
+[data-world='synthwave'] .exp-door-arrow {
+  position: absolute;
+  right: 2.5rem;
+  top: 2.7rem;
+  color: #f478b8;
+}
+[data-world='synthwave'] .exp-door-life .exp-door-arrow {
+  color: #8ee4e8;
+}
+[data-world='synthwave'] .exp-home-chapter,
+[data-world='synthwave'] .exp-home-signoff {
+  background: #160d2bf5;
+  margin-inline: calc(clamp(2.4rem, 5vw, 8rem) * -1);
+  padding-inline: clamp(2.4rem, 5vw, 8rem);
+}
+[data-world='synthwave'] .exp-journal-entry h3 {
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+  font-weight: 600;
+  font-size: 3.8rem;
+  letter-spacing: -0.015em;
+}
+[data-world='synthwave'] .exp-quest-art {
+  background: #25163b;
+  color: #e797c2;
+  text-shadow: 0 0 3rem #f974ba55;
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+  letter-spacing: 0;
+}
+[data-world='synthwave'] .exp-quest-1 .exp-quest-art {
+  color: #94e7ee;
+  background: #122332;
+}
+[data-world='synthwave'] .exp-content-link {
+  background: #1b1130e8;
+  padding: 3rem;
+}
+[data-world='synthwave'] .exp-index {
+  padding-top: 1rem;
+}
+[data-world='synthwave'] .exp-index-title {
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: 8rem;
+}
+[data-world='synthwave'].exp-is-reading .exp-night {
+  opacity: 0.18;
+  transform: scale(1.08);
+}
+[data-world='synthwave'] .exp-reading-surface {
+  margin-block: 4rem;
+  background: #1c1230;
+  border-top: 2px solid #f478b8;
+}
+[data-world='synthwave'] .exp-prose h1 {
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+  font-size: 6.4rem;
+  letter-spacing: -0.01em;
+}
+[data-world='synthwave'] .exp-footer {
+  background: #160d2b;
+}
+/* Cyberpunk: layered city channels with brief local signal events. */
+[data-world='cyberpunk'] {
+  --world-paper: #0d141b;
+  --world-ink: #e0e8e6;
+  --world-muted: #afc1c3;
+  --world-line: #3a5057;
+  --world-panel: #101d26;
+  --world-accent: #e8ad5a;
+  --world-link: #7edcdf;
+  --world-heading: 'Barlow Condensed', Impact, sans-serif;
+}
+.exp-city {
+  position: fixed;
+  inset: 7rem 0 0;
+  pointer-events: none;
+  z-index: -1;
+  display: flex;
+  align-items: end;
+  gap: 1.5rem;
+  opacity: 0.28;
+  overflow: hidden;
+  transition: opacity 500ms;
+}
+.exp-city i {
+  height: 70%;
+  flex: 1;
+  display: block;
+  background:
+    repeating-linear-gradient(90deg, transparent 0, transparent 17px, #477376 18px, #477376 19px),
+    repeating-linear-gradient(0deg, #081018 0, #081018 23px, #3b696b 24px, #3b696b 25px);
+  border-top: 5px solid #e8ad5a;
+}
+.exp-city i:nth-child(2) {
+  height: 95%;
+  border-color: #db5fa6;
+}
+.exp-city i:nth-child(3) {
+  height: 50%;
+  border-color: #62d3d5;
+}
+.exp-city i:nth-child(4) {
+  height: 83%;
+}
+.exp-city-rain {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    110deg,
+    transparent 0,
+    transparent 70px,
+    #99c5d413 71px,
+    transparent 72px
+  );
+  background-size: 100% 200%;
+  animation: exp-rain 8s linear infinite;
+}
+[data-world='cyberpunk'] .exp-header {
+  background: #0b1218ed;
+  border-bottom: 2px solid #e8ad5a;
+  min-height: 8rem;
+  padding-block: 1.6rem;
+}
+[data-world='cyberpunk'] .exp-wordmark {
+  font:
+    700 2.6rem 'Barlow Condensed',
+    Impact,
+    sans-serif;
+  letter-spacing: 0.02em;
+}
+.exp-network {
+  display: grid;
+  grid-template-columns: 21rem minmax(0, 1fr);
+  max-width: 160rem;
+  margin: auto;
+}
+.exp-channel-nav {
+  background: #0b141beb;
+  border-right: 1px solid #3a5057;
+  padding: 4rem 2.8rem;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+.exp-channel-nav .exp-eyebrow {
+  font-size: 1rem;
+  color: #7edcdf;
+}
+.exp-channel-nav strong {
+  font:
+    700 3rem/0.95 'Barlow Condensed',
+    Impact,
+    sans-serif;
+  margin: 2rem 0 4rem;
+}
+.exp-channel-nav a {
+  font:
+    1.1rem/1.6 'Space Mono',
+    monospace;
+  text-decoration: none;
+  border-bottom: 1px solid #3a5057;
+  padding: 1.8rem 0;
+}
+.exp-channel-nav a:hover {
+  color: #e8ad5a;
+}
+[data-world='cyberpunk'] .exp-route-content {
+  padding-inline: clamp(3rem, 4vw, 7rem);
+}
+.exp-cyber-hero {
+  min-height: 70rem;
+  margin-top: 4rem;
+  margin-bottom: 4rem;
+  padding: 3rem 0 3rem 3rem;
+  border-left: 3px solid #e8ad5a;
+}
+.exp-cyber-hero .exp-eyebrow {
+  color: #7edcdf;
+  font-size: 1.1rem;
+}
+.exp-cyber-hero .exp-hero-name {
+  font:
+    800 clamp(9rem, 11vw, 16rem)/0.85 'Barlow Condensed',
+    Impact,
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin: 3rem 0 3.5rem;
+}
+.exp-cyber-hero .exp-hero-name em {
+  font-style: normal;
+  color: #e8ad5a;
+}
+.exp-cyber-hero .exp-hero-intro {
+  font-size: 1.7rem;
+  line-height: 1.65;
+  letter-spacing: 0;
+  max-width: 54rem;
+}
+.exp-signal-label {
+  position: absolute;
+  right: 0;
+  bottom: 5rem;
+  font:
+    1rem/1.5 'Space Mono',
+    monospace;
+  border: 1px dashed #b95b95;
+  color: #d896bf;
+  padding: 1rem;
+  transform: rotate(-3deg);
+}
+[data-world='cyberpunk'] .exp-crossroads {
+  border: 0;
+  gap: 1.6rem;
+}
+[data-world='cyberpunk'] .exp-door {
+  display: block;
+  background: #101d26;
+  border-top: 3px solid #7edcdf;
+  padding: 2.5rem;
+}
+[data-world='cyberpunk'] .exp-door-life {
+  border-color: #dc67a8;
+}
+[data-world='cyberpunk'] .exp-door h2 {
+  font-size: 4rem;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin-top: 1.5rem;
+}
+[data-world='cyberpunk'] .exp-door p {
+  font-size: 1.3rem;
+}
+[data-world='cyberpunk'] .exp-door-arrow {
+  position: absolute;
+  right: 2.5rem;
+  top: 2rem;
+  font-size: 2rem;
+}
+[data-world='cyberpunk'] .exp-chapter-heading h2 {
+  font-size: 5.6rem;
+  letter-spacing: -0.02em;
+}
+[data-world='cyberpunk'] .exp-journal-entry {
+  background: #0d141be8;
+  padding-inline: 1.8rem;
+}
+[data-world='cyberpunk'] .exp-journal-entry h3 {
+  font-size: 3.7rem;
+  letter-spacing: 0;
+}
+[data-world='cyberpunk'] .exp-quest-art {
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+  background: #143538;
+  color: #9cdbd8;
+}
+[data-world='cyberpunk'] .exp-quest-1 .exp-quest-art {
+  background: #332b1c;
+  color: #e8ad5a;
+}
+[data-world='cyberpunk'] .exp-quest-2 .exp-quest-art {
+  background: #301b2e;
+  color: #d999bf;
+}
+[data-world='cyberpunk'] .exp-quest h3 {
+  font-size: 3.2rem;
+  letter-spacing: 0;
+}
+[data-world='cyberpunk'] .exp-index-title {
+  font-size: 8rem;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+[data-world='cyberpunk'] .exp-content-link {
+  background: #101d26ed;
+  padding: 2.6rem 2rem;
+}
+[data-world='cyberpunk'] .exp-link-title {
+  font-size: 3.8rem;
+  letter-spacing: 0;
+}
+[data-world='cyberpunk'] .exp-reading-surface {
+  margin: 4rem auto;
+  background: #101d26;
+  border-top: 3px solid #e8ad5a;
+  max-width: 95rem;
+}
+[data-world='cyberpunk'].exp-is-reading .exp-city {
+  opacity: 0.1;
+}
+[data-world='cyberpunk'] .exp-prose h1 {
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+  font-size: 6rem;
+  letter-spacing: 0;
+}
+[data-world='cyberpunk'] .exp-footer {
+  background: #0b141b;
+}
+/* GeoCities: handmade rooms and independent GIF loops. */
+[data-world='geocities'] {
+  --world-paper: #000054;
+  --world-ink: #ffffcc;
+  --world-muted: #ded1ff;
+  --world-line: #a29bb9;
+  --world-panel: #00002d;
+  --world-accent: #ff9ce9;
+  --world-link: #b6b6ff;
+  --world-heading: 'Times New Roman', serif;
+  --world-body: 'Times New Roman', serif;
+  background-color: #000054;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1px), radial-gradient(#a1a1ff 1px, transparent 1px);
+  background-size:
+    43px 51px,
+    77px 83px;
+  background-position:
+    0 0,
+    15px 30px;
+}
+[data-world='geocities'][data-section='life'] {
+  background-color: #173b13;
+  background-image: repeating-linear-gradient(
+    45deg,
+    #163b12 0,
+    #163b12 5px,
+    #1a4016 5px,
+    #1a4016 10px
+  );
+}
+[data-world='geocities'] .exp-header {
+  border: 3px outset #eee;
+  background: #c0c0c0;
+  color: #111;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.8rem;
+  padding: 0.8rem;
+  margin: 1.2rem;
+  min-height: 0;
+}
+[data-world='geocities'] .exp-wordmark {
+  font:
+    700 1.2rem PCSans,
+    'MS Sans Serif',
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  background: #000080;
+  color: #fff;
+  grid-column: 1/-1;
+  width: 100%;
+  padding: 0.6rem 1rem;
+}
+[data-world='geocities'] .exp-main-nav {
+  background: #eee;
+  padding: 0.2rem 1rem;
+  gap: 2rem;
+  align-self: stretch;
+}
+[data-world='geocities'] .exp-main-nav a {
+  color: #000080;
+  text-decoration: underline;
+  font:
+    1.2rem PCSans,
+    Arial;
+  min-height: 3.8rem;
+}
+[data-world='geocities'] .exp-main-nav a::after {
+  display: none;
+}
+[data-world='geocities'] .exp-route-content {
+  max-width: 115rem;
+  padding-inline: clamp(2rem, 5vw, 6rem);
+}
+.exp-geo-hero {
+  text-align: center;
+  min-height: 54rem;
+  padding-top: 4rem;
+  padding-bottom: 3rem;
+  justify-content: flex-start;
+}
+.exp-geo-stars {
+  font-size: 2.8rem;
+  letter-spacing: 1rem;
+}
+.exp-geo-hero .exp-hero-name {
+  font:
+    700 clamp(4.5rem, 6.2vw, 8rem)/1.05 'Times New Roman',
+    serif;
+  letter-spacing: -0.035em;
+  color: #ffff00;
+  text-shadow: 3px 3px #f0f;
+  margin: 2.5rem 0;
+}
+.exp-geo-hero .exp-hero-intro {
+  font:
+    1.8rem/1.6 'Comic Sans MS',
+    cursive;
+  color: #9ff;
+  letter-spacing: 0;
+}
+.exp-rainbow-rule {
+  height: 7px;
+  width: 100%;
+  background: linear-gradient(90deg, red, #ff0, #0f0, cyan, blue, #f0f);
+  margin: 2.6rem 0;
+}
+.exp-gif-garden {
+  margin: 1rem 0 2rem;
+  min-height: 13rem;
+}
+.exp-gif-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  min-height: 8rem;
+}
+.exp-gif-row img {
+  max-width: 144px;
+  height: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+  flex: none;
+}
+.exp-gif-garden button {
+  color: #ffffcc;
+  background: #000080;
+  border: 2px outset #ddd;
+  font:
+    1.1rem PCSans,
+    Arial;
+  padding: 0.8rem 1.4rem;
+  margin-top: 1.5rem;
+  min-height: 3.6rem;
+}
+.exp-geo-greeting {
+  font-size: 1.6rem;
+  margin-top: 1rem;
+}
+[data-world='geocities'] .exp-crossroads {
+  border: 0;
+  padding-top: 1.6rem;
+  gap: 2rem;
+}
+[data-world='geocities'] .exp-door {
+  display: block;
+  border: 4px ridge #c0c0c0;
+  background: #00002d;
+  text-align: center;
+  padding: 2.5rem 2rem;
+}
+[data-world='geocities'] .exp-door h2 {
+  font:
+    700 3.8rem 'Times New Roman',
+    serif;
+  color: #ff9ce9;
+  letter-spacing: 0;
+  margin: 1rem 0;
+}
+[data-world='geocities'] .exp-door p {
+  margin: 1rem auto;
+  color: #c8bdff;
+  font-size: 1.7rem;
+}
+[data-world='geocities'] .exp-door-number {
+  color: #ff0;
+  font-family: 'Comic Sans MS', cursive;
+}
+[data-world='geocities'] .exp-door-arrow {
+  display: block;
+  font-size: 2rem;
+  color: #aaf;
+  margin-top: 1rem;
+}
+[data-world='geocities'] .exp-home-chapter {
+  border: 4px ridge #c0c0c0;
+  background: #00002de8;
+  padding: 3rem;
+  margin-bottom: 3rem;
+}
+[data-world='geocities'] .exp-chapter-heading h2 {
+  font:
+    700 4.3rem/1.05 'Times New Roman',
+    serif;
+  letter-spacing: -0.02em;
+  color: #ffff00;
+  text-shadow: 2px 2px #9b009b;
+}
+[data-world='geocities'] .exp-journal-entry h3 {
+  font:
+    700 2.8rem/1.2 'Times New Roman',
+    serif;
+  letter-spacing: 0;
+  color: #b6b6ff;
+  text-decoration: underline;
+}
+[data-world='geocities'] .exp-journal-entry:visited h3 {
+  color: #e3adf8;
+}
+[data-world='geocities'] .exp-quest-list {
+  gap: 2rem;
+}
+[data-world='geocities'] .exp-quest-art {
+  height: 16rem;
+  font:
+    700 8rem 'Times New Roman',
+    serif;
+  border: 3px outset #ccc;
+  background: #000080;
+  color: #ffff00;
+  letter-spacing: 0;
+}
+[data-world='geocities'] .exp-quest-1 .exp-quest-art {
+  background: #630067;
+  color: #0ff;
+}
+[data-world='geocities'] .exp-quest-2 .exp-quest-art {
+  background: #004a22;
+  color: #ff0;
+}
+[data-world='geocities'] .exp-quest h3 {
+  color: #b6b6ff;
+  text-decoration: underline;
+  font-family: 'Times New Roman', serif;
+  font-size: 2.6rem;
+  letter-spacing: 0;
+}
+[data-world='geocities'] .exp-quest p,
+[data-world='geocities'] .exp-journal-entry p {
+  font-size: 1.6rem;
+  color: #ded1ff;
+}
+.exp-geo-extras {
+  text-align: center;
+  padding: 2rem 0 4rem;
+}
+.exp-construction {
+  display: inline-block;
+  background: repeating-linear-gradient(45deg, #ff0 0, #ff0 12px, #111 12px, #111 24px);
+  color: #fff;
+  text-shadow: 1px 1px #000;
+  font:
+    700 1.2rem Arial,
+    sans-serif;
+  border: 2px outset #ddd;
+  padding: 1rem 2rem;
+  margin: 2rem;
+}
+.exp-personal-counter {
+  font-size: 1.4rem;
+  margin: 2rem 0;
+}
+.exp-personal-counter span {
+  font: 1.6rem monospace;
+  color: #0f0;
+  background: #000;
+  border: 2px inset #ccc;
+  letter-spacing: 0.16em;
+  padding: 0.3rem 0.8rem;
+  margin-left: 1rem;
+}
+.exp-personal-counter small {
+  font-size: 1.1rem;
+  display: block;
+  margin-top: 1rem;
+}
+.exp-webring {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin: 3rem 0;
+  font-size: 1.5rem;
+}
+.exp-webring button {
+  background: none;
+  border: 0;
+  color: #b6b6ff;
+  text-decoration: underline;
+  font: inherit;
+  min-height: 4.4rem;
+}
+[data-world='geocities'] .exp-home-signoff {
+  padding: 4rem 2rem;
+  border: 3px ridge #ccc;
+  background: #00002d;
+  text-align: center;
+  margin-bottom: 4rem;
+}
+[data-world='geocities'] .exp-home-signoff p {
+  font-size: 4rem;
+  color: #ffff00;
+}
+[data-world='geocities'] .exp-index-title {
+  font-family: 'Times New Roman', serif;
+  color: #ffff00;
+  text-shadow: 2px 2px #f0f;
+  letter-spacing: -0.02em;
+}
+[data-world='geocities'] .exp-link-list {
+  background: #00002d;
+  border: 4px ridge #bbb;
+  padding: 0 2rem;
+}
+[data-world='geocities'] .exp-link-title {
+  font:
+    700 3.2rem/1.2 'Times New Roman',
+    serif;
+  color: #b6b6ff;
+  text-decoration: underline;
+  letter-spacing: 0;
+}
+[data-world='geocities'] .exp-content-link:visited .exp-link-title {
+  color: #e3adf8;
+}
+[data-world='geocities'] .exp-reading-surface {
+  background: #fff8db;
+  color: #1c1b38;
+  margin-block: 3rem;
+  border: 5px ridge #c0c0c0;
+  --world-ink: #1c1b38;
+  --world-muted: #5d5570;
+  --world-line: #a49b87;
+  --world-link: #0000bb;
+}
+[data-world='geocities'] .exp-prose h1 {
+  font-family: 'Times New Roman', serif;
+  font-size: 5.6rem;
+  letter-spacing: -0.025em;
+}
+[data-world='geocities'] .exp-prose p,
+[data-world='geocities'] .exp-prose li {
+  font-size: 1.9rem;
+}
+[data-world='geocities'] .exp-footer {
+  margin: 1.2rem;
+  border: 3px ridge #bbb;
+  background: #000054;
+  font-family: 'Times New Roman', serif;
+  font-size: 1.3rem;
+}
+/* Windows content uses a document scale, independent of desktop chrome. */
+[data-world='windows-98'] {
+  --world-paper: #008080;
+  --world-ink: #111;
+  --world-muted: #444;
+  --world-line: #aaa;
+  --world-panel: #eee;
+  --world-accent: #000080;
+  --world-link: #0000bb;
+  --world-heading: 'MS Sans Serif', Arial, sans-serif;
+  --world-body: 'MS Sans Serif', Arial, sans-serif;
+}
+[data-world='windows-98'] .exp-route-content {
+  padding: 2.8rem;
+  min-height: 50rem;
+  max-width: none;
+}
+[data-world='windows-98'] .exp-hero {
+  min-height: 0;
+  padding: 1rem 0 2rem;
+}
+[data-world='windows-98'] .exp-hero-name {
+  font:
+    700 3rem/1.25 'MS Sans Serif',
+    Arial;
+  letter-spacing: 0;
+  margin: 1.5rem 0 2rem;
+}
+[data-world='windows-98'] .exp-hero-intro {
+  font:
+    1.3rem/1.8 'MS Sans Serif',
+    Arial;
+  letter-spacing: 0;
+  max-width: 55rem;
+}
+[data-world='windows-98'] .exp-hero-note {
+  font:
+    1.2rem/1.8 'MS Sans Serif',
+    Arial;
+  max-width: 55rem;
+}
+[data-world='windows-98'] .exp-eyebrow {
+  font:
+    1.1rem/1.5 'MS Sans Serif',
+    Arial;
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-world='windows-98'] .exp-crossroads {
+  gap: 2rem;
+  border-top: 0;
+  padding-block: 1rem 3rem;
+}
+[data-world='windows-98'] .exp-door {
+  border: 1px solid #aaa;
+  padding: 1.5rem;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  background: #f6f6f6;
+}
+[data-world='windows-98'] .exp-door h2 {
+  font:
+    700 1.5rem/1.4 'MS Sans Serif',
+    Arial;
+  letter-spacing: 0;
+  color: #000080;
+}
+[data-world='windows-98'] .exp-door p {
+  font:
+    1.2rem/1.7 'MS Sans Serif',
+    Arial;
+  margin-top: 1rem;
+}
+[data-world='windows-98'] .exp-door-arrow {
+  display: none;
+}
+[data-world='windows-98'] .exp-home-chapter {
+  padding-block: 3rem;
+}
+[data-world='windows-98'] .exp-chapter-heading {
+  margin-bottom: 2rem;
+  gap: 1.5rem;
+}
+[data-world='windows-98'] .exp-chapter-heading h2 {
+  font:
+    700 2.1rem/1.3 'MS Sans Serif',
+    Arial;
+  letter-spacing: 0;
+  margin-top: 1rem;
+}
+[data-world='windows-98'] .exp-chapter-heading > a {
+  font:
+    1.1rem/1.5 'MS Sans Serif',
+    Arial;
+}
+[data-world='windows-98'] .exp-journal-entry {
+  grid-template-columns: 2rem 1fr 2rem;
+  gap: 1rem;
+  padding: 2rem 0;
+}
+[data-world='windows-98'] .exp-journal-entry h3 {
+  font:
+    700 1.5rem/1.5 'MS Sans Serif',
+    Arial;
+  letter-spacing: 0;
+  color: #000080;
+}
+[data-world='windows-98'] .exp-journal-entry p {
+  font:
+    1.2rem/1.7 'MS Sans Serif',
+    Arial;
+}
+[data-world='windows-98'] .exp-quest-list {
+  gap: 1.6rem;
+}
+[data-world='windows-98'] .exp-quest-art {
+  height: 12rem;
+  font-size: 6rem;
+  margin-bottom: 1rem;
+}
+[data-world='windows-98'] .exp-quest h3 {
+  font:
+    700 1.5rem/1.4 'MS Sans Serif',
+    Arial;
+  letter-spacing: 0;
+  color: #000080;
+}
+[data-world='windows-98'] .exp-quest p {
+  font:
+    1.2rem/1.7 'MS Sans Serif',
+    Arial;
+}
+[data-world='windows-98'] .exp-home-signoff {
+  padding-block: 3rem;
+}
+[data-world='windows-98'] .exp-home-signoff p {
+  font:
+    700 2rem/1.4 'MS Sans Serif',
+    Arial;
+  letter-spacing: 0;
+}
+[data-world='windows-98'] .exp-index-title,
+[data-world='windows-98'] .exp-page-heading {
+  font:
+    700 2.8rem/1.3 'MS Sans Serif',
+    Arial;
+  letter-spacing: 0;
+}
+[data-world='windows-98'] .exp-index-description {
+  font:
+    1.3rem/1.8 'MS Sans Serif',
+    Arial;
+  margin-bottom: 2rem;
+}
+[data-world='windows-98'] .exp-content-link {
+  grid-template-columns: 2.5rem 1fr 2rem;
+  gap: 1.5rem;
+  padding: 2rem 0;
+}
+[data-world='windows-98'] .exp-link-title {
+  font:
+    700 1.6rem/1.4 'MS Sans Serif',
+    Arial;
+  letter-spacing: 0;
+  color: #000080;
+}
+[data-world='windows-98'] .exp-link-description {
+  font:
+    1.2rem/1.7 'MS Sans Serif',
+    Arial;
+}
+[data-world='windows-98'] .exp-link-meta {
+  font:
+    1rem/1.5 'MS Sans Serif',
+    Arial;
+  text-transform: none;
+}
+[data-world='windows-98'] .exp-prose {
+  max-width: 78rem !important;
+}
+[data-world='windows-98'] .exp-prose h1 {
+  font:
+    700 2.8rem/1.3 'MS Sans Serif',
+    Arial;
+  letter-spacing: 0;
+}
+[data-world='windows-98'] .exp-prose h2 {
+  font:
+    700 2rem/1.4 'MS Sans Serif',
+    Arial;
+  letter-spacing: 0;
+}
+[data-world='windows-98'] .exp-prose h3 {
+  font:
+    700 1.6rem/1.4 'MS Sans Serif',
+    Arial;
+  letter-spacing: 0;
+}
+[data-world='windows-98'] .exp-prose p,
+[data-world='windows-98'] .exp-prose li {
+  font:
+    1.4rem/1.8 'MS Sans Serif',
+    Arial;
+}
+[data-world='windows-98'] .exp-breadcrumb {
+  font:
+    1.1rem/1.5 'MS Sans Serif',
+    Arial;
+  margin-bottom: 2rem;
+}
+/* Deliberate mobile compositions, rather than scaled desktop layouts. */
+@media (max-width: 1050px) {
+  .exp-header {
+    gap: 2rem;
+    padding-inline: 3rem;
+  }
+  .exp-main-nav {
+    gap: 1.8rem;
+  }
+  .exp-main-nav a {
+    font-size: 1.15rem;
+  }
+  .exp-route-content {
+    padding-inline: 3rem;
+  }
+  .exp-hero-name {
+    font-size: clamp(7rem, 13vw, 15rem);
+  }
+  [data-world='bauhaus'] .exp-bau-hero {
+    grid-template-columns: 1.1fr 1fr;
+    min-height: 66rem;
+  }
+  .exp-bau-orbit {
+    height: 44rem;
+  }
+  .exp-bau-circle {
+    width: 25rem;
+  }
+  .exp-bau-square {
+    width: 16rem;
+  }
+  .exp-bau-bar {
+    height: 40rem;
+    width: 3.5rem;
+  }
+  .exp-workspace {
+    grid-template-columns: 19rem minmax(0, 1fr);
+  }
+  .exp-file-tree {
+    padding: 2.8rem 1.6rem;
+  }
+  .exp-file-tree a {
+    font-size: 1rem;
+  }
+  .exp-network {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+  .exp-channel-nav {
+    padding: 3rem 2rem;
+  }
+  .exp-channel-nav a {
+    font-size: 1rem;
+  }
+  .exp-cyber-hero .exp-hero-name {
+    font-size: 12rem;
+  }
+  .exp-signal-label {
+    position: static;
+    align-self: start;
+    margin-top: 2rem;
+  }
+  .exp-crossroads {
+    gap: 2rem;
+  }
+  .exp-door {
+    gap: 1.4rem;
+  }
+  .exp-door h2 {
+    font-size: 3rem;
+  }
+  .exp-door p {
+    font-size: 1.3rem;
+  }
+  .exp-chapter-heading h2 {
+    font-size: 4.8rem;
+  }
+  .exp-quest-art {
+    height: 18rem;
+  }
+  .exp-quest h3 {
+    font-size: 2.2rem;
+  }
+  [data-world='synthwave'] .exp-home-chapter,
+  [data-world='synthwave'] .exp-home-signoff {
+    margin-inline: -3rem;
+    padding-inline: 3rem;
+  }
+}
+@media (max-width: 760px) {
+  .exp-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 1.6rem 2rem;
+    gap: 1.2rem 1.4rem;
+    min-height: 0;
+  }
+  .exp-wordmark {
+    font-size: 1.6rem;
+    white-space: normal;
+    max-width: 16rem;
+  }
+  .exp-main-nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--world-line);
+    padding-top: 0.6rem;
+    width: 100%;
+  }
+  .exp-main-nav a {
+    font-size: 1.15rem;
+    min-height: 4rem;
+  }
+  .exp-header > [data-theme-trigger] {
+    justify-self: end;
+    max-width: 18rem;
+  }
+  .exp-route-content {
+    padding: 3.2rem 2rem 5rem;
+    min-height: 60svh;
+  }
+  .exp-eyebrow {
+    font-size: 1rem;
+    letter-spacing: 0.035em;
+  }
+  .exp-breadcrumb {
+    font-size: 1.1rem;
+    margin-bottom: 2.8rem;
+    gap: 0.8rem;
+    line-height: 1.7;
+  }
+  .exp-index-title,
+  .exp-page-heading {
+    font-size: clamp(3.8rem, 10vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+  }
+  .exp-index-description {
+    font-size: 1.6rem;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+  .exp-content-link {
+    grid-template-columns: 2.3rem minmax(0, 1fr) 2rem;
+    gap: 1.3rem;
+    padding: 2.5rem 0;
+  }
+  .exp-link-title {
+    font-size: 2.4rem;
+  }
+  .exp-link-description {
+    font-size: 1.4rem;
+    line-height: 1.7;
+  }
+  .exp-link-meta {
+    font-size: 0.95rem;
+  }
+  .exp-link-number {
+    font-size: 1rem;
+  }
+  .exp-link-arrow {
+    font-size: 2.2rem;
+  }
+  .exp-site .exp-prose h1 {
+    font-size: clamp(3.4rem, 9vw, 4.8rem);
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    margin-bottom: 2.5rem;
+  }
+  .exp-site .exp-prose h2 {
+    font-size: 2.7rem;
+  }
+  .exp-site .exp-prose h3 {
+    font-size: 2.2rem;
+  }
+  .exp-site .exp-prose p,
+  .exp-site .exp-prose li {
+    font-size: 1.6rem;
+    line-height: 1.8;
+  }
+  .exp-reading-surface {
+    padding-block: 3rem 5rem;
+  }
+  .exp-reading-end {
+    font-size: 1.2rem;
+    margin-top: 4rem;
+    gap: 1.8rem;
+  }
+  .exp-footer {
+    padding: 2.6rem 2rem;
+    font-size: 1rem;
+  }
+  .exp-footer > div {
+    gap: 2rem;
+  }
+  .exp-footer button {
+    min-height: 4.4rem;
+  }
+  .exp-hero {
+    min-height: 60rem;
+    padding: 4rem 0 6rem;
+    justify-content: flex-start;
+  }
+  .exp-hero-name {
+    font-size: clamp(7rem, 17vw, 11rem);
+    line-height: 0.9;
+    margin: 3rem 0 2.5rem;
+  }
+  .exp-hero-intro {
+    font-size: 2.3rem;
+    line-height: 1.4;
+  }
+  .exp-hero-note {
+    font-size: 1.5rem;
+    line-height: 1.75;
+    max-width: 34rem;
+  }
+  .exp-explore-cue {
+    bottom: 2rem;
+    left: 0;
+    font-size: 0.9rem;
+  }
+  .exp-crossroads {
+    grid-template-columns: 1fr;
+    padding-block: 2.4rem 4rem;
+    gap: 3rem;
+  }
+  .exp-door {
+    grid-template-columns: 2.2rem minmax(0, 1fr) 2rem;
+    gap: 1.2rem;
+    padding-top: 1.8rem;
+    border-top-width: 4px;
+  }
+  .exp-door h2 {
+    font-size: 3.1rem;
+  }
+  .exp-door p {
+    font-size: 1.4rem;
+    margin-top: 1rem;
+  }
+  .exp-door-number {
+    font-size: 1rem;
+  }
+  .exp-door-arrow {
+    font-size: 2.3rem;
+  }
+  .exp-home-chapter {
+    padding-block: 4.5rem;
+  }
+  .exp-chapter-heading {
+    display: block;
+    margin-bottom: 3rem;
+  }
+  .exp-chapter-heading h2 {
+    font-size: 3.8rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .exp-chapter-heading > a {
+    font-size: 1.2rem;
+    display: inline-block;
+    min-height: 3rem;
+  }
+  .exp-journal-entry {
+    grid-template-columns: 2rem 1fr 1.8rem;
+    gap: 1.3rem;
+    padding-block: 2.5rem;
+  }
+  .exp-entry-number {
+    font-size: 1rem;
+  }
+  .exp-journal-entry h3 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+  }
+  .exp-journal-entry p {
+    font-size: 1.4rem;
+    line-height: 1.7;
+  }
+  .exp-journal-entry > span:last-child {
+    font-size: 2.1rem;
+  }
+  .exp-quest-list {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .exp-quest {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    column-gap: 1.8rem;
+    align-items: start;
+  }
+  .exp-quest-art {
+    grid-column: 1;
+    grid-row: 1/5;
+    width: 10rem;
+    height: 13rem;
+    font-size: 7rem;
+    margin: 0;
+  }
+  .exp-quest .exp-eyebrow {
+    grid-column: 2;
+    font-size: 0.85rem;
+    letter-spacing: 0;
+    line-height: 1.7;
+  }
+  .exp-quest h3 {
+    grid-column: 2;
+    font-size: 2.4rem;
+    margin-top: 0.8rem;
+  }
+  .exp-quest p {
+    grid-column: 2;
+    font-size: 1.3rem;
+    margin: 1rem 0 1.5rem;
+    line-height: 1.7;
+  }
+  .exp-quest-open {
+    grid-column: 2;
+    font-size: 1.15rem;
+  }
+  .exp-quest-2 .exp-quest-art {
+    font-size: 4.5rem;
+  }
+  .exp-home-signoff {
+    padding-block: 4.5rem 5.5rem;
+  }
+  .exp-home-signoff p {
+    font-size: 4.2rem;
+    margin: 1.8rem 0 2.6rem;
+  }
+  .exp-home-signoff > a {
+    font-size: 1.2rem;
+    margin-right: 2rem;
+  }
+  [data-world='bauhaus'] .exp-bau-hero {
+    display: flex;
+    min-height: 0;
+    padding-top: 4rem;
+    padding-bottom: 5rem;
+  }
+  .exp-bau-hero .exp-hero-copy {
+    width: 100%;
+  }
+  .exp-bau-hero .exp-hero-name {
+    font-size: clamp(7.6rem, 20vw, 13rem);
+  }
+  .exp-bau-hero .exp-hero-note {
+    max-width: 100%;
+  }
+  .exp-bau-hero .exp-explore-cue {
+    position: static;
+    margin-top: 2rem;
+    order: 3;
+  }
+  .exp-bau-orbit {
+    height: 25rem;
+    width: 100%;
+    max-width: 38rem;
+    margin: 3rem 0 0;
+    align-self: start;
+    transform: translateX(calc(var(--journey) * 15px));
+  }
+  .exp-bau-circle {
+    width: 19rem;
+    top: 0;
+    right: 12%;
+  }
+  .exp-bau-square {
+    width: 12rem;
+    bottom: 0;
+    right: 2%;
+  }
+  .exp-bau-bar {
+    width: 2.5rem;
+    height: 23rem;
+    left: 12%;
+    top: 0;
+  }
+  .exp-bau-orbit > span {
+    font-size: 0.8rem;
+    bottom: 1rem;
+  }
+  [data-world='bauhaus'] .exp-journal-entry:nth-child(2) {
+    margin-left: 0;
+  }
+  [data-world='bauhaus'] .exp-sidequests .exp-chapter-heading {
+    border-left-width: 5px;
+    padding-left: 1.6rem;
+  }
+  [data-world='bauhaus'].exp-is-reading .exp-prose {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .exp-fut-hero {
+    min-height: 65rem;
+    padding-top: 4rem;
+  }
+  .exp-fut-name-wrap {
+    max-width: 100%;
+    margin: 4rem 0 4rem;
+    transform: rotate(-7deg);
+    transform-origin: 45% 50%;
+  }
+  .exp-fut-name-wrap .exp-hero-name,
+  .exp-fut-echo {
+    font-size: clamp(5.6rem, 16vw, 11.5rem);
+    letter-spacing: -0.075em;
+    line-height: 0.86;
+  }
+  .exp-fut-echo {
+    top: 1.2rem;
+    left: 1rem;
+  }
+  .exp-fut-aside {
+    position: static;
+    align-self: end;
+    margin-top: 0;
+    font-size: 2.2rem;
+  }
+  .exp-fut-aside strong {
+    font-size: 3.8rem;
+  }
+  .exp-fut-hero .exp-hero-intro {
+    font-size: 2.1rem;
+    max-width: 30rem;
+    margin-top: 2rem;
+  }
+  .exp-fut-force {
+    height: 15rem;
+    width: 33%;
+    right: 0;
+    bottom: 3rem;
+    opacity: 0.4;
+  }
+  [data-world='futurism'] .exp-crossroads {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  [data-world='futurism'] .exp-door h2 {
+    font-size: 3.7rem;
+  }
+  [data-world='futurism'] .exp-door-life {
+    transform: none;
+  }
+  [data-world='futurism'] .exp-door-arrow {
+    bottom: auto;
+    top: 2rem;
+  }
+  [data-world='futurism'] .exp-journal-entry:nth-child(n),
+  [data-world='futurism'] .exp-content-link:nth-child(even) {
+    margin-left: 0;
+  }
+  [data-world='futurism'] .exp-quest-art {
+    transform: none;
+  }
+  [data-world='futurism'].exp-is-reading .exp-prose {
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  [data-world='futurism'] .exp-prose p,
+  [data-world='futurism'] .exp-prose li {
+    font-size: 1.8rem;
+  }
+  [data-world='solarized-dark'] .exp-header {
+    padding: 1.4rem 2rem;
+    grid-template-columns: 1fr auto;
+  }
+  [data-world='solarized-dark'] .exp-main-nav {
+    display: none;
+  }
+  .exp-workspace {
+    display: block;
+  }
+  .exp-file-panel {
+    display: none;
+  }
+  .exp-mobile-files {
+    display: block;
+    border-bottom: 1px solid #31545b;
+    background: #073642;
+  }
+  .exp-mobile-files summary {
+    padding: 1.4rem 2rem;
+    min-height: 5rem;
+    font:
+      1.1rem 'Space Mono',
+      monospace;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .exp-mobile-files summary span {
+    font-size: 2rem;
+  }
+  .exp-mobile-files[open] summary span {
+    transform: rotate(45deg);
+  }
+  .exp-mobile-files .exp-file-tree {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.8rem;
+    padding: 1.5rem 2rem 2.5rem;
+  }
+  .exp-mobile-files .exp-file-tree a {
+    font-size: 1rem;
+    padding: 0.8rem 0;
+  }
+  .exp-mobile-files .exp-eyebrow,
+  .exp-mobile-files .exp-tree-label {
+    grid-column: 1/-1;
+    margin-top: 0.8rem;
+    margin-bottom: 0;
+  }
+  .exp-document-tabs {
+    padding: 0.5rem 1rem;
+    gap: 0.4rem;
+  }
+  .exp-document-tab {
+    max-width: 16rem;
+    min-height: 3.6rem;
+    border: 1px solid #31545b;
+  }
+  .exp-document-tab a {
+    font-size: 0.9rem;
+    padding: 0.8rem;
+  }
+  .exp-document-tab button {
+    min-height: 3.5rem;
+    width: 3rem;
+    font-size: 1.6rem;
+  }
+  [data-world='solarized-dark'] .exp-route-content {
+    padding: 3rem 2rem;
+  }
+  [data-world='solarized-dark'] .exp-hero {
+    min-height: 0;
+    padding: 1rem 0 4rem;
+  }
+  [data-world='solarized-dark'] .exp-hero-name {
+    font-size: clamp(2.7rem, 7.5vw, 4.2rem);
+    line-height: 1.27;
+    margin: 2rem 0 2.6rem;
+  }
+  [data-world='solarized-dark'] .exp-hero-intro {
+    font-size: 1.3rem;
+    line-height: 1.95;
+  }
+  [data-world='solarized-dark'] .exp-hero-note {
+    font-size: 1.2rem;
+    line-height: 1.95;
+  }
+  .exp-editor-caret {
+    margin-top: 2rem;
+  }
+  [data-world='solarized-dark'] .exp-crossroads {
+    padding-top: 0;
+  }
+  [data-world='solarized-dark'] .exp-door {
+    grid-template-columns: 1fr 2rem;
+    gap: 1rem;
+    padding-block: 2rem;
+  }
+  [data-world='solarized-dark'] .exp-door-number {
+    grid-column: 1/-1;
+  }
+  [data-world='solarized-dark'] .exp-door h2 {
+    font-size: 1.9rem;
+  }
+  [data-world='solarized-dark'] .exp-door p {
+    font-size: 1.1rem;
+  }
+  [data-world='solarized-dark'] .exp-chapter-heading h2 {
+    font-size: 2.5rem;
+  }
+  [data-world='solarized-dark'] .exp-journal-entry {
+    grid-template-columns: 1fr 1.5rem;
+    gap: 1rem;
+  }
+  [data-world='solarized-dark'] .exp-entry-number {
+    display: none;
+  }
+  [data-world='solarized-dark'] .exp-journal-entry h3 {
+    font-size: 1.8rem;
+  }
+  [data-world='solarized-dark'] .exp-quest-art {
+    width: 8rem;
+    height: 11rem;
+    font-size: 6rem;
+  }
+  [data-world='solarized-dark'] .exp-quest {
+    grid-template-columns: 8rem 1fr;
+    gap: 1rem 1.5rem;
+  }
+  [data-world='solarized-dark'] .exp-quest h3 {
+    font-size: 1.6rem;
+  }
+  [data-world='solarized-dark'] .exp-quest p {
+    font-size: 1.1rem;
+  }
+  [data-world='solarized-dark'] .exp-home-signoff p {
+    font-size: 2.7rem;
+  }
+  [data-world='solarized-dark'] .exp-index-title {
+    font-size: 3rem;
+  }
+  [data-world='solarized-dark'] .exp-index-description {
+    font-size: 1.3rem;
+  }
+  [data-world='solarized-dark'] .exp-link-title {
+    font-size: 1.9rem;
+  }
+  [data-world='solarized-dark'] .exp-link-description {
+    font-size: 1.2rem;
+  }
+  [data-world='solarized-dark'] .exp-prose h1 {
+    font-size: 3rem;
+  }
+  [data-world='solarized-dark'] .exp-prose h2 {
+    font-size: 2.4rem;
+  }
+  [data-world='solarized-dark'] .exp-prose p,
+  [data-world='solarized-dark'] .exp-prose li {
+    font-size: 1.35rem;
+    line-height: 1.95;
+  }
+  .exp-night-hero {
+    min-height: 65rem;
+    padding-top: 5rem;
+  }
+  .exp-night-hero .exp-eyebrow {
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+  }
+  .exp-night-hero .exp-hero-name {
+    font-size: clamp(10rem, 27vw, 16rem);
+    margin: 4rem 0 3rem;
+  }
+  .exp-night-hero .exp-hero-intro {
+    font-size: 1.8rem;
+  }
+  .exp-night-hero .exp-hero-note {
+    font-size: 1.5rem;
+    max-width: 30rem;
+  }
+  .exp-night-hero .exp-explore-cue {
+    bottom: 4rem;
+  }
+  .exp-sun {
+    right: -2rem;
+    top: 44%;
+    width: 23rem;
+    opacity: 0.7;
+  }
+  .exp-ridge {
+    height: 25%;
+    bottom: 12%;
+  }
+  .exp-grid-floor {
+    bottom: -42%;
+    height: 61%;
+    animation-duration: 15s;
+  }
+  [data-world='synthwave'] .exp-crossroads {
+    gap: 1.6rem;
+  }
+  [data-world='synthwave'] .exp-door {
+    padding: 2.3rem;
+    min-height: 18rem;
+  }
+  [data-world='synthwave'] .exp-door h2 {
+    font-size: 3.2rem;
+  }
+  [data-world='synthwave'] .exp-home-chapter,
+  [data-world='synthwave'] .exp-home-signoff {
+    margin-inline: -2rem;
+    padding-inline: 2rem;
+  }
+  [data-world='synthwave'] .exp-journal-entry h3 {
+    font-size: 3rem;
+  }
+  [data-world='synthwave'] .exp-quest-art {
+    height: 14rem;
+  }
+  [data-world='synthwave'] .exp-content-link {
+    padding: 2.4rem 1.5rem;
+  }
+  [data-world='synthwave'] .exp-index-title {
+    font-size: 5.8rem;
+  }
+  [data-world='synthwave'] .exp-reading-surface {
+    margin-block: 2rem;
+  }
+  [data-world='synthwave'] .exp-prose h1 {
+    font-size: 4.5rem;
+  }
+  [data-world='cyberpunk'] .exp-header {
+    padding: 1.3rem 2rem;
+  }
+  [data-world='cyberpunk'] .exp-wordmark {
+    font-size: 2rem;
+    max-width: 14rem;
+  }
+  [data-world='cyberpunk'] .exp-main-nav {
+    display: none;
+  }
+  .exp-network {
+    display: block;
+  }
+  .exp-channel-nav {
+    display: flex;
+    flex-direction: row;
+    gap: 0.6rem 1.6rem;
+    flex-wrap: wrap;
+    padding: 1.2rem 2rem;
+    border-right: 0;
+    border-bottom: 1px solid #3a5057;
+  }
+  .exp-channel-nav .exp-eyebrow,
+  .exp-channel-nav strong {
+    display: none;
+  }
+  .exp-channel-nav a {
+    font-size: 0.95rem;
+    border: 0;
+    padding: 0.7rem 0;
+  }
+  .exp-city {
+    inset: 8rem 0 0;
+    gap: 0.8rem;
+    opacity: 0.22;
+  }
+  [data-world='cyberpunk'] .exp-route-content {
+    padding: 2.8rem 2rem 4rem;
+  }
+  .exp-cyber-hero {
+    min-height: 0;
+    margin-block: 1.5rem 3rem;
+    padding: 1rem 0 1rem 1.7rem;
+  }
+  .exp-cyber-hero .exp-eyebrow {
+    font-size: 0.85rem;
+  }
+  .exp-cyber-hero .exp-hero-name {
+    font-size: clamp(7.8rem, 22vw, 12rem);
+    margin: 2.4rem 0 2.8rem;
+  }
+  .exp-cyber-hero .exp-hero-intro {
+    font-size: 1.4rem;
+    line-height: 1.8;
+  }
+  .exp-signal-label {
+    font-size: 0.85rem;
+    margin-top: 2.3rem;
+    padding: 0.8rem;
+  }
+  [data-world='cyberpunk'] .exp-crossroads {
+    gap: 1.5rem;
+    padding-bottom: 3rem;
+  }
+  [data-world='cyberpunk'] .exp-door {
+    padding: 2rem;
+  }
+  [data-world='cyberpunk'] .exp-door h2 {
+    font-size: 3.3rem;
+  }
+  [data-world='cyberpunk'] .exp-chapter-heading h2 {
+    font-size: 4rem;
+  }
+  [data-world='cyberpunk'] .exp-journal-entry {
+    padding-inline: 1rem;
+  }
+  [data-world='cyberpunk'] .exp-journal-entry h3 {
+    font-size: 3rem;
+  }
+  [data-world='cyberpunk'] .exp-quest h3 {
+    font-size: 2.8rem;
+  }
+  [data-world='cyberpunk'] .exp-index-title {
+    font-size: 5.8rem;
+  }
+  [data-world='cyberpunk'] .exp-content-link {
+    padding: 2.3rem 1.2rem;
+  }
+  [data-world='cyberpunk'] .exp-link-title {
+    font-size: 3rem;
+  }
+  [data-world='cyberpunk'] .exp-reading-surface {
+    margin-block: 2rem;
+  }
+  [data-world='cyberpunk'] .exp-prose h1 {
+    font-size: 4.4rem;
+  }
+  [data-world='geocities'] .exp-header {
+    margin: 0.8rem;
+    padding: 0.6rem;
+    gap: 0.7rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  [data-world='geocities'] .exp-main-nav {
+    grid-column: 1;
+    grid-row: auto;
+    border: 0;
+    padding: 0.2rem 0.6rem;
+    gap: 1.2rem;
+    justify-content: start;
+    flex-wrap: wrap;
+  }
+  [data-world='geocities'] .exp-main-nav a {
+    font-size: 1rem;
+    min-height: 3.6rem;
+  }
+  [data-world='geocities'] .exp-route-content {
+    padding: 2.5rem 1.6rem 4rem;
+  }
+  .exp-geo-hero {
+    padding-top: 2rem;
+    min-height: 0;
+    padding-bottom: 3rem;
+  }
+  .exp-geo-stars {
+    font-size: 2rem;
+    letter-spacing: 0.7rem;
+  }
+  .exp-geo-hero .exp-hero-name {
+    font-size: clamp(3.6rem, 10vw, 5.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin: 2rem 0;
+  }
+  .exp-geo-hero .exp-hero-intro {
+    font-size: 1.6rem;
+  }
+  .exp-gif-row {
+    gap: 1.4rem;
+    min-height: 15rem;
+  }
+  .exp-gif-row img:first-child {
+    max-width: 120px;
+  }
+  .exp-gif-garden button {
+    min-height: 4.4rem;
+  }
+  .exp-geo-greeting {
+    font-size: 1.6rem;
+    line-height: 1.5;
+  }
+  .exp-rainbow-rule {
+    margin: 2rem 0;
+  }
+  [data-world='geocities'] .exp-crossroads {
+    padding-top: 0;
+  }
+  [data-world='geocities'] .exp-door {
+    padding: 2.2rem 1.7rem;
+  }
+  [data-world='geocities'] .exp-door h2 {
+    font-size: 3.2rem;
+  }
+  [data-world='geocities'] .exp-door p {
+    font-size: 1.6rem;
+  }
+  [data-world='geocities'] .exp-home-chapter {
+    padding: 2rem 1.5rem;
+  }
+  [data-world='geocities'] .exp-chapter-heading h2 {
+    font-size: 3.5rem;
+  }
+  [data-world='geocities'] .exp-journal-entry {
+    grid-template-columns: 1fr 1.5rem;
+  }
+  [data-world='geocities'] .exp-entry-number {
+    display: none;
+  }
+  [data-world='geocities'] .exp-journal-entry h3 {
+    font-size: 2.5rem;
+  }
+  [data-world='geocities'] .exp-quest-art {
+    width: 9rem;
+    height: 13rem;
+    font-size: 6.5rem;
+  }
+  [data-world='geocities'] .exp-quest {
+    grid-template-columns: 9rem 1fr;
+    column-gap: 1.3rem;
+  }
+  [data-world='geocities'] .exp-quest h3 {
+    font-size: 2.5rem;
+  }
+  [data-world='geocities'] .exp-quest p {
+    font-size: 1.4rem;
+  }
+  [data-world='geocities'] .exp-home-signoff p {
+    font-size: 3.2rem;
+  }
+  [data-world='geocities'] .exp-link-list {
+    padding-inline: 1rem;
+  }
+  [data-world='geocities'] .exp-link-title {
+    font-size: 2.6rem;
+  }
+  [data-world='geocities'] .exp-reading-surface {
+    margin-block: 1.5rem;
+  }
+  [data-world='geocities'] .exp-prose h1 {
+    font-size: 3.8rem;
+  }
+  [data-world='geocities'] .exp-prose p,
+  [data-world='geocities'] .exp-prose li {
+    font-size: 1.8rem;
+  }
+  [data-world='windows-98'] .exp-route-content {
+    padding: 2rem 1.6rem;
+    min-height: 50rem;
+  }
+  [data-world='windows-98'] .exp-crossroads {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+  }
+  [data-world='windows-98'] .exp-hero {
+    padding-block: 0.5rem 2rem;
+  }
+  [data-world='windows-98'] .exp-hero-name {
+    font-size: 2.6rem;
+  }
+  [data-world='windows-98'] .exp-hero-intro {
+    font-size: 1.3rem;
+    line-height: 1.8;
+  }
+  [data-world='windows-98'] .exp-hero-note {
+    font-size: 1.2rem;
+  }
+  [data-world='windows-98'] .exp-chapter-heading {
+    display: block;
+  }
+  [data-world='windows-98'] .exp-chapter-heading h2 {
+    font-size: 2rem;
+  }
+  [data-world='windows-98'] .exp-chapter-heading > a {
+    font-size: 1.1rem;
+  }
+  [data-world='windows-98'] .exp-quest {
+    grid-template-columns: 8rem 1fr;
+    column-gap: 1.4rem;
+  }
+  [data-world='windows-98'] .exp-quest-art {
+    height: 10rem;
+    width: 8rem;
+    font-size: 5rem;
+  }
+  [data-world='windows-98'] .exp-quest h3 {
+    font-size: 1.4rem;
+  }
+  [data-world='windows-98'] .exp-quest p {
+    font-size: 1.1rem;
+  }
+  [data-world='windows-98'] .exp-prose h1 {
+    font-size: 2.5rem;
+  }
+  [data-world='windows-98'] .exp-prose p,
+  [data-world='windows-98'] .exp-prose li {
+    font-size: 1.4rem;
+  }
+}
+@media (max-width: 360px) {
+  .exp-header {
+    padding-inline: 1.5rem;
+    gap: 1rem;
+  }
+  .exp-main-nav a {
+    font-size: 1.05rem;
+  }
+  .exp-route-content {
+    padding-inline: 1.6rem;
+  }
+  .exp-wordmark {
+    font-size: 1.4rem;
+  }
+  .exp-quest {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    column-gap: 1.4rem;
+  }
+  .exp-quest-art {
+    width: 8rem;
+    height: 12rem;
+  }
+  .exp-hero-note {
+    font-size: 1.4rem;
+  }
+  .exp-bau-orbit {
+    height: 23rem;
+  }
+  .exp-bau-circle {
+    width: 17rem;
+  }
+  .exp-bau-square {
+    width: 11rem;
+  }
+  .exp-bau-bar {
+    height: 21rem;
+  }
+  .exp-fut-hero .exp-hero-intro {
+    font-size: 1.9rem;
+  }
+  .exp-cyber-hero .exp-hero-name {
+    font-size: 7.3rem;
+  }
+  .exp-geo-hero .exp-hero-name {
+    font-size: 3.4rem;
+  }
+}
+@keyframes exp-cruise {
+  to {
+    background-position:
+      0 61px,
+      0 61px,
+      0 0;
+  }
+}
+@keyframes exp-rain {
+  to {
+    background-position: 0 100%;
+  }
+}
+@keyframes exp-caret {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes exp-cue {
+  50% {
+    transform: translateY(6px);
+  }
+}
+::view-transition-old(root) {
+  animation: exp-world-out 220ms ease both;
+}
+::view-transition-new(root) {
+  animation: exp-world-in 600ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+html[data-theme='futurism']::view-transition-new(root) {
+  animation: exp-force-in 400ms cubic-bezier(0.1, 0.7, 0.2, 1) both;
+}
+html[data-theme='synthwave']::view-transition-new(root) {
+  animation: exp-depth-in 850ms cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+html[data-theme='cyberpunk']::view-transition-new(root) {
+  animation: exp-signal-in 400ms steps(9, end) both;
+}
+html[data-theme='windows-98']::view-transition-old(root),
+html[data-theme='windows-98']::view-transition-new(root),
+html[data-theme='geocities']::view-transition-old(root),
+html[data-theme='geocities']::view-transition-new(root) {
+  animation-duration: 1ms;
+}
+@keyframes exp-world-out {
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@keyframes exp-world-in {
+  from {
+    clip-path: inset(100% 0 0);
+    transform: translateY(25px);
+  }
+  to {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+@keyframes exp-force-in {
+  from {
+    transform: translateX(-7%) skewX(-3deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes exp-depth-in {
+  from {
+    transform: scale(1.035) translateY(25px);
+    opacity: 0.1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes exp-signal-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+html[data-motion='off'] {
+  scroll-behavior: auto;
+}
+html[data-motion='off'] *,
+html[data-motion='off'] *::before,
+html[data-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+[data-motion='off'] .exp-bau-orbit,
+[data-motion='off'] .exp-fut-force,
+[data-motion='off'] .exp-fut-echo,
+[data-motion='off'] .exp-night,
+[data-motion='off'] .exp-sun {
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .exp-site *,
+  .exp-site *::before,
+  .exp-site *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .exp-bau-orbit,
+  .exp-fut-force,
+  .exp-fut-echo,
+  .exp-night,
+  .exp-sun {
+    transform: none !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+@media print {
+  .exp-header,
+  .exp-footer,
+  .exp-skip,
+  .exp-night,
+  .exp-city,
+  .exp-breadcrumb,
+  .exp-reading-end,
+  .exp-channel-nav,
+  .exp-file-panel,
+  .exp-document-tabs,
+  .exp-editor-status {
+    display: none !important;
+  }
+  .exp-site {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .exp-network,
+  .exp-workspace {
+    display: block;
+  }
+  .exp-route-content {
+    max-width: 100%;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+    border: 0 !important;
+  }
+  .exp-prose {
+    border: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  .exp-prose a {
+    text-decoration: underline !important;
+  }
+  .exp-prose h2,
+  .exp-prose h3 {
+    break-after: avoid;
+  }
+  .exp-prose p,
+  .exp-prose li {
+    orphans: 3;
+    widows: 3;
+  }
+}
+
+/* Reading controls stay reachable without returning to the top. */
+.exp-site :target {
+  scroll-margin-top: 15rem;
+}
+[data-world='geocities'] .exp-wordmark {
+  max-width: none;
+  margin-right: 0;
+}
+html[data-motion='off']::view-transition-old(root),
+html[data-motion='off']::view-transition-new(root) {
+  animation: none !important;
+}
+@media (max-width: 760px) {
+  .exp-header {
+    padding-block: 1rem;
+    row-gap: 0.6rem;
+  }
+  .exp-sun {
+    top: 59%;
+    right: -6rem;
+  }
+  [data-world='solarized-dark'] .exp-prose p,
+  [data-world='solarized-dark'] .exp-prose li {
+    font-size: 1.5rem;
+    line-height: 1.9;
+  }
+  .exp-document-tabs {
+    display: none;
+  }
+  .exp-mobile-documents {
+    display: block;
+    border-bottom: 1px solid #31545b;
+    background: #073642;
+  }
+  .exp-mobile-documents summary {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    justify-content: space-between;
+    padding: 1.3rem 2rem;
+    min-height: 4.8rem;
+    font:
+      1rem/1.5 'Space Mono',
+      monospace;
+    cursor: pointer;
+  }
+  .exp-mobile-documents summary > span:first-child {
+    color: #d0aa30;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .exp-mobile-documents summary > span:last-child {
+    white-space: nowrap;
+    flex: none;
+  }
+  .exp-mobile-documents > div {
+    display: grid;
+    padding: 0 1.2rem 1.2rem;
+    gap: 0.4rem;
+  }
+  .exp-mobile-documents .exp-document-tab {
+    max-width: none;
+    justify-content: space-between;
+    min-height: 4.4rem;
+  }
+  .exp-mobile-documents .exp-document-tab a {
+    padding: 1.2rem;
+    white-space: normal;
+  }
+  .exp-mobile-documents .exp-document-tab button {
+    min-height: 4.4rem;
+    width: 4.4rem;
+  }
+}
+
+/* Preference hydration never exposes a flash of another world's layout. */
+html.theme-pending .exp-site[data-hydrated='false'] {
+  visibility: hidden;
+}
+html[data-theme='solarized-dark'] {
+  background: #002b36;
+}
+html[data-theme='cyberpunk'] {
+  background: #0d141b;
+}
+html[data-theme='synthwave'] {
+  background: #160d2b;
+}
+html[data-theme='geocities'] {
+  background: #000054;
+}
+html[data-theme='windows-98'] {
+  background: #008080;
+}
+html[data-theme='futurism'] {
+  background: #e8ddc4;
+}
+::view-transition,
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  pointer-events: none;
+}
+.exp-about-paths {
+  max-width: 76rem;
+  margin: 5rem auto 0;
+  border-top: 1px solid var(--world-line);
+  padding-top: 3rem;
+}
+.exp-about-paths h2 {
+  font: 500 3rem/1.2 var(--world-heading);
+  letter-spacing: -0.04em;
+}
+.exp-about-paths p {
+  font-size: 1.6rem;
+  line-height: 1.8;
+  max-width: 60rem;
+  margin: 2rem 0;
+}
+.exp-about-paths > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.4rem;
+  font-size: 1.4rem;
+}
+
+@media print {
+  .exp-site {
+    --world-paper: #fff !important;
+    --world-ink: #111 !important;
+    --world-muted: #444 !important;
+    --world-link: #111 !important;
+    --world-panel: #f4f4f4 !important;
+    --world-line: #888 !important;
+  }
+  .exp-prose pre,
+  .exp-prose pre * {
+    color: #111 !important;
+    background: #f4f4f4 !important;
+  }
+}

@@ -1,35 +1,17 @@
 import React from 'react';
 
-import { CardGrid } from '../../components/CardGrid';
-import { ContentCard } from '../../components/ContentCard';
+import { ContentIndex } from '../../components/ContentIndex';
 import { Page } from '../../components/Page';
-
-interface ProjectType {
-  title: string;
-  description: string;
-  href: string;
-}
-
-const projects: ProjectType[] = [
-  {
-    title: 'Future projects',
-    description: 'things I might build in the future',
-    href: '/projects/future-projects',
-  },
-  {
-    title: 'PokElm',
-    description: 'Pokémon tool built with Elm',
-    href: '/projects/pokelm',
-  },
-];
+import { projectEntries } from '../../data/site';
 
 const Projects = () => (
-  <Page title="Projects">
-    <CardGrid>
-      {projects.map((project) => (
-        <ContentCard key={project.href} {...project} />
-      ))}
-    </CardGrid>
+  <Page>
+    <ContentIndex
+      title="Projects."
+      eyebrow="Learning by building"
+      description="Things I have made, and a notebook of things I might build next."
+      entries={projectEntries}
+    />
   </Page>
 );
 

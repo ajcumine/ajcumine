@@ -1,0 +1,269 @@
+/* The active theme owns its root. Legacy styled guide rem units are normalised below. */
+html[data-theme] {scroll-behavior:auto; background:#fffdf6; font-size:var(--pair-size,100%);scroll-padding:0;overflow-anchor:none}
+html[data-theme] body, html[data-theme] #__next {height:auto}
+html[data-theme] #win98-root * {box-sizing:border-box}
+html[data-theme] :is(b,strong){font-weight:bold}
+html[data-theme] em{font-style:italic}
+html[data-theme] ul{list-style:disc}
+html[data-theme] ol{list-style:decimal}
+html[data-theme] [hidden],html[data-theme=windows-98] .side,html[data-theme=side-by-side] .win,
+html[data-ready] .fallback {display:none!important}
+html:not([data-ready]) .guide-controls{pointer-events:none}
+html[data-theme] .visually-hidden,html[data-theme] #win98-root .skip:not(:focus){position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0}
+html[data-theme] #win98-root .skip:focus {position:fixed;top:8px;left:8px;z-index:250;color:black;background:#fff36a;padding:12px}
+html[data-theme=side-by-side] #win98-root{min-height:100dvh}
+html[data-theme=side-by-side] .masthead{position:sticky;top:0;z-index:5;background:var(--bg)}
+html[data-theme=side-by-side] :is(h1,h2,h3){font-weight:750}
+html[data-theme=side-by-side] .welcome h1{font-weight:850}
+html[data-theme=side-by-side] .cover h2{font-weight:840}
+html[data-theme=side-by-side] .prose h2{font-weight:810}
+html[data-theme=side-by-side] .mast .text-button {font-weight:700;text-decoration:underline;text-underline-offset:.2em;border:0;padding:0;background:transparent}
+html[data-theme=side-by-side] .mast .text-button:hover{text-decoration-thickness:.16em}
+html[data-theme=side-by-side] .text-button[data-focus=reading]:before{content:'▸';margin-right:.36em}
+html[data-theme=side-by-side] .art,.robot {background-size:contain;background-repeat:no-repeat;background-position:center;aspect-ratio:300/210}
+html[data-theme=side-by-side] .cover .art {width:clamp(13rem,21vw,19rem);margin:1.1rem auto 1.6rem}
+html[data-theme=side-by-side] .pen {background-image:url(/pair/pen.svg)}
+html[data-theme=side-by-side] .robot {background-image:url(/pair/robot.svg)}
+html[data-theme=side-by-side] .headline:has(.robot){display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.headline .robot{width:8rem;max-width:28%}
+html[data-theme=side-by-side] .invite {display:flex;align-items:center;justify-content:center;gap:1rem;font-weight:800;border:2px solid;padding:.7rem 1rem;color:var(--ink);background:var(--bg);border-radius:0;box-shadow:3px 3px 0;text-underline-offset:.23em}
+html[data-theme=side-by-side] .compact {display:grid;grid-template-columns:auto auto;gap:.45rem .8rem;margin-left:auto;font-size:1.05rem;line-height:1.1}
+.compact .marks{grid-column:1/3;grid-row:2}
+.marks {display:flex;align-items:center;justify-content:space-between;gap:.3em}
+.theme-mark{display:inline-block;flex:none;width:2.7em;height:2.1em;position:relative;overflow:hidden;isolation:isolate;border:1px solid #111d3b}
+.marks .theme-mark {width:1.7em;height:1.4em}
+.compact .theme-mark {width:1.1em;height:1.05em}
+.theme-mark.side-by-side{background:linear-gradient(90deg,#ffd142 46%,#111d3b 46% 54%,#88d9ff 54%)}
+.theme-mark.windows-98{background:teal}
+.windows-98 i{position:absolute;inset:16%;background:linear-gradient(#000080 28%,white 28%);border:1px solid silver;box-shadow:1px 1px #000}
+.theme-mark.bauhaus{background:#eee9dd}
+.bauhaus i,.bauhaus b{position:absolute;inset:12% 32% 12% 5%;background:#af3027;border-radius:100%}
+.bauhaus b{inset:43% 7% 9% 55%;background:#224b9d;border-radius:0}
+.theme-mark.cyberpunk{background:linear-gradient(120deg,#131029 32%,#eaff29 32% 46%,#131029 46% 57%,#ff3087 57% 70%,#131029 70%)}
+.theme-mark.geocities{background:#ffe9cb}
+.geocities i{position:absolute;inset:9% 22%;border:2px dotted #a52339;border-radius:50%;background:radial-gradient(circle,#a52339 38%,transparent 40%)}
+.theme-mark.solarized-dark{background:linear-gradient(90deg,#002b36 25%,#268bd2 25% 45%,#2aa198 45% 65%,#b58900 65% 85%,#cb4b16 85%)}
+.theme-mark.synthwave{background:radial-gradient(circle at 50% 55%,#ffb143 0%,#ff3196 46%,transparent 47%),#271049}
+.synthwave i {position:absolute;inset:45% 0 0;background:repeating-linear-gradient(0deg,#271049 0 12%,transparent 12% 30%)}
+html[data-theme=side-by-side] .table-scroll {overflow:auto}
+html[data-theme=side-by-side] .prose {overflow-wrap:anywhere}
+html[data-theme=side-by-side] :where([id],a,button,input,summary,select){scroll-margin-block-start:var(--mast,100px)}
+html[data-theme=side-by-side] .exp-link-list {margin-top:1.8rem}
+html[data-theme=side-by-side] .exp-content-link {display:flex;gap:1rem;border-top:1px solid;padding:1rem 0}
+.exp-link-copy,.exp-reading-end,.exp-about-paths > div {display:grid;gap:.6em}
+.exp-link-title{font-size:1.28em}
+html[data-theme=side-by-side] :is(.exp-colophon,.exp-index,.exp-about-paths){max-width:52rem;margin:1rem auto;line-height:1.6}
+.exp-colophon > *, .exp-about-paths > *{margin-bottom:1em}
+html[data-theme=side-by-side] .pair-dialog{border:2px solid;padding:0;box-shadow:5px 5px 0;background:var(--bg);color:var(--ink);max-width:min(92vw,34rem);width:100%;max-height:92dvh;overflow:auto;overscroll-behavior:contain;font-size:1rem}
+.pair-dialog > div {padding:0 1.4rem 1.2rem}
+dialog::backdrop{background:#10182b77}
+/* Keep the page's reserved scrollbar space while only the picker scrolls. */
+html[data-theme=side-by-side]:has(.home .pair-dialog[open] .theme-list) {overflow:hidden}
+.home .pair-dialog:has(.theme-list) {
+  scrollbar-gutter:stable;
+  scroll-padding-block:calc(4.4rem + 8px) 8px;
+}
+@media(max-width:48rem){
+  .home .pair-dialog:has(.theme-list) .dialog-top {padding-block:.5rem}
+  .home .pair-dialog .theme-list {margin-block:.4rem}
+  .home .pair-dialog .usual {margin-top:.5rem}
+}
+html:is([data-large],[data-spacing]) .home .pair-dialog:has(.theme-list) {scroll-padding-block:8px}
+.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;position:sticky;top:0;background:var(--bg);z-index:2;padding:.8rem 0}
+.dialog-top h2{font-size:1.5rem}
+.theme-list{display:grid;margin:.8em 0}
+.theme-list button,.specimen{display:flex;align-items:center;gap:.8em;text-align:left;padding:.52em .3em;line-height:1.24;min-height:3.1em;border:0;border-radius:0;border-top:1px solid var(--rule);font-weight:700}
+.theme-list small{font-size:.84em;margin-left:auto;white-space:nowrap;font-weight:500}
+.theme-list button:hover,.specimen{background:var(--panel)}
+.specimen .theme-mark,.monitor-frame .theme-mark{font-size:1.9em}
+.usual,.copy-links{display:flex;gap:.55em;align-items:center;flex-wrap:wrap;margin-top:.8em}
+.copy-links span{overflow-wrap:anywhere}
+.reading-options{display:grid;gap:1rem}
+.reading-options label{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.reading-options select{margin-left:auto}
+html[data-theme=side-by-side][data-large] .cover,html[data-theme=side-by-side][data-spacing] .cover{display:block}
+html:is([data-large],[data-spacing]) :is(.art,.robot,.invite .marks){display:none!important}
+html:is([data-large],[data-spacing]) .welcome .compact{display:flex}
+html[data-theme]:is([data-large],[data-spacing]) .masthead{position:static}
+html:is([data-large],[data-spacing]) .theme-list button{flex-wrap:wrap}
+html:is([data-large],[data-spacing]) .theme-list small{white-space:normal;margin-left:0}
+@media(min-width:58.01rem){html:not([data-large],[data-spacing]) .toc details:not([open]) > ol{display:block} }
+@media(max-width:64rem){
+ html[data-theme=side-by-side] .welcome {gap:.8rem 1.3rem}
+ html[data-theme=side-by-side] .compact {margin-left:0}
+}
+@media(max-width:48rem){
+ html[data-theme=side-by-side] .mast{gap:0 .8rem;padding-block:.35rem;justify-content:space-between}
+ html[data-theme=side-by-side] .mast .brand {flex-basis:auto}
+ html[data-theme=side-by-side] .mast nav{margin:0}
+ html[data-theme=side-by-side] .welcome{margin:.75rem 0 1rem;gap:.45rem}
+ html[data-theme=side-by-side] .cover .art {grid-column:2;grid-row:1/3;align-self:center;width:100%;margin:0}
+ html[data-theme=side-by-side] .invite{display:flex;width:100%;margin-left:0;font-size:1rem;gap:.3rem;justify-content:space-between;padding:.5rem .6rem}
+ html[data-theme=side-by-side] .compact .theme-mark{width:1em;height:1em}
+ .pair-dialog > div {padding:0 .8rem 1rem}
+ .theme-list button{gap:.5em}
+ .theme-list .theme-mark{width:2em;height:1.65em}
+}
+@media(max-width:22rem){
+ html[data-theme=side-by-side] .cover .art{display:none}
+ .mast .brand {font-size:1.15rem}
+ .marks {gap:.15em}
+ html[data-theme=side-by-side] .compact .theme-mark{width:.8em;height:.9em}
+}
+html[data-theme=windows-98] {font-size:100%;background:teal;overflow:hidden}
+html[data-theme=windows-98] .chrome{display:contents}
+html[data-theme=windows-98] #win98-root .w98-document{overflow-wrap:anywhere}
+html[data-theme=windows-98] #win98-root .w98-article-body pre {white-space:pre-wrap;font-family:inherit!important;font-size:inherit!important;overflow:auto;max-width:100%}
+html[data-theme=windows-98] .bug .w98-article-body > p:first-child{display:none}
+html[data-theme=windows-98] #win98-root .w98-document :is(.exp-index,.exp-colophon) > *{margin-bottom:1em}
+html[data-theme=windows-98] #win98-root .exp-index .exp-content-link {display:block;padding:1em}
+html[data-theme=windows-98] #win98-root .w98-explorer[data-maximized=true]{inset:0;width:100%;height:100%}
+html[data-theme=windows-98] #win98-root .w98-wordpad[data-maximized=true]{inset:0!important}
+html[data-theme=windows-98] #win98-root :is(.w98-icon,.w98-small-icon) {display:block;flex:none;background-position:center;background-repeat:no-repeat;image-rendering:pixelated}
+html[data-theme=windows-98] #win98-root .w98-menu-popup,html[data-theme=windows-98] #win98-root .w98-type-list{position:fixed;z-index:120}
+html[data-theme=windows-98] #win98-root .w98-type-list{min-width:52px}
+html[data-theme=windows-98] #win98-root .w98-start-menu{position:fixed}
+html[data-theme=windows-98] #win98-root .w98-menu-popup {max-height:calc(100dvh - 55px);overflow:auto}
+html[data-theme=windows-98] .w98-folder-heading{font:bold 18px Arial}
+html[data-theme=windows-98] #win98-root .w98-desktop-icon:focus .w98-desktop-label{background:navy;outline:1px dotted white}
+html[data-theme=windows-98] #win98-root .themes-task {margin-left:auto;min-height:22px;align-self:stretch;padding:1px 10px}
+html[data-theme=windows-98] #win98-root .w98-clock{margin-left:0}
+html[data-theme=windows-98] #win98-root .w98-caption-name {font:inherit}
+html[data-theme=windows-98] #win98-root .properties{background:silver;color:black;border:0;box-shadow:inset -1px -1px #000,inset 1px 1px #dfdfdf,inset -2px -2px #808080,inset 2px 2px #fff;padding:3px;width:410px;max-width:calc(100vw - 14px);max-height:calc(100dvh - 22px);overflow:auto;font:12px/1.45 Win98UI,Tahoma,Arial,sans-serif;overscroll-behavior:contain}
+html[data-theme=windows-98] #win98-root .properties::backdrop{background:transparent}
+html[data-theme=windows-98] #win98-root .properties .w98-caption{position:sticky;top:0;z-index:5}
+html[data-theme=windows-98] #win98-root .properties .w98-caption button{color:black;line-height:1;padding:0;min-height:14px;width:16px}
+html[data-theme=windows-98] #win98-root .w98-properties-tabs{margin:15px 8px 0}
+html[data-theme=windows-98] #win98-root .chooser-body{margin:0 8px;padding:12px;box-shadow:inset -1px -1px #000,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;min-height:180px}
+html[data-theme=windows-98] #win98-root .chooser-body p {margin-block:6px}
+html[data-theme=windows-98] #win98-root .w98-properties-actions{position:sticky;bottom:0;background:silver;padding:10px}
+.monitor-frame{background:#183139;border:7px ridge #ddd;box-shadow:1px 1px 0 #000;margin:12px auto;width:180px;height:108px;color:white;display:grid;place-items:center}
+html[data-theme=windows-98] .touch{display:none}
+html[data-theme=windows-98] #win98-root .fallback{position:fixed;bottom:0;right:0;background:#fff;color:navy;padding:12px;z-index:80}
+html[data-theme=windows-98] #win98-root .w98-file-row[aria-pressed=true] .w98-file-detail {color:inherit}
+@media(max-width:640px){
+ html[data-theme=windows-98] #win98-root :is(.w98-wordpad,.w98-explorer){inset:0!important}
+ html[data-theme=windows-98] #win98-root .w98-properties-tabs button,
+ html[data-theme=windows-98] #win98-root .properties button,
+ html[data-theme=windows-98] #win98-root .properties .w98-caption button,
+ html[data-theme=windows-98] #win98-root .w98-theme-field select,
+ html[data-theme=windows-98] #win98-root .themes-task{min-height:44px;min-width:44px}
+ html[data-theme=windows-98] #win98-root .w98-taskbar{gap:3px;bottom:env(safe-area-inset-bottom)}
+ html[data-theme=windows-98] #win98-root .w98-desktop{bottom:calc(52px + env(safe-area-inset-bottom))}
+ html[data-theme=windows-98] #win98-root .w98-start-menu{bottom:calc(52px + env(safe-area-inset-bottom))}
+ html[data-theme=windows-98] #win98-root .w98-clock,html[data-theme=windows-98] .wide {display:none}
+ html[data-theme=windows-98] .touch{display:inline}
+ html[data-theme=windows-98] #win98-root .w98-task-button{flex:1;padding:2px 5px}
+ html[data-theme=windows-98] #win98-root .themes-task{font-weight:700}
+ html[data-theme=windows-98] #win98-root .w98-menu-bar>button{min-height:44px}
+ html[data-theme=windows-98] #win98-root .w98-menu-bar{min-height:44px}
+ html[data-theme=windows-98] #win98-root .properties {font-size:13px}
+ html[data-theme=windows-98] #win98-root .w98-start-menu button {min-height:44px}
+}
+@media(max-height:540px){
+ html[data-theme=windows-98] #win98-root .w98-ruler,html[data-theme=windows-98] #win98-root .w98-status {display:none}
+ html[data-theme=windows-98] #win98-root .w98-wordpad {top:0;height:100%}
+ html[data-theme=side-by-side] .masthead {position:static}
+}
+html[data-theme] #win98-root .exp-walkthrough{font-size:1.06rem;line-height:1.58;color:inherit}
+html[data-theme] #win98-root .exp-walkthrough :is(.guide-field,.guide-input,.guide-select,.guide-button,.guide-inline-button,.guide-state,.guide-section-progress,.guide-progress-label,.guide-tag,.guide-reset-confirm,.guide-eyebrow){font-size:.88em}
+html[data-theme] #win98-root .exp-walkthrough :is(input:not([type=checkbox]),select,button){min-height:44px;font-size:1rem;padding:.45em .6em;color:inherit}
+html[data-theme] #win98-root .exp-walkthrough :is(select,input:not([type=checkbox]),option){background:var(--bg,white);color:var(--ink,black);border:1px solid}
+html[data-theme] #win98-root .exp-walkthrough .guide-title{font-size:clamp(1.65em,4vw,2.7em);margin:0 0 .55em}
+html[data-theme] #win98-root .exp-walkthrough .guide-controls {gap:.8em;padding-block:1em;margin:1em 0}
+html[data-theme] #win98-root .exp-walkthrough .guide-controls-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));gap:.5em}
+html[data-theme] #win98-root .exp-walkthrough :is(.guide-description,.guide-item,.guide-text,.guide-instruction,.guide-ordered-list){font-size:1em}
+html[data-theme] #win98-root .exp-walkthrough h2{font-size:1.3em}
+html[data-theme] #win98-root .exp-walkthrough .guide-item{padding-block:.7em;gap:.65em}
+html[data-theme] #win98-root .exp-walkthrough .guide-item input{width:22px;height:22px;min-height:22px}
+html[data-theme] #win98-root .exp-walkthrough .guide-tag {color:inherit;background:transparent}
+html[data-theme] #win98-root .exp-walkthrough .guide-progress-fill{transition:none;background:var(--link,navy)}
+html[data-theme=windows-98] #win98-root .exp-walkthrough{font:inherit}
+@media(forced-colors:active){
+ html[data-theme] #win98-root :is(button,input,select,dialog,.w98-window){border:1px solid ButtonText}
+ html[data-theme] #win98-root :focus-visible{outline:3px solid Highlight!important}
+ html[data-theme] #win98-root [aria-pressed=true]{outline:2px solid Highlight}
+}
+@media print{
+ html[data-theme] {overflow:visible!important}
+ html[data-theme=windows-98] #win98-root,html[data-theme=windows-98] #win98-root :is(.w98-desktop,.w98-wordpad,.w98-document-scroll,.w98-document) {position:static;display:block;overflow:visible;width:100%;height:auto;max-height:none;box-shadow:none;background:white;padding:0}
+ html[data-theme] #win98-root :is(.chrome,.win,.enhance,.guide-controls,.side:not(.wrap),.skip){display:none!important}
+}
+html[data-theme=side-by-side] :is(.prose h2, .guide-section) {scroll-margin-top:var(--mast,100px)}
+html[data-theme=windows-98] #win98-root .guide-section {scroll-margin-top:16px}
+html[data-theme=side-by-side] :is(.welcome,.mast,footer) {line-height:1.6}
+html[data-theme=side-by-side] .masthead {border-bottom:1px solid transparent}
+html[data-theme=side-by-side] .welcome h1{line-height:1.14}
+html[data-theme=side-by-side] .invite{line-height:1.2}
+html[data-theme=side-by-side] .pair-dialog .theme-list button{border:0;border-top:1px solid var(--rule);border-radius:0;padding:.52em .3em;font-weight:700;line-height:1.24}
+html[data-theme=side-by-side] .pair-dialog .theme-list button:hover{background:var(--panel)}
+html[data-theme=side-by-side] .theme-list small{font-size:.85em;font-weight:500}
+html[data-theme=side-by-side] .theme-mark {text-decoration:none}
+html[data-theme=side-by-side] .dialog-top h2 {font-size:1.5rem}
+html[data-theme=side-by-side] .prose a {color:var(--link)}
+html[data-theme=side-by-side] .prose pre {white-space:pre-wrap!important;font-size:.91em!important;max-width:100%;overflow:auto}
+html[data-theme=side-by-side] .prose pre code {font-size:inherit!important}
+html[data-theme=side-by-side] .toc ol {list-style:decimal}
+html[data-theme=side-by-side] main:focus {outline:none!important;box-shadow:none!important}
+@media(max-width:48rem){
+ html[data-theme=side-by-side] .mast{display:grid;grid-template-columns:auto 1fr auto;gap:0 .6rem}
+ html[data-theme=side-by-side] .mast .brand{grid-column:1/3}
+ html[data-theme=side-by-side] .mast .text-button[data-focus=themes]{grid-column:3;grid-row:1;justify-self:end}
+ html[data-theme=side-by-side] .mast nav{grid-column:1/3;grid-row:2}
+ html[data-theme=side-by-side] .mast .text-button[data-focus=reading]{justify-self:end}
+ html[data-theme=side-by-side] .reader .mast nav{gap:.8rem}
+ html[data-theme=side-by-side] .reader .mast nav a:last-child{display:none}
+ html[data-theme=side-by-side] .cover .art{max-width:100%}
+ html[data-theme=side-by-side] .marks {flex:none}
+}
+@media(max-width:22rem){
+ html[data-theme=side-by-side] .mast .text-button[data-focus=reading]:before{display:none}
+ html[data-theme=side-by-side] .mast .text-button[data-focus=reading]{text-align:right}
+ html[data-theme=side-by-side] .mast nav{gap:.55rem}
+ html[data-theme=side-by-side] .reader .mast nav{gap:.55rem}
+}
+html[data-theme=side-by-side]:is([data-large],[data-spacing]) .mast{display:flex}
+html[data-theme=side-by-side]:is([data-large],[data-spacing]) .masthead {position:static}
+html[data-theme=side-by-side]:is([data-large],[data-spacing]) .invite{display:flex;flex-wrap:wrap}
+html[data-theme=side-by-side]:is([data-large],[data-spacing]) .theme-list button{flex-wrap:wrap}
+html[data-theme=side-by-side]:is([data-large],[data-spacing]) .dialog-top{position:static;flex-wrap:wrap}
+html[data-theme=side-by-side] .guide-item.is-complete .guide-instruction {opacity:.8}
+/* These surfaces never interpolate type metrics, visibility or geometry. */
+html[data-theme] *,html[data-theme] *::before,html[data-theme] *::after {transition:none!important}
+html[data-theme=side-by-side] :is(.masthead,dialog) :is(a,button,select,input){scroll-margin:0}
+html[data-theme=side-by-side] :is(.masthead,dialog) {overflow-anchor:none}
+@media(max-width:48rem){
+ html[data-theme=side-by-side] .mast {grid-template-columns:minmax(0,1fr) auto}
+ html[data-theme=side-by-side] .mast .brand {grid-column:1/-1;grid-row:1;justify-self:start}
+ html[data-theme=side-by-side] .mast .text-button[data-focus=themes] {grid-column:2;grid-row:1}
+ html[data-theme=side-by-side] .mast nav {grid-column:1}
+ html[data-theme=side-by-side] .mast .text-button[data-focus=reading]{grid-column:2;grid-row:2}
+ html[data-theme=side-by-side] .mast .brand {max-width:calc(100% - 5rem)}
+}
+html[data-theme=side-by-side] .dialog-top button{flex-shrink:0}
+html[data-theme=side-by-side] .pair-dialog {padding-bottom:env(safe-area-inset-bottom)}
+html[data-theme=side-by-side]:is([data-large],[data-spacing]) .mast .brand {flex:1 1 100%;max-width:100%}
+html[data-theme=side-by-side]:is([data-large],[data-spacing]) .mast nav {width:100%}
+html[data-theme=side-by-side]:is([data-large],[data-spacing]) .mast .symbol{display:none}
+html[data-theme=side-by-side]:is([data-large],[data-spacing]) :is(.pick,.headline,.cover) {padding-inline:.55rem}
+html[data-theme=side-by-side]:is([data-large],[data-spacing]) .welcome h1 {font-size:1.65rem}
+html[data-theme=side-by-side]:is([data-large],[data-spacing]) .pair-dialog > div {padding:.45rem}
+html[data-theme=side-by-side]:is([data-large],[data-spacing]) .theme-list small {white-space:normal}
+html[data-theme=windows-98] #win98-root .w98-desktop-note,html[data-theme=windows-98] #win98-root .w98-desktop-note strong{color:white}
+/* Stay readable before hydration, including when Next scripts fail entirely. */
+html[data-boot]:not([data-fallback]) :is(.guide-fallback,.fallback),
+html[data-ready] :is(.guide-fallback,.fallback){display:none!important}
+html:is(:not([data-boot]),[data-fallback]) :is(.enhance,.guide-controls){display:none!important}
+html:not([data-ready]) .guide-item input{pointer-events:none}
+html[data-theme=windows-98] #win98-root.home .fallback {max-height:60dvh;overflow:auto;left:1rem;right:1rem;bottom:1rem;max-width:36rem;margin:auto;border:3px ridge silver;display:grid;font:16px/1.5 Arial,sans-serif}
+html[data-theme=windows-98] #win98-root.home .fallback a {padding:.4em}
+html[data-theme=windows-98] #win98-root .table-scroll:focus-visible {outline:2px solid navy}
+html[data-theme=side-by-side] :is(.toc a,.prose a):focus-visible{outline-offset:1px}
+html[data-theme=side-by-side] .mast .text-button{white-space:normal}
+html[data-theme=side-by-side]:is([data-large],[data-spacing]) .mast .text-button{text-align:left}
+html[data-theme=windows-98] #win98-root .w98-document-scroll:focus:not(:focus-visible) {outline:none}
+html[data-theme=side-by-side] .mast .brand:focus {text-decoration:underline}
+/* Leave room for the strip border and focus outline at the review height. */
+@media(min-width:64rem) and (max-height:870px){
+ html[data-theme=side-by-side] .welcome {margin-block:1.9rem}
+}
