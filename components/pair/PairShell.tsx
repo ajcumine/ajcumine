@@ -10,10 +10,11 @@ import { Plot } from '../solar/Plot';
 import { Reader } from '../solar/Reader';
 import { Workspace } from '../solar/Workspace';
 import { SheetBar, SheetHome, SheetReader } from '../swap/Sheet';
+import { FieldNotes, Station, Strings } from '../synth/Strings';
 
 import { Chooser } from './Chooser';
 import { Explorer, Taskbar } from './Desktop';
-import { bauhaus, cyberpunk, simple, solar, swap, windows } from './registry';
+import { bauhaus, cyberpunk, simple, solar, swap, synth, windows } from './registry';
 import { Covers, Footer, Mast } from './Side';
 import { rememberFocus, switchTo, useVisit } from './visit';
 
@@ -66,17 +67,19 @@ export function PairShell({ title, children }: React.PropsWithChildren<{ title?:
         <meta
           name="theme-color"
           content={
-            world === solar
-              ? '#002b36'
-              : world === swap
-                ? '#fff2cd'
-                : world === cyberpunk
-                  ? '#f5fb26'
-                  : world === bauhaus
-                    ? '#eee9dd'
-                    : world === windows
-                      ? '#008080'
-                      : '#fffdf6'
+            world === synth
+              ? '#09091c'
+              : world === solar
+                ? '#002b36'
+                : world === swap
+                  ? '#fff2cd'
+                  : world === cyberpunk
+                    ? '#f5fb26'
+                    : world === bauhaus
+                      ? '#eee9dd'
+                      : world === windows
+                        ? '#008080'
+                        : '#fffdf6'
           }
         />
         {router.pathname === '/404' && <meta name="robots" content="noindex" />}
@@ -102,6 +105,7 @@ export function PairShell({ title, children }: React.PropsWithChildren<{ title?:
         <button className="skip win" onClick={() => show()}>
           Themes
         </button>
+        <Station home={home} show={show} />
         <Workspace key={editorPath} path={editorPath} show={show} />
         <SheetBar path={path} show={show} />
         <SignalHeader show={show} />
@@ -113,15 +117,18 @@ export function PairShell({ title, children }: React.PropsWithChildren<{ title?:
           {home && <SignalHome />}
           {home && <SheetHome />}
           {home && <Plot />}
-          <Reader path={editorPath}>
-            <SheetReader path={path} paused={!!modal}>
-              <SignalReader path={path}>
-                <EditionPages path={path} show={show}>
-                  {children}
-                </EditionPages>
-              </SignalReader>
-            </SheetReader>
-          </Reader>
+          {home && <Strings />}
+          <FieldNotes path={editorPath}>
+            <Reader path={editorPath}>
+              <SheetReader path={path} paused={!!modal}>
+                <SignalReader path={path}>
+                  <EditionPages path={path} show={show}>
+                    {children}
+                  </EditionPages>
+                </SignalReader>
+              </SheetReader>
+            </Reader>
+          </FieldNotes>
         </main>
         <Taskbar home={home} show={show} />
         <Footer />

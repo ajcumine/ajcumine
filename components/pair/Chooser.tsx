@@ -5,10 +5,10 @@ import {
   choices,
   cyberpunk,
   defaults,
-  isConnected,
   simple,
   swap,
   solar,
+  synth,
   windows,
   type Choice,
   type World,
@@ -128,7 +128,7 @@ function placeHomePicker(dialog: HTMLDialogElement) {
         top = Math.max(top, button.bottom + gap);
       }
     }
-    // Pin the first row when a preview or status message adds height below it.
+    // Pin the first row when a status message adds height below it.
     dialog.style.margin = top + 'px 0 0 ' + left + 'px';
     dialog.style.maxHeight = bottom - top + 'px';
   };
@@ -161,7 +161,6 @@ export function Chooser({
   const [loading, setLoading] = useState(false),
     [failed, setFailed] = useState<World>();
   const request = useRef(0);
-  const preview = !isConnected(selected);
   useLayoutEffect(() => {
     const el = dialog.current!;
     el.showModal();
@@ -191,22 +190,24 @@ export function Chooser({
       setLoading(true);
       const image = new Image();
       image.src =
-        world === solar
-          ? '/pair/solar/plot-bug-process.png'
-          : world === swap
-            ? '/pair/swap/bug-process.png'
-            : world === cyberpunk
-              ? '/pair/signal/district-environment.png'
-              : world === bauhaus
-                ? '/pair/edition-mark.svg'
-                : world === windows
-                  ? '/pair/icons/start-16.png'
-                  : '/pair/pen.svg';
+        world === synth
+          ? '/pair/synth/road.jpg'
+          : world === solar
+            ? '/pair/solar/plot-bug-process.png'
+            : world === swap
+              ? '/pair/swap/bug-process.png'
+              : world === cyberpunk
+                ? '/pair/signal/district-environment.png'
+                : world === bauhaus
+                  ? '/pair/edition-mark.svg'
+                  : world === windows
+                    ? '/pair/icons/start-16.png'
+                    : '/pair/pen.svg';
       let timeout = 0;
       try {
         const type = document.fonts
           .load(
-            world === cyberpunk
+            world === cyberpunk || world === synth
               ? '800 48px SignalDisplay'
               : world === bauhaus
                 ? '550 42px Edition'
@@ -372,12 +373,10 @@ export function Chooser({
                           {choices.map(([id, name]) => (
                             <option key={id} value={id}>
                               {name}
-                              {!isConnected(id) ? ' · Preview only' : ''}
                             </option>
                           ))}
                         </select>
                       </label>
-                      {preview && <p>Preview only. This theme isn’t connected yet.</p>}
                     </>
                   ) : (
                     <div className="theme-list">
@@ -390,7 +389,7 @@ export function Chooser({
                             setLoading(false);
                             setFailed(undefined);
                             select(id);
-                            if (isConnected(id)) void choose(id);
+                            void choose(id);
                           }}
                         >
                           {state.world === bauhaus && (
@@ -400,21 +399,9 @@ export function Chooser({
                           )}
                           <Mark slug={id} />
                           <span>{name}</span>
-                          <small>
-                            {!isConnected(id)
-                              ? 'Preview only'
-                              : id === state.world
-                                ? 'Current'
-                                : 'Use theme'}
-                          </small>
+                          <small>{id === state.world ? 'Current' : 'Use theme'}</small>
                         </button>
                       ))}
-                      {preview && (
-                        <div className="specimen" role="status">
-                          <Mark slug={selected} />
-                          <span>{nameOf(selected)} · Preview only</span>
-                        </div>
-                      )}
                     </div>
                   )}
                   <p>
@@ -422,7 +409,10 @@ export function Chooser({
                       ? 'Storage is unavailable. Changes last for this visit.'
                       : 'Choosing a theme remembers it in this browser.'}
                   </p>
-                  {(state.world === cyberpunk || state.world === swap || state.world === solar) && (
+                  {(state.world === cyberpunk ||
+                    state.world === swap ||
+                    state.world === solar ||
+                    state.world === synth) && (
                     <label className="signal-motion">
                       <input
                         type="checkbox"
@@ -446,13 +436,9 @@ export function Chooser({
             </div>
             {win && (
               <div className="w98-properties-actions">
-                <button disabled={preview} onClick={() => choose(selected as World)}>
-                  OK
-                </button>
+                <button onClick={() => choose(selected)}>OK</button>
                 <button onClick={cancel}>Cancel</button>
-                <button disabled={preview} onClick={() => choose(selected as World, false)}>
-                  Apply
-                </button>
+                <button onClick={() => choose(selected, false)}>Apply</button>
               </div>
             )}
           </>
