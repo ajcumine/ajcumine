@@ -48,7 +48,11 @@ export default function Colophon() {
           </a>
           , distributed by <a href="https://jdan.github.io/98.css/">98.css</a> under{' '}
           <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. The desktop is
-          a personal homage to Microsoft Windows 98.
+          a personal homage to Microsoft Windows 98. The original Windows icons belong to Microsoft.
+          The images come from the{' '}
+          <a href="https://github.com/trapd00r/win95-winxp_icons">Windows icon archive</a> and the
+          WordPad screenshot at{' '}
+          <a href="https://guidebookgallery.org/screenshots/win98">GUIdebook</a>.
         </p>
         <p>
           The Solarized palette is by{' '}
