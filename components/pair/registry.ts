@@ -7,13 +7,14 @@ export const choices = [
   ['solarized-dark', 'Solarized'],
   ['synthwave', 'Synthwave'],
 ] as const;
-export type World = (typeof choices)[0 | 1 | 2 | 3][0];
+export type World = (typeof choices)[0 | 1 | 2 | 3 | 4][0];
 export type Choice = (typeof choices)[number][0];
 export const simple = choices[0][0],
   windows = choices[1][0],
   bauhaus = choices[2][0],
-  cyberpunk = choices[3][0];
-export const connected: readonly World[] = [simple, windows, bauhaus, cyberpunk];
+  cyberpunk = choices[3][0],
+  swap = choices[4][0];
+export const connected: readonly World[] = [simple, windows, bauhaus, cyberpunk, swap];
 export const isConnected = (id: Choice): id is World => connected.some((world) => world === id);
 
 // Self-contained so exactly the same resolver can run before CSS and React.

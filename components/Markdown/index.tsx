@@ -19,7 +19,15 @@ const textOf = (children: React.ReactNode): string =>
     })
     .join('');
 
-export const Markdown = ({ content }: { content: string }) => {
+export const Markdown = ({
+  content,
+  notes,
+  embedded = false,
+}: {
+  content: string;
+  notes?: string;
+  embedded?: boolean;
+}) => {
   const headingIds = useMemo(() => {
     const ids = new Map<number, string>();
     const counts = new Map<string, number>();
@@ -48,7 +56,9 @@ export const Markdown = ({ content }: { content: string }) => {
         node?: { position?: { start?: { line?: number } } };
       }) => {
         const text = textOf(children);
-        const id = headingIds.get(node?.position?.start?.line ?? -1) || sectionAnchor(text);
+        const id =
+          (embedded ? 'elm-' : '') +
+          (headingIds.get(node?.position?.start?.line ?? -1) || sectionAnchor(text));
         return React.createElement(
           level,
           {
@@ -63,7 +73,7 @@ export const Markdown = ({ content }: { content: string }) => {
       return Heading;
     };
     return {
-      h1: () => null,
+      h1: embedded ? heading('h2') : () => null,
       h2: heading('h2'),
       h3: heading('h3'),
       h4: heading('h4'),
@@ -93,24 +103,36 @@ export const Markdown = ({ content }: { content: string }) => {
         const language = /language-([\w-]+)/.exec(className || '')?.[1];
         if (!language && !raw.endsWith('\n') && !raw.includes('\n')) return <code>{children}</code>;
         const value = raw.replace(/\n$/, '');
-        if (language === 'elm') return <ElmBlock source={value} />;
+        if (language === 'elm' && !embedded) return <ElmBlock source={value} />;
         return (
-          <pre className={language === 'math' ? 'math-block' : undefined}>
+          <pre
+            tabIndex={embedded ? 0 : undefined}
+            className={language === 'math' ? 'math-block' : undefined}
+          >
             <code>{value}</code>
           </pre>
         );
       },
     };
-  }, [headingIds]);
+  }, [headingIds, embedded]);
+  const body = (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      rehypePlugins={[sourceBlocks]}
+      components={components}
+    >
+      {content}
+    </ReactMarkdown>
+  );
+  if (embedded) return body;
   return (
     <Article content={content} ids={headingIds}>
-      <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
-        rehypePlugins={[sourceBlocks]}
-        components={components}
-      >
-        {content}
-      </ReactMarkdown>
+      {body}
+      {notes && (
+        <section className="sheet-notes" aria-labelledby="elm-learning-elm">
+          <Markdown content={notes} embedded />
+        </section>
+      )}
     </Article>
   );
 };

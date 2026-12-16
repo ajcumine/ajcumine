@@ -54,13 +54,24 @@ for (const entry of siteEntries) {
         `${entry.href} all checklist controls`,
       );
     } else {
-      const fences = (document.match(/^```/gm) || []).length / 2;
+      const notes =
+        entry.href === '/projects/pokelm'
+          ? await readFile(new URL('../public/docs/blog/learning-elm.md', import.meta.url), 'utf8')
+          : '';
+      if (notes)
+        assert.equal(
+          data.props.pageProps.notes,
+          notes,
+          'PokElm includes the complete Learning Elm notes',
+        );
+      const fullSource = document + '\n' + notes;
+      const fences = (fullSource.match(/^```/gm) || []).length / 2;
       assert.equal(
         (html.match(/<pre(?:\s|>)/g) || []).length,
         fences,
         `${entry.href} all code blocks`,
       );
-      for (const [, , code] of document.matchAll(/^```([^\n]*)\n([\s\S]*?)^```\s*$/gm)) {
+      for (const [, , code] of fullSource.matchAll(/^```([^\n]*)\n([\s\S]*?)^```\s*$/gm)) {
         const escaped = code
           .replace(/\n$/, '')
           .replace(/&/g, '&amp;')

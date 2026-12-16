@@ -79,6 +79,26 @@ export function Article({
             </div>
           </div>
         )}
+        {list.length > 0 && (
+          <details
+            className="sheet-only sheet-contents"
+            onKeyDown={(event) => {
+              if (event.key === 'Escape' && event.currentTarget.open) {
+                event.currentTarget.open = false;
+                event.currentTarget.querySelector('summary')?.focus({ preventScroll: true });
+              }
+            }}
+          >
+            <summary data-focus="sheet-contents">In this article</summary>
+            <ol>
+              {list.map((c) => (
+                <li key={c.id}>
+                  <a href={'#' + c.id}>{c.label}</a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
         <div className={'reading' + (list.length ? '' : ' single')}>
           {list.length > 0 && (
             <nav className="rail toc side" aria-label="Contents">
