@@ -12,7 +12,7 @@ const compiled = ts.transpileModule(code, {
 const { choices, connected, isConnected, earlyScript, resolveWorld } = await import(
   'data:text/javascript;base64,' + Buffer.from(compiled).toString('base64')
 );
-test('only the five connected worlds are selectable', () => {
+test('only the six connected worlds are selectable', () => {
   const names = choices.map(([slug]) => slug);
   assert.deepEqual(names, [
     'side-by-side',
@@ -23,12 +23,15 @@ test('only the five connected worlds are selectable', () => {
     'solarized-dark',
     'synthwave',
   ]);
-  assert.deepEqual(connected, names.slice(0, 5));
+  assert.deepEqual(connected, names.slice(0, 6));
   assert.deepEqual(names.filter(isConnected), connected);
   for (const slug of [null, 'windows98', 'windows-98', 'futurism', 'bad', ...names])
     assert.equal(
       resolveWorld(slug, connected),
-      slug === 'bauhaus' || slug === 'cyberpunk' || slug === 'geocities'
+      slug === 'bauhaus' ||
+        slug === 'cyberpunk' ||
+        slug === 'geocities' ||
+        slug === 'solarized-dark'
         ? slug
         : ['windows98', 'windows-98'].includes(slug)
           ? 'windows-98'
@@ -45,7 +48,9 @@ test('pre-paint resolution honours links and storage denial without writing', ()
     ['bauhaus', '?world=geocities', 'geocities'],
     ['windows-98', '?world=bauhaus', 'bauhaus'],
     ['windows-98', '?world=futurism', 'side-by-side'],
-    ['solarized-dark', '', 'side-by-side'],
+    ['solarized-dark', '', 'solarized-dark'],
+    ['geocities', '?world=solarized-dark', 'solarized-dark'],
+    ['synthwave', '', 'side-by-side'],
     [null, '?world=windows98', 'windows-98'],
     [null, '', 'side-by-side'],
   ]) {

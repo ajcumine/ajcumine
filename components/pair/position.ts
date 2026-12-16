@@ -2,6 +2,10 @@ import { journey } from '../edition/journey';
 // The viewport belongs to the current world. Offsets inside a line of text
 // survive rewrapping much better than scroll percentages across the document.
 export function viewport() {
+  if (document.documentElement.dataset.theme === 'solarized-dark') {
+    const height = (s: string) => document.querySelector(s)?.getBoundingClientRect().height || 0;
+    return { pane: null, top: height('.solar-bar') + height('.readingnav'), y: window.scrollY };
+  }
   if (document.documentElement.dataset.theme === 'geocities') {
     const top = document.querySelector('.sheet-bar')?.getBoundingClientRect().height ?? 0;
     return { pane: null, top, y: window.scrollY };

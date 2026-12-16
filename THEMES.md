@@ -2,12 +2,13 @@
 
 ## Current release
 
-Side by side, Windows 98, Bauhaus, Cyberpunk and The Swap Sheet share the Pages Router, static Markdown and walkthrough data. Side by side opens on a new visit. Its compact **Explore 7 themes** button stays visible while the picker is open. The remaining two entries are previews. Selecting a preview never changes history or saves a choice.
+Side by side, Windows 98, Bauhaus, Cyberpunk, The Swap Sheet and Solarized share the Pages Router, static Markdown and walkthrough data. Side by side opens on a new visit. Its compact **Explore 7 themes** button stays visible while the picker is open. Synthwave is the only preview. Selecting a preview never changes history or saves a choice.
 
 - `components/pair/registry.ts` resolves links, history and saved preferences before paint. Unknown or unavailable preferences fall back to Side by side without a storage write. The link parameters `?world=windows-98` and `?world=bauhaus` are temporary. The alias `windows98` also works.
 - `PairApp`, `PairShell`, `Side`, `Desktop` and `Chooser` own the connected experience. Earlier layout components are inactive. The root styles and controls live in `public/pair`; fonts and icons load locally. See `/colophon` for credits.
 - `components/edition/Edition.tsx` renders Bauhaus. The featured story uses `journey.ts`, while `writing.ts` handles the other stories and archive. All five articles share chapter navigation. The edition stylesheet and mark live in `public/pair`.
 - `components/signal/Signal.tsx` renders Cut the signal in Cyberpunk. `cut.js` measures the two live layouts and animates a temporary inert copy at the router boundary. The persistent header, story links and archive all lead to real catalogue URLs. Test with `?world=cyberpunk`.
+- Solarized uses `solarized-dark`. The workspace in `components/solar` reads the writing catalogue and shares the site reader. Drafts, successful plots, selection and pen positions are local to this browser. No source text executes as JavaScript.
 - The Swap Sheet uses the stable `geocities` slug. `components/swap` owns the press, ink and layout. The two stamps are optional. Every published entry can be read without collecting or adding art. PokElm also renders the Learning Elm source inline with prefixed headings. This text travels with the visit when switching themes. Ink is per tab and independent of the theme preference and walkthrough data.
 - The homepages use the published writing catalogue in `data/site.ts`. Side by side lists older posts under the covers, Explorer shows all posts as documents, and Bauhaus offers dated links and the archive. The Side by side Writing and Projects lists share `ContentIndex`.
 - `visit.ts` manages preferences and browser entries. A committed change adds one history step. `position.ts` tracks the visible passage in the page or WordPad. System motion reduction takes precedence over site preferences.

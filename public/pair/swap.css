@@ -1,6 +1,6 @@
 /* The Swap Sheet, based on visit 06. The document is shared by all five layouts. */
 html:not([data-theme='geocities']) .sheet-only,
-html:not([data-theme='geocities']):not([data-project-notes]) .sheet-notes,
+html:not([data-theme='geocities']):not([data-theme='solarized-dark']):not([data-project-notes]) .sheet-notes,
 html[data-theme='geocities'] :is(.win, .side, .fallback, .home .sheet-reader) {
   display: none !important;
 }
