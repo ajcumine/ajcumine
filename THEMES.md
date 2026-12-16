@@ -1,3 +1,19 @@
+# Themes
+
+## Current release
+
+Side by side and Windows 98 share the Pages Router, static Markdown and walkthrough data. Side by side opens on a new visit. Its compact **Explore 7 themes** button stays visible while the picker is open. The remaining five entries are previews. Selecting a preview never changes history or saves a choice.
+
+- `components/pair/registry.ts` resolves links, history and saved preferences before paint. Unknown or unavailable preferences fall back to Side by side without a storage write. The link parameter `?world=windows-98` is temporary. The alias `windows98` also works.
+- `PairApp`, `PairShell`, `Side`, `Desktop` and `Chooser` own the connected experience. Earlier layout components are inactive. The root styles and controls live in `public/pair`; fonts and icons load locally. See `/colophon` for credits.
+- `visit.ts` manages preferences and browser entries. A committed change adds one history step. `position.ts` tracks the visible passage in the page or WordPad. System motion reduction takes precedence over site preferences.
+- `data/site.ts` lists all published destinations. `components/Markdown` and `components/pair/Article.tsx` render the authored documents with anchors and reading positions.
+- `lib/walkthrough.ts` maps the old positional keys to stable instruction IDs. Keep `data/legacy-walkthrough-progress.json` fixed. Guide saves keep a positional copy for the previous deployment. Only saves marked as mirrored follow subsequent edits in the old build. Each game owns its own checkmarks and reset state.
+
+## History before the two-theme release
+
+The earlier implementation notes below describe the former site.
+
 # Theme Behavior Manifest
 
 This document maps where each theme's visual behavior is defined after the ADR-0001 refactor.

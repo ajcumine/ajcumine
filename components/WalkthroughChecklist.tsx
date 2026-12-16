@@ -1,853 +1,833 @@
-import React, { useCallback, useMemo, useSyncExternalStore } from 'react';
+import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 
-import styled, { useTheme } from 'styled-components';
+import Link from 'next/link';
+import styled from 'styled-components';
 
-import { Typography } from './Typography';
+// Historical positions are a permanent migration baseline. Do not regenerate when guide text changes.
+import legacyProgressIds from '../data/legacy-walkthrough-progress.json';
+import {
+  ChecklistBlock,
+  decodeProgress,
+  legacyPositions,
+  parseWalkthrough,
+  SectionBlock,
+} from '../lib/walkthrough';
 
-// --- Types ---
-
-interface ChecklistBlock {
-  type: 'checklist';
-  id: string;
-  tag: string;
-  text: string;
+interface ProgressSnapshot {
+  completed: ReadonlySet<string>;
+  status: 'loading' | 'saved' | 'memory';
 }
 
-interface SubheadingBlock {
-  type: 'subheading';
-  text: string;
-}
-
-interface TextBlock {
-  type: 'text';
-  text: string;
-}
-
-interface TableBlock {
-  type: 'table';
-  headers: string[];
-  rows: string[][];
-}
-
-interface OrderedListBlock {
-  type: 'ordered-list';
-  items: string[];
-}
-
-type SectionBlock = ChecklistBlock | SubheadingBlock | TextBlock | TableBlock | OrderedListBlock;
-
-interface Section {
-  title: string;
-  blocks: SectionBlock[];
-}
-
-interface WalkthroughData {
-  title: string;
-  description: string;
-  sections: Section[];
-}
-
-// --- Tag color theme type ---
-
-interface TagColorTheme {
-  palette: {
-    yellow: string;
-    orange: string;
-    red: string;
-    magenta: string;
-    violet: string;
-    blue: string;
-    cyan: string;
-    green: string;
+const SERVER_PROGRESS: ProgressSnapshot = { completed: new Set(), status: 'loading' };
+const createProgressStore = (gameSlug: string, items: ChecklistBlock[]) => {
+  const key = `walkthrough:v2:${gameSlug}`;
+  const legacyKey = `walkthrough:${gameSlug}`;
+  const baseline = legacyProgressIds[gameSlug as keyof typeof legacyProgressIds];
+  let snapshot = SERVER_PROGRESS;
+  const listeners = new Set<() => void>();
+  const emit = () => listeners.forEach((listener) => listener());
+  const save = (completed: ReadonlySet<string>, migrating = false) => {
+    let status: ProgressSnapshot['status'] = 'saved';
+    try {
+      const record = { version: 2, completed: [...completed] };
+      // Commit the authoritative record first. A partial write leaves v2
+      // readable even if storage fills up before the compatibility copy.
+      if (baseline && !migrating) {
+        window.localStorage.setItem(key, JSON.stringify(record));
+        window.localStorage.setItem(
+          legacyKey,
+          JSON.stringify(legacyPositions(completed, baseline)),
+        );
+      }
+      // On first migration the existing positional copy is already the
+      // source of truth. Leave it untouched and follow subsequent edits.
+      window.localStorage.setItem(key, JSON.stringify({ ...record, mirrored: !!baseline }));
+    } catch {
+      status = 'memory';
+    }
+    snapshot = { completed, status };
+    emit();
   };
-  text: { primary: string };
-}
-
-// --- Markdown parser ---
-
-const parseTable = (lines: string[]): TableBlock => {
-  const parseRow = (line: string): string[] =>
-    line
-      .split('|')
-      .slice(1, -1)
-      .map((cell) => cell.trim());
-
-  const headers = parseRow(lines[0] ?? '');
-  const rows = lines.slice(2).map(parseRow);
-  return { type: 'table', headers, rows };
-};
-
-const parseWalkthrough = (content: string): WalkthroughData => {
-  const lines = content.split('\n');
-  let title = '';
-  let description = '';
-  const sections: Section[] = [];
-  let currentSection: Section | null = null;
-  let itemCounter = 0;
-  let inDescription = false;
-  let tableBuffer: string[] = [];
-  let orderedListBuffer: string[] = [];
-
-  const flushTable = () => {
-    if (tableBuffer.length >= 3 && currentSection) {
-      currentSection.blocks.push(parseTable(tableBuffer));
+  const hydrate = () => {
+    if (snapshot.status === 'memory') return;
+    try {
+      const result = decodeProgress(
+        window.localStorage.getItem(key),
+        window.localStorage.getItem(legacyKey),
+        items,
+        baseline,
+      );
+      if (result.migrated) save(new Set(result.completed), true);
+      else {
+        snapshot = { completed: new Set(result.completed), status: 'saved' };
+        emit();
+      }
+    } catch {
+      snapshot = { completed: snapshot.completed, status: 'memory' };
+      emit();
     }
-    tableBuffer = [];
   };
-
-  const flushOrderedList = () => {
-    if (orderedListBuffer.length > 0 && currentSection) {
-      currentSection.blocks.push({ type: 'ordered-list', items: [...orderedListBuffer] });
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === key || event.key === legacyKey || event.key === null) {
+      try {
+        if (event.storageArea === window.localStorage) hydrate();
+      } catch {
+        // Access can be revoked between a storage event and this handler.
+      }
     }
-    orderedListBuffer = [];
   };
-
-  for (const line of lines) {
-    const trimmed = line.trim();
-
-    // H1 title
-    if (trimmed.startsWith('# ') && !trimmed.startsWith('## ')) {
-      flushTable();
-      flushOrderedList();
-      title = trimmed.replace(/^# /, '');
-      inDescription = true;
-      continue;
-    }
-
-    // H2 section heading
-    if (trimmed.startsWith('## ')) {
-      flushTable();
-      flushOrderedList();
-      inDescription = false;
-      currentSection = {
-        title: trimmed.replace(/^## /, ''),
-        blocks: [],
-      };
-      sections.push(currentSection);
-      continue;
-    }
-
-    // Description paragraph (between H1 and first H2)
-    if (inDescription && trimmed && !trimmed.startsWith('---')) {
-      if (description) description += ' ';
-      description += trimmed;
-      continue;
-    }
-
-    // Skip horizontal rules and empty lines
-    if (!trimmed || trimmed === '---') {
-      flushTable();
-      flushOrderedList();
-      continue;
-    }
-
-    if (!currentSection) continue;
-
-    // Table rows
-    if (trimmed.startsWith('|')) {
-      flushOrderedList();
-      tableBuffer.push(trimmed);
-      continue;
-    } else {
-      flushTable();
-    }
-
-    // H3 sub-heading
-    if (trimmed.startsWith('### ')) {
-      flushOrderedList();
-      currentSection.blocks.push({ type: 'subheading', text: trimmed.replace(/^### /, '') });
-      continue;
-    }
-
-    // Checklist item
-    const checkboxMatch = trimmed.match(/^- \[ \] `([^`]+)` (.+)$/);
-    if (checkboxMatch?.[1] && checkboxMatch[2]) {
-      flushOrderedList();
-      currentSection.blocks.push({
-        type: 'checklist',
-        id: `item-${itemCounter++}`,
-        tag: checkboxMatch[1],
-        text: checkboxMatch[2],
-      });
-      continue;
-    }
-
-    // Ordered list item
-    const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
-    if (olMatch?.[1]) {
-      orderedListBuffer.push(olMatch[1]);
-      continue;
-    }
-
-    // Plain text / bold text
-    flushOrderedList();
-    currentSection.blocks.push({ type: 'text', text: trimmed });
-  }
-
-  flushTable();
-  flushOrderedList();
-
-  return { title, description, sections };
-};
-
-// --- localStorage helpers ---
-
-const STORAGE_PREFIX = 'walkthrough:';
-
-const getCheckedItems = (gameSlug: string): Set<string> => {
-  if (typeof window === 'undefined') return new Set();
-  try {
-    const stored = localStorage.getItem(`${STORAGE_PREFIX}${gameSlug}`);
-    return stored ? new Set(JSON.parse(stored)) : new Set();
-  } catch {
-    return new Set();
-  }
-};
-
-const saveCheckedItems = (gameSlug: string, items: Set<string>): void => {
-  try {
-    localStorage.setItem(`${STORAGE_PREFIX}${gameSlug}`, JSON.stringify([...items]));
-  } catch {
-    // localStorage full or unavailable — silently fail
-  }
-};
-
-// --- Styled components ---
-
-const Wrapper = styled.div`
-  padding-bottom: 3.2rem;
-`;
-
-const DescriptionText = styled.div`
-  font-size: 1.4rem;
-  line-height: 2rem;
-  color: ${({ theme }) => theme.text.primary};
-  margin-bottom: 2.4rem;
-`;
-
-const OverallProgressWrapper = styled.div`
-  margin-bottom: 3.2rem;
-  padding: 1.6rem;
-  background-color: ${({ theme }) => theme.background.card};
-  border-radius: 0.8rem;
-`;
-
-const ProgressLabel = styled.div`
-  font-size: 1.4rem;
-  color: ${({ theme }) => theme.text.primary};
-  margin-bottom: 0.8rem;
-  display: flex;
-  justify-content: space-between;
-`;
-
-const ProgressBarOuter = styled.div`
-  width: 100%;
-  height: 0.8rem;
-  background-color: ${({ theme }) => theme.background.page};
-  border-radius: 0.4rem;
-  overflow: hidden;
-`;
-
-const ProgressBarInner = styled.div<{ $percent: number }>`
-  height: 100%;
-  width: ${(props) => props.$percent}%;
-  background-color: ${({ theme }) => theme.accent.success};
-  border-radius: 0.4rem;
-  transition: width 0.3s ease;
-`;
-
-const ResetButton = styled.button`
-  font-family: ${({ theme }) => theme.meta.fontFamily};
-  font-size: 1.2rem;
-  color: ${({ theme }) => theme.accent.danger};
-  background: none;
-  border: 0.1rem solid ${({ theme }) => theme.accent.danger};
-  border-radius: 0.4rem;
-  padding: 0.4rem 0.8rem;
-  cursor: pointer;
-  margin-top: 1.2rem;
-  transition: all 0.2s ease;
-
-  &:hover {
-    background-color: ${({ theme }) => theme.accent.danger};
-    color: ${({ theme }) => theme.text.inverse};
-  }
-
-  &:focus-visible {
-    outline: 0.2rem solid ${({ theme }) => theme.border.focus};
-    outline-offset: 0.2rem;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-`;
-
-const SectionDetails = styled.details`
-  margin-bottom: 2.4rem;
-`;
-
-const SectionSummary = styled.summary`
-  font-family: ${({ theme }) => theme.meta.fontFamily};
-  background: none;
-  border: none;
-  color: ${({ theme }) => theme.text.primary};
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  width: 100%;
-  text-align: left;
-  padding: 0.8rem 0;
-  border-bottom: 0.1rem solid ${({ theme }) => theme.background.card};
-  margin-bottom: 0.8rem;
-  list-style: none;
-
-  &::-webkit-details-marker {
-    display: none;
-  }
-
-  &:focus-visible {
-    outline: 0.2rem solid ${({ theme }) => theme.border.focus};
-    outline-offset: 0.2rem;
-    border-radius: 0.4rem;
-  }
-`;
-
-const Chevron = styled.span<{ $open: boolean }>`
-  font-size: 1.2rem;
-  color: ${({ theme }) => theme.accent.primary};
-  transform: rotate(${(props) => (props.$open ? '90deg' : '0deg')});
-  transition: transform 0.2s ease;
-`;
-
-const SectionProgress = styled.span`
-  font-size: 1.2rem;
-  color: ${({ theme }) => theme.text.primary};
-  margin-left: auto;
-`;
-
-const SectionProgressBar = styled.div`
-  width: 8rem;
-  height: 0.4rem;
-  background-color: ${({ theme }) => theme.background.page};
-  border-radius: 0.2rem;
-  overflow: hidden;
-  margin-left: 0.8rem;
-`;
-
-const SectionProgressFill = styled.div<{ $percent: number }>`
-  height: 100%;
-  width: ${(props) => props.$percent}%;
-  background-color: ${({ theme }) => theme.accent.success};
-  border-radius: 0.2rem;
-  transition: width 0.3s ease;
-`;
-
-const ItemList = styled.ul`
-  list-style: none;
-  padding: 0;
-  margin: 0;
-`;
-
-const ItemRow = styled.li<{ $checked: boolean }>`
-  display: flex;
-  align-items: flex-start;
-  gap: 0.8rem;
-  padding: 0.6rem 0;
-  opacity: ${(props) => (props.$checked ? 0.5 : 1)};
-  transition: opacity 0.2s ease;
-`;
-
-const Checkbox = styled.input.attrs({ type: 'checkbox' })`
-  appearance: none;
-  width: 1.8rem;
-  height: 1.8rem;
-  min-width: 1.8rem;
-  border: 0.2rem solid ${({ theme }) => theme.accent.primary};
-  border-radius: 0.4rem;
-  background-color: transparent;
-  cursor: pointer;
-  margin-top: 0.2rem;
-  position: relative;
-  flex-shrink: 0;
-
-  &:checked {
-    background-color: ${({ theme }) => theme.accent.primary};
-    &::after {
-      content: '✓';
-      position: absolute;
-      top: -0.1rem;
-      left: 0.2rem;
-      color: ${({ theme }) => theme.background.page};
-      font-size: 1.2rem;
-      font-weight: bold;
-    }
-  }
-
-  &:focus-visible {
-    outline: 0.2rem solid ${({ theme }) => theme.border.focus};
-    outline-offset: 0.2rem;
-  }
-`;
-
-const Tag = styled.span<{ $color: string }>`
-  font-size: 1rem;
-  font-family: ${({ theme }) => theme.meta.fontFamily};
-  color: ${(props) => props.$color};
-  border: 0.1rem solid ${(props) => props.$color};
-  border-radius: 0.3rem;
-  padding: 0.1rem 0.4rem;
-  white-space: nowrap;
-  margin-top: 0.2rem;
-`;
-
-const ItemText = styled.span<{ $checked: boolean }>`
-  font-size: 1.4rem;
-  line-height: 2rem;
-  color: ${({ theme }) => theme.text.primary};
-  text-decoration: ${(props) => (props.$checked ? 'line-through' : 'none')};
-`;
-
-const TitleWrapper = styled.div`
-  margin-bottom: 1.6rem;
-`;
-
-const TitleDecorator = styled.div`
-  width: 4rem;
-  height: 0.4rem;
-  background-color: ${({ theme }) => theme.meta.decoratorColor};
-`;
-
-const LegendWrapper = styled.div`
-  margin-bottom: 2.4rem;
-  padding: 1.2rem 1.6rem;
-  background-color: ${({ theme }) => theme.background.card};
-  border-radius: 0.8rem;
-  border-left: 0.3rem solid ${({ theme }) => theme.border.decorative};
-`;
-
-const LegendToggle = styled.button`
-  font-family: ${({ theme }) => theme.meta.fontFamily};
-  font-size: 1.4rem;
-  color: ${({ theme }) => theme.accent.primary};
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  border-radius: 0.4rem;
-
-  &:focus-visible {
-    outline: 0.2rem solid ${({ theme }) => theme.border.focus};
-    outline-offset: 0.2rem;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-`;
-
-const LegendContent = styled.div`
-  margin-top: 1.2rem;
-`;
-
-const LegendItem = styled.div`
-  font-size: 1.3rem;
-  line-height: 2rem;
-  color: ${({ theme }) => theme.text.primary};
-  margin-bottom: 0.6rem;
-`;
-
-const LegendSection = styled.div`
-  margin-top: 1.2rem;
-`;
-
-const LegendSectionTitle = styled.div`
-  font-size: 1.3rem;
-  color: ${({ theme }) => theme.accent.primary};
-  margin-bottom: 0.4rem;
-`;
-
-const SubHeadingWrapper = styled.div`
-  margin-top: 1.6rem;
-  margin-bottom: 0.8rem;
-`;
-
-const TextBlockWrapper = styled.div`
-  font-size: 1.4rem;
-  line-height: 2rem;
-  color: ${({ theme }) => theme.text.primary};
-  margin-bottom: 0.8rem;
-
-  strong {
-    color: ${({ theme }) => theme.accent.primary};
-    font-weight: bold;
-  }
-`;
-
-const StyledTable = styled.table`
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 1.2rem;
-  font-size: 1.2rem;
-`;
-
-const TableHead = styled.thead`
-  border-bottom: 0.2rem solid ${({ theme }) => theme.border.decorative};
-`;
-
-const TableHeaderCell = styled.th`
-  text-align: left;
-  padding: 0.6rem 1.2rem;
-  color: ${({ theme }) => theme.accent.primary};
-  font-weight: bold;
-  white-space: nowrap;
-`;
-
-const TableRow = styled.tr`
-  border-bottom: 0.1rem solid ${({ theme }) => theme.background.card};
-
-  &:last-child {
-    border-bottom: none;
-  }
-`;
-
-const TableCell = styled.td`
-  padding: 0.4rem 1.2rem;
-  color: ${({ theme }) => theme.text.primary};
-  white-space: nowrap;
-`;
-
-const OrderedList = styled.ol`
-  padding-left: 2.4rem;
-  margin-bottom: 1.2rem;
-`;
-
-const OrderedListItem = styled.li`
-  font-size: 1.4rem;
-  line-height: 2rem;
-  color: ${({ theme }) => theme.text.primary};
-  margin-bottom: 0.4rem;
-
-  strong {
-    color: ${({ theme }) => theme.accent.primary};
-    font-weight: bold;
-  }
-`;
-
-const renderInlineFormatting = (text: string): React.ReactNode => {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
-  return parts.map((part, i) => {
-    const boldMatch = part.match(/^\*\*(.+)\*\*$/);
-    if (boldMatch?.[1]) {
-      return <strong key={i}>{boldMatch[1]}</strong>;
-    }
-    return part;
-  });
-};
-
-const getChecklistBlocks = (section: Section): ChecklistBlock[] =>
-  section.blocks.filter((b): b is ChecklistBlock => b.type === 'checklist');
-
-// --- Component ---
-
-interface WalkthroughChecklistProps {
-  content: string;
-  gameSlug: string;
-}
-
-// --- External store for localStorage-backed checked items ---
-
-const createCheckedStore = (gameSlug: string) => {
-  let listeners: Array<() => void> = [];
-  let snapshot: Set<string> = new Set();
-
-  const notify = () => listeners.forEach((l) => l());
-
-  const store = {
+  return {
     subscribe: (listener: () => void) => {
-      listeners.push(listener);
+      if (listeners.size === 0) window.addEventListener('storage', onStorage);
+      listeners.add(listener);
       return () => {
-        listeners = listeners.filter((l) => l !== listener);
+        listeners.delete(listener);
+        if (listeners.size === 0) window.removeEventListener('storage', onStorage);
       };
     },
     getSnapshot: () => snapshot,
-    getServerSnapshot: () => snapshot,
-    toggle: (itemId: string) => {
-      const next = new Set(snapshot);
-      if (next.has(itemId)) {
-        next.delete(itemId);
-      } else {
-        next.add(itemId);
-      }
-      snapshot = next;
-      saveCheckedItems(gameSlug, next);
-      notify();
-    },
-    reset: () => {
-      snapshot = new Set();
-      saveCheckedItems(gameSlug, snapshot);
-      notify();
-    },
-    hydrate: () => {
-      snapshot = getCheckedItems(gameSlug);
-      notify();
+    getServerSnapshot: () => SERVER_PROGRESS,
+    hydrate,
+    replace: (completed: ReadonlySet<string>) => save(new Set(completed)),
+    toggle: (id: string) => {
+      if (snapshot.status === 'loading') hydrate();
+      const next = new Set(snapshot.completed);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      save(next);
     },
   };
+};
 
+type ProgressStore = ReturnType<typeof createProgressStore>;
+const clientStores = new Map<string, ProgressStore>();
+const getProgressStore = (slug: string, items: ChecklistBlock[]): ProgressStore => {
+  if (typeof window === 'undefined') return createProgressStore(slug, items);
+  const cacheKey = `${slug}:${items.map((item) => item.id).join(',')}`;
+  let store = clientStores.get(cacheKey);
+  if (!store) {
+    store = createProgressStore(slug, items);
+    clientStores.set(cacheKey, store);
+  }
   return store;
 };
 
-// --- Tag color mapping hook ---
+const Wrapper = styled.div`
+  width: 100%;
+  min-width: 0;
+  font-family: inherit;
+  color: inherit;
+  line-height: 1.65;
+  padding-bottom: 3.2rem;
+  overflow-wrap: anywhere;
 
-const useTagColors = (theme: TagColorTheme) => {
-  const {
-    palette: { yellow, orange, red, magenta, violet, blue, cyan, green },
-    text: { primary: darkText },
-  } = theme;
+  .guide-title {
+    font-family: inherit;
+    font-size: clamp(3rem, 5vw, 5.4rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.12;
+    margin: 1.4rem 0 2rem;
+    max-width: 22ch;
+  }
+  .guide-description {
+    font-size: 1.6rem;
+    line-height: 1.75;
+    max-width: 72ch;
+    margin-bottom: 2.4rem;
+  }
+  .guide-eyebrow {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .guide-controls {
+    display: grid;
+    gap: 1.6rem;
+    margin: 2.4rem 0;
+    padding-block: 2rem;
+    border-block: 1px solid currentColor;
+  }
+  .guide-progress-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .guide-progress-track {
+    height: 0.6rem;
+    background: color-mix(in srgb, currentColor 13%, transparent);
+    overflow: hidden;
+  }
+  .guide-progress-fill {
+    display: block;
+    height: 100%;
+    background: ${({ theme }) => theme.accent.primary};
+    transition: width 250ms ease;
+  }
+  .guide-controls-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+  .guide-field {
+    display: grid;
+    gap: 0.6rem;
+    font-size: 1.2rem;
+    min-width: 0;
+  }
+  .guide-input,
+  .guide-select {
+    width: 100%;
+    min-width: 0;
+    min-height: 4.4rem;
+    padding: 0.9rem 1.1rem;
+    color: inherit;
+    background: ${({ theme }) => theme.background.card};
+    border: 1px solid ${({ theme }) => theme.border.default};
+    border-radius: ${({ theme }) => theme.border.radius};
+    font: inherit;
+    font-size: 1.4rem;
+  }
+  .guide-input::placeholder {
+    color: inherit;
+    opacity: 0.65;
+  }
+  .guide-select option {
+    color: ${({ theme }) => theme.text.primary};
+    background: ${({ theme }) => theme.background.page};
+  }
+  .guide-state {
+    display: flex;
+    gap: 1.4rem;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 1.2rem;
+  }
+  .guide-button {
+    background: transparent;
+    border: 1px solid currentColor;
+    color: inherit;
+    padding: 0.7rem 1.1rem;
+    min-height: 4.4rem;
+    font: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .guide-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .guide-inline-button {
+    background: transparent;
+    color: inherit;
+    border: 0;
+    min-height: 4.4rem;
+    padding: 0.5rem 0;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    font: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .guide-reset-confirm {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1.2rem;
+    border: 1px solid currentColor;
+    font-size: 1.3rem;
+  }
+  .guide-reset-confirm p {
+    flex: 1 1 100%;
+  }
+  .guide-section {
+    margin-bottom: 2.2rem;
+    scroll-margin-top: 11rem;
+    border-bottom: 1px solid ${({ theme }) => theme.border.default};
+    padding-bottom: 1.6rem;
+  }
+  .guide-section > summary {
+    display: grid;
+    grid-template-columns: 1.8rem minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+    cursor: pointer;
+    min-height: 5.4rem;
+    list-style: none;
+    padding: 0.8rem 0;
+  }
+  .guide-section > summary::-webkit-details-marker {
+    display: none;
+  }
+  .guide-section > summary::before {
+    content: '+';
+    font-size: 2rem;
+  }
+  .guide-section[open] > summary::before {
+    content: '−';
+  }
+  .guide-section > summary h2 {
+    font-family: inherit;
+    font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+  }
+  .guide-section-progress {
+    font-size: 1.2rem;
+    white-space: nowrap;
+  }
+  .guide-section-content {
+    padding: 1rem 0 1rem 2.8rem;
+  }
+  .guide-item {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+    min-height: 4.8rem;
+    padding: 1rem 0;
+    cursor: pointer;
+    font-size: 1.5rem;
+    line-height: 1.65;
+  }
+  .guide-item input {
+    appearance: auto;
+    accent-color: ${({ theme }) => theme.accent.primary};
+    width: 1.8rem;
+    height: 1.8rem;
+    margin: 0.4rem 0 0;
+  }
+  .guide-item-copy {
+    min-width: 0;
+  }
+  .guide-tag {
+    display: inline;
+    font-size: 1.1rem;
+    padding: 0.15rem 0.4rem;
+    margin-right: 0.7rem;
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+    vertical-align: 0.1em;
+    text-decoration: none;
+    white-space: normal;
+  }
+  .guide-item.is-complete .guide-instruction {
+    text-decoration: line-through;
+    opacity: 0.6;
+  }
+  .guide-subheading {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 2.2rem 0 1rem;
+  }
+  .guide-text {
+    font-size: 1.5rem;
+    line-height: 1.75;
+    margin-bottom: 1.2rem;
+  }
+  .guide-text strong,
+  .guide-instruction strong,
+  td strong {
+    font-weight: 700;
+  }
+  .guide-table-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+    margin: 1.6rem 0;
+  }
+  .guide-table-scroll table {
+    width: 100%;
+    min-width: 36rem;
+    border-collapse: collapse;
+    font-size: 1.35rem;
+    line-height: 1.6;
+  }
+  .guide-table-scroll caption {
+    text-align: left;
+    font-size: 1.1rem;
+    padding-bottom: 0.7rem;
+  }
+  .guide-table-scroll th {
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 2px solid currentColor;
+  }
+  .guide-table-scroll th,
+  .guide-table-scroll td {
+    padding: 1rem 1.2rem 1rem 0;
+    vertical-align: top;
+    min-width: 7rem;
+  }
+  .guide-table-scroll td {
+    border-bottom: 1px solid ${({ theme }) => theme.border.default};
+  }
+  .guide-ordered-list {
+    list-style: decimal;
+    padding-left: 2rem;
+    margin: 1rem 0 2rem;
+    font-size: 1.5rem;
+    line-height: 1.75;
+  }
+  .guide-key {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    margin: 1rem 0;
+  }
+  .guide-key summary {
+    min-height: 4.4rem;
+    cursor: pointer;
+  }
+  .guide-key p {
+    max-width: 75ch;
+    margin: 1rem 0;
+  }
+  .guide-key-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .guide-empty {
+    font-size: 1.6rem;
+    padding: 3rem 0;
+  }
+  code {
+    font-family: monospace;
+  }
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  :is(button, input, select, summary, a):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  @media (max-width: 700px) {
+    .guide-controls-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .guide-field:first-child {
+      grid-column: 1 / -1;
+    }
+    .guide-input,
+    .guide-select {
+      font-size: 1.6rem;
+    }
+    .guide-section-content {
+      padding-left: 0;
+    }
+    .guide-section > summary {
+      grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+      gap: 0.7rem;
+    }
+    .guide-section-progress {
+      font-size: 1.1rem;
+    }
+    .guide-item {
+      font-size: 1.5rem;
+    }
+    .guide-title {
+      font-size: clamp(2.8rem, 7vw, 3.8rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .guide-progress-fill {
+      transition: none;
+    }
+  }
+`;
 
-  return useMemo(() => {
-    const tagColors: Record<string, string> = {
-      Main: yellow,
-      Companions: orange,
-      Thieves: violet,
-      'Dark Brotherhood': red,
-      College: blue,
-      'Civil War': cyan,
-      Daedric: magenta,
-      'DLC-DG': green,
-      'DLC-DB': green,
-      Bards: violet,
-      Side: darkText,
-      Misc: darkText,
-      Collectible: cyan,
-      // FM24 Chelsea tags
-      Chelsea: blue,
-      Global: violet,
-      Immediate: green,
-      Future: cyan,
-      Sell: red,
-      Scout: darkText,
-      Hijack: orange,
-      Actual: magenta,
-      Keep: yellow,
-      Develop: green,
-    };
-
-    const paletteColors = [yellow, orange, red, magenta, violet, blue, cyan, green];
-
-    const getTagColor = (tag: string): string => {
-      if (tagColors[tag]) return tagColors[tag];
-      const prefix = tag.split(' - ')[0];
-      if (prefix && tagColors[prefix]) return tagColors[prefix];
-      let hash = 0;
-      for (const ch of tag) hash = (hash * 31 + ch.charCodeAt(0)) | 0;
-      return paletteColors[Math.abs(hash) % paletteColors.length] ?? darkText;
-    };
-
-    return { tagColors, paletteColors, getTagColor };
-  }, [yellow, orange, red, magenta, violet, blue, cyan, green, darkText]);
-};
-
-export const WalkthroughChecklist = ({ content, gameSlug }: WalkthroughChecklistProps) => {
-  const data = useMemo(() => parseWalkthrough(content), [content]);
-  const store = useMemo(() => createCheckedStore(gameSlug), [gameSlug]);
-  const checked = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot);
-  const [legendOpen, setLegendOpen] = React.useState(false);
-
-  // Load saved progress after mount so the first client render matches SSR
-  React.useEffect(() => {
-    store.hydrate();
-  }, [store]);
-
-  // Get theme for tag colors - using styled-components theme
-  const theme = useTheme();
-  const { getTagColor } = useTagColors({
-    palette: {
-      yellow: theme.palette.yellow,
-      orange: theme.palette.orange,
-      red: theme.palette.red,
-      magenta: theme.palette.magenta,
-      violet: theme.palette.violet,
-      blue: theme.palette.blue,
-      cyan: theme.palette.cyan,
-      green: theme.palette.green,
-    },
-    text: { primary: theme.text.primary },
+const inline = (text: string): React.ReactNode =>
+  text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g).map((part, index) => {
+    if (part.startsWith('**') && part.endsWith('**'))
+      return <strong key={index}>{part.slice(2, -2)}</strong>;
+    if (part.startsWith('`') && part.endsWith('`'))
+      return <code key={index}>{part.slice(1, -1)}</code>;
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (link?.[1] && link[2])
+      return link[2].startsWith('/') && !link[2].startsWith('//') ? (
+        <Link key={index} href={link[2]}>
+          {link[1]}
+        </Link>
+      ) : (
+        <a key={index} href={link[2]}>
+          {link[1]}
+        </a>
+      );
+    return part;
   });
 
-  const toggleItem = useCallback(
-    (itemId: string) => {
-      store.toggle(itemId);
-    },
-    [store],
+const blockText = (block: SectionBlock): string =>
+  block.type === 'table'
+    ? [...block.headers, ...block.rows.flat()].join(' ')
+    : block.type === 'ordered-list'
+      ? block.items.join(' ')
+      : block.type === 'checklist'
+        ? `${block.tag} ${block.text}`
+        : block.text;
+
+type CompletionFilter = 'all' | 'remaining' | 'completed';
+
+export const WalkthroughChecklist = ({
+  content,
+  gameSlug,
+}: {
+  content: string;
+  gameSlug: string;
+}) => {
+  const data = useMemo(() => parseWalkthrough(content), [content]);
+  const store = useMemo(() => getProgressStore(gameSlug, data.items), [gameSlug, data.items]);
+  const progress = useSyncExternalStore(
+    store.subscribe,
+    store.getSnapshot,
+    store.getServerSnapshot,
   );
-
-  const resetProgress = useCallback(() => {
-    store.reset();
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState<CompletionFilter>('all');
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [resetBackup, setResetBackup] = useState<ReadonlySet<string> | null>(null);
+  const resetTriggerRef = useRef<HTMLButtonElement>(null);
+  const resetConfirmRef = useRef<HTMLButtonElement>(null);
+  const resetUndoRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    store.hydrate();
   }, [store]);
-
-  const totalItems = data.sections.reduce((sum, s) => sum + getChecklistBlocks(s).length, 0);
-  const totalChecked = data.sections.reduce(
-    (sum, s) => sum + getChecklistBlocks(s).filter((item) => checked.has(item.id)).length,
+  useEffect(() => {
+    if (confirmReset) resetConfirmRef.current?.focus();
+  }, [confirmReset]);
+  const completed = data.items.filter((item) => progress.completed.has(item.id)).length;
+  const percent = data.items.length ? Math.round((completed / data.items.length) * 1000) / 10 : 0;
+  const term = query.trim().toLocaleLowerCase();
+  const filteredSections = data.sections.flatMap((section) => {
+    const items = section.blocks.filter(
+      (block): block is ChecklistBlock => block.type === 'checklist',
+    );
+    const titleMatches = section.title.toLocaleLowerCase().includes(term);
+    const visible = section.blocks.filter((block) => {
+      if (block.type !== 'checklist') return true;
+      const matchesTerm =
+        !term || titleMatches || blockText(block).toLocaleLowerCase().includes(term);
+      const matchesFilter =
+        filter === 'all' || (filter === 'completed') === progress.completed.has(block.id);
+      return matchesTerm && matchesFilter;
+    });
+    const visibleItems = visible.filter((block) => block.type === 'checklist');
+    if (items.length && !visibleItems.length) return [];
+    if (
+      !items.length &&
+      term &&
+      !titleMatches &&
+      !section.blocks.some((block) => blockText(block).toLocaleLowerCase().includes(term))
+    )
+      return [];
+    return [{ ...section, blocks: visible }];
+  });
+  const matchingItems = filteredSections.reduce(
+    (total, section) => total + section.blocks.filter((block) => block.type === 'checklist').length,
     0,
   );
-  const overallPercent = totalItems > 0 ? Math.round((totalChecked / totalItems) * 100) : 0;
+  const tags = [...new Set(data.items.map((item) => item.tag))];
 
-  return (
-    <Wrapper>
-      <TitleWrapper>
-        <Typography variant="h1">{data.title}</Typography>
-        <TitleDecorator />
-      </TitleWrapper>
-
-      {data.description && <DescriptionText>{data.description}</DescriptionText>}
-
-      <LegendWrapper>
-        <LegendToggle onClick={() => setLegendOpen((prev) => !prev)}>
-          <Chevron $open={legendOpen}>▶</Chevron>
-          Guide &amp; annotations key
-        </LegendToggle>
-        {legendOpen && (
-          <LegendContent>
-            <LegendItem>
-              Each item is tagged with a category shown as a coloured label. Check items off as you
-              complete them — progress is saved in your browser.
-            </LegendItem>
-            <LegendSection>
-              <LegendSectionTitle>Tags in this guide</LegendSectionTitle>
-              {Array.from(
-                new Set(
-                  data.sections.flatMap((s) => getChecklistBlocks(s).map((item) => item.tag)),
-                ),
-              ).map((tag) => (
-                <Tag
-                  key={tag}
-                  $color={getTagColor(tag)}
-                  style={{ marginRight: '0.4rem', marginBottom: '0.4rem', display: 'inline-block' }}
-                >
-                  {tag}
-                </Tag>
-              ))}
-            </LegendSection>
-          </LegendContent>
+  const jumpToSection = (id: string) => {
+    const section = document.getElementById(id);
+    if (section instanceof HTMLDetailsElement) section.open = true;
+    section?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    window.history.replaceState(window.history.state, '', `#${id}`);
+  };
+  const resetActions = (
+    <>
+      <div className="guide-state">
+        {!confirmReset && (
+          <button
+            className="guide-inline-button"
+            ref={resetTriggerRef}
+            type="button"
+            disabled={completed === 0}
+            onClick={() => setConfirmReset(true)}
+          >
+            Reset guide progress…
+          </button>
         )}
-      </LegendWrapper>
-
-      <OverallProgressWrapper aria-live="polite" aria-atomic="true">
-        <ProgressLabel>
-          <span>Overall progress</span>
-          <span>
-            {totalChecked} / {totalItems} ({overallPercent}%)
+        {resetBackup && (
+          <button
+            className="guide-inline-button"
+            ref={resetUndoRef}
+            type="button"
+            onClick={() => {
+              store.replace(resetBackup);
+              setResetBackup(null);
+              requestAnimationFrame(() => resetTriggerRef.current?.focus());
+            }}
+          >
+            Undo progress reset
+          </button>
+        )}
+      </div>
+      {confirmReset && (
+        <div className="guide-reset-confirm" role="group" aria-label="Confirm progress reset">
+          <p>
+            Reset the {completed} completed {completed === 1 ? 'step' : 'steps'} in this guide?
+            Other guides will keep their progress.
+          </p>
+          <button
+            className="guide-button"
+            ref={resetConfirmRef}
+            type="button"
+            onClick={() => {
+              setResetBackup(new Set(progress.completed));
+              store.replace(new Set());
+              setConfirmReset(false);
+              requestAnimationFrame(() => resetUndoRef.current?.focus());
+            }}
+          >
+            Reset this guide
+          </button>
+          <button
+            className="guide-button"
+            type="button"
+            onClick={() => {
+              setConfirmReset(false);
+              requestAnimationFrame(() => resetTriggerRef.current?.focus());
+            }}
+          >
+            Keep my progress
+          </button>
+        </div>
+      )}
+    </>
+  );
+  return (
+    <Wrapper className="exp-walkthrough">
+      <span className="guide-eyebrow">Interactive walkthrough</span>
+      <h1 className="guide-title" data-block="title" data-enter>
+        {data.title}
+      </h1>
+      {data.description && <p className="guide-description">{data.description}</p>}
+      <p className="guide-fallback">
+        You can read the complete guide below. Progress cannot be saved while interactive controls
+        are unavailable.
+      </p>
+      <div className="guide-controls" data-block="guide-controls">
+        <div>
+          <div className="guide-progress-label">
+            <span>Overall progress</span>
+            <span aria-live="polite" aria-atomic="true">
+              {completed} / {data.items.length} ({percent}%)
+            </span>
+          </div>
+          <div
+            className="guide-progress-track"
+            role="progressbar"
+            aria-label="Overall guide progress"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={percent}
+            aria-valuetext={`${completed} of ${data.items.length} steps complete`}
+          >
+            <span className="guide-progress-fill" style={{ width: `${percent}%` }} />
+          </div>
+        </div>
+        <div className="guide-controls-grid">
+          <label className="guide-field">
+            Find a step
+            <input
+              className="guide-input"
+              data-focus="search"
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Quest, player, location, or tag…"
+            />
+          </label>
+          <label className="guide-field">
+            Show
+            <select
+              className="guide-select"
+              data-focus="filter"
+              value={filter}
+              onChange={(event) => setFilter(event.target.value as CompletionFilter)}
+            >
+              <option value="all">All steps</option>
+              <option value="remaining">Remaining</option>
+              <option value="completed">Completed</option>
+            </select>
+          </label>
+          <label className="guide-field">
+            Jump to section
+            <select
+              className="guide-select"
+              value=""
+              onChange={(event) => jumpToSection(event.target.value)}
+            >
+              <option value="" disabled>
+                Choose…
+              </option>
+              {filteredSections.map((section) => (
+                <option key={section.id} value={section.id}>
+                  {section.title}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div className="guide-state">
+          <span role="status">
+            {matchingItems} of {data.items.length} steps shown
           </span>
-        </ProgressLabel>
-        <ProgressBarOuter
-          role="progressbar"
-          aria-valuenow={overallPercent}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label={`Overall progress: ${overallPercent} percent`}
-        >
-          <ProgressBarInner $percent={overallPercent} />
-        </ProgressBarOuter>
-        <ResetButton onClick={resetProgress}>Reset all progress</ResetButton>
-      </OverallProgressWrapper>
-
-      {data.sections.map((section, sectionIndex) => {
-        const sectionItems = getChecklistBlocks(section);
-        const sectionChecked = sectionItems.filter((item) => checked.has(item.id)).length;
-        const sectionTotal = sectionItems.length;
-        const sectionPercent =
-          sectionTotal > 0 ? Math.round((sectionChecked / sectionTotal) * 100) : 0;
-
+          {(query || filter !== 'all') && (
+            <button
+              className="guide-inline-button"
+              type="button"
+              onClick={() => {
+                setQuery('');
+                setFilter('all');
+              }}
+            >
+              Clear filters
+            </button>
+          )}
+          <span>
+            {progress.status === 'memory'
+              ? 'Saving is unavailable. Progress is kept for this visit.'
+              : progress.status === 'loading'
+                ? 'Loading saved progress…'
+                : 'Progress saved in this browser.'}
+          </span>
+        </div>
+        {resetActions}
+      </div>
+      <details className="guide-key">
+        <summary>Guide and annotation key</summary>
+        <p>
+          Each step has a category label. Check a step when you complete it. Your progress is shared
+          across themes and saved only in this browser.
+        </p>
+        <div className="guide-key-tags">
+          {tags.map((tag) => (
+            <span className="guide-tag" key={tag}>
+              {tag}
+            </span>
+          ))}
+        </div>
+      </details>
+      {matchingItems === 0 && (
+        <div className="guide-empty">
+          <p>No steps match these filters.</p>
+          <button
+            type="button"
+            className="guide-inline-button"
+            onClick={() => {
+              setQuery('');
+              setFilter('all');
+            }}
+          >
+            Show all steps
+          </button>
+        </div>
+      )}
+      {filteredSections.map((section) => {
+        const original = data.sections.find((candidate) => candidate.id === section.id)!;
+        const sectionItems = original.blocks.filter(
+          (block): block is ChecklistBlock => block.type === 'checklist',
+        );
+        const sectionCompleted = sectionItems.filter((item) =>
+          progress.completed.has(item.id),
+        ).length;
         return (
-          <SectionDetails key={sectionIndex} open>
-            <SectionSummary>
-              <Chevron $open={true}>▶</Chevron>
-              <Typography variant="h3">{section.title}</Typography>
-              <SectionProgress aria-label={`${sectionChecked} of ${sectionTotal} items completed`}>
-                {sectionChecked}/{sectionTotal}
-              </SectionProgress>
-              <SectionProgressBar
-                role="progressbar"
-                aria-valuenow={sectionPercent}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label={`Section progress: ${sectionPercent} percent`}
-              >
-                <SectionProgressFill $percent={sectionPercent} />
-              </SectionProgressBar>
-            </SectionSummary>
-
-            <ItemList>
+          <details
+            className="guide-section"
+            key={`${section.id}-${Boolean(term)}`}
+            id={section.id}
+            open
+          >
+            <summary data-block={section.id}>
+              <h2>{section.title}</h2>
+              {sectionItems.length > 0 && (
+                <span
+                  className="guide-section-progress"
+                  aria-label={`${sectionCompleted} of ${sectionItems.length} section steps complete`}
+                >
+                  {sectionCompleted}/{sectionItems.length}
+                </span>
+              )}
+            </summary>
+            <div className="guide-section-content">
               {section.blocks.map((block, blockIndex) => {
-                switch (block.type) {
-                  case 'checklist':
-                    return (
-                      <ItemRow key={block.id} $checked={checked.has(block.id)}>
-                        <Checkbox
-                          checked={checked.has(block.id)}
-                          onChange={() => toggleItem(block.id)}
-                          aria-label={`${block.tag}: ${block.text}`}
-                        />
-                        <Tag $color={getTagColor(block.tag)}>{block.tag}</Tag>
-                        <ItemText $checked={checked.has(block.id)}>
-                          {renderInlineFormatting(block.text)}
-                        </ItemText>
-                      </ItemRow>
-                    );
-                  case 'subheading':
-                    return (
-                      <SubHeadingWrapper key={`sh-${blockIndex}`}>
-                        <Typography variant="h3">{block.text}</Typography>
-                      </SubHeadingWrapper>
-                    );
-                  case 'text':
-                    return (
-                      <TextBlockWrapper key={`txt-${blockIndex}`}>
-                        {renderInlineFormatting(block.text)}
-                      </TextBlockWrapper>
-                    );
-                  case 'table':
-                    return (
-                      <StyledTable key={`tbl-${blockIndex}`}>
-                        <TableHead>
+                if (block.type === 'checklist')
+                  return (
+                    <label
+                      className={`guide-item${progress.completed.has(block.id) ? ' is-complete' : ''}`}
+                      data-block={block.id}
+                      key={block.id}
+                    >
+                      <input
+                        type="checkbox"
+                        aria-label={`${block.tag}: ${block.text}`}
+                        checked={progress.completed.has(block.id)}
+                        onChange={() => store.toggle(block.id)}
+                      />
+                      <span className="guide-item-copy">
+                        <span className="guide-tag">{block.tag}</span>
+                        <span className="guide-instruction">{inline(block.text)}</span>
+                      </span>
+                    </label>
+                  );
+                if (block.type === 'subheading')
+                  return (
+                    <h3 className="guide-subheading" key={blockIndex}>
+                      {inline(block.text)}
+                    </h3>
+                  );
+                if (block.type === 'text')
+                  return (
+                    <p className="guide-text" key={blockIndex}>
+                      {inline(block.text)}
+                    </p>
+                  );
+                if (block.type === 'ordered-list')
+                  return (
+                    <ol className="guide-ordered-list" key={blockIndex}>
+                      {block.items.map((item, index) => (
+                        <li key={index}>{inline(item)}</li>
+                      ))}
+                    </ol>
+                  );
+                if (block.type === 'table')
+                  return (
+                    <div className="guide-table-scroll" key={blockIndex}>
+                      <table>
+                        <caption>{section.title} / reference table</caption>
+                        <thead>
                           <tr>
-                            {block.headers.map((h, i) => (
-                              <TableHeaderCell key={i}>{h}</TableHeaderCell>
+                            {block.headers.map((header, index) => (
+                              <th scope="col" key={index}>
+                                {inline(header)}
+                              </th>
                             ))}
                           </tr>
-                        </TableHead>
+                        </thead>
                         <tbody>
                           {block.rows.map((row, rowIndex) => (
-                            <TableRow key={rowIndex}>
+                            <tr key={rowIndex}>
                               {row.map((cell, cellIndex) => (
-                                <TableCell key={cellIndex}>
-                                  {renderInlineFormatting(cell)}
-                                </TableCell>
+                                <td key={cellIndex}>{inline(cell)}</td>
                               ))}
-                            </TableRow>
+                            </tr>
                           ))}
                         </tbody>
-                      </StyledTable>
-                    );
-                  case 'ordered-list':
-                    return (
-                      <OrderedList key={`ol-${blockIndex}`}>
-                        {block.items.map((item, i) => (
-                          <OrderedListItem key={i}>{renderInlineFormatting(item)}</OrderedListItem>
-                        ))}
-                      </OrderedList>
-                    );
-                  default:
-                    return null;
-                }
+                      </table>
+                    </div>
+                  );
+                return null;
               })}
-            </ItemList>
-          </SectionDetails>
+            </div>
+          </details>
         );
       })}
     </Wrapper>

@@ -1,0 +1,1081 @@
+/* Adapted from Side by side 02 and Windows 98 (6 November). Original assets and provenance in the approval index. */
+@font-face {
+  font-family: DM;
+  src: url(/fonts/dm-sans-latin-0.woff2) format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+html[data-theme="side-by-side"] * {
+  box-sizing: border-box;
+}
+html[data-theme="side-by-side"] {
+  font-family: DM, system-ui, sans-serif;
+  scroll-padding-block: 1.5rem;
+}
+html[data-theme="side-by-side"] body {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+html[data-theme="side-by-side"] [hidden] {
+  display: none !important;
+}
+html[data-theme="side-by-side"] body {
+  --display: DM, system-ui, sans-serif;
+  --copy: DM, system-ui, sans-serif;
+  --measure: 62ch;
+}
+html[data-theme="side-by-side"] h1,
+html[data-theme="side-by-side"] h2,
+html[data-theme="side-by-side"] h3,
+html[data-theme="side-by-side"] p,
+html[data-theme="side-by-side"] ul,
+html[data-theme="side-by-side"] ol {
+  margin: 0;
+}
+html[data-theme="side-by-side"] h1,
+html[data-theme="side-by-side"] h2,
+html[data-theme="side-by-side"] h3 {
+  font-family: var(--display);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+html[data-theme="side-by-side"] h1 {
+  font-size: clamp(2.25rem, 4.6vw, 4.1rem);
+}
+html[data-theme="side-by-side"] h2 {
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+}
+html[data-theme="side-by-side"] h3 {
+  font-size: 1.5rem;
+}
+html[data-theme="side-by-side"] a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 0.085em;
+  text-underline-offset: 0.18em;
+}
+html[data-theme="side-by-side"] a:hover {
+  text-decoration-thickness: 0.17em;
+}
+html[data-theme="side-by-side"] button,
+html[data-theme="side-by-side"] input,
+html[data-theme="side-by-side"] select,
+html[data-theme="side-by-side"] summary {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  min-height: 2.8rem;
+}
+html[data-theme="side-by-side"] button,
+html[data-theme="side-by-side"] input,
+html[data-theme="side-by-side"] select {
+  padding: 0.45rem 0.7rem;
+  border: 2px solid var(--rule);
+  background: var(--bg);
+  border-radius: 0.25rem;
+  max-width: 100%;
+  min-width: 0;
+}
+html[data-theme="side-by-side"] input[type='checkbox'] {
+  min-height: 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--link);
+}
+html[data-theme="side-by-side"] button:hover,
+html[data-theme="side-by-side"] summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+html[data-theme="side-by-side"] button[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+html[data-theme="side-by-side"] :focus-visible {
+  outline: 3px solid #101019 !important;
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 3px #fff36a,
+    0 0 0 7px #fff36a !important;
+}
+html[data-theme="side-by-side"] :target {
+  scroll-margin-top: 1rem;
+}
+html[data-theme="side-by-side"] main:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+html[data-theme="side-by-side"] .skip,
+html[data-theme="side-by-side"] .visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html[data-theme="side-by-side"] .skip:focus {
+  top: 1rem;
+  left: 1rem;
+  clip-path: none;
+  inline-size: auto;
+  block-size: auto;
+  background: #fff36a;
+  color: black;
+  padding: 0.6rem;
+  z-index: 3;
+}
+html[data-theme="side-by-side"] .wrap {
+  width: min(90%, 74rem);
+  margin-inline: auto;
+}
+html[data-theme="side-by-side"] .mast,
+html[data-theme="side-by-side"] header nav,
+html[data-theme="side-by-side"] footer,
+html[data-theme="side-by-side"] footer nav,
+html[data-theme="side-by-side"] .options form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.6rem;
+}
+html[data-theme="side-by-side"] .mast {
+  padding-block: 1.25rem;
+  font-weight: 650;
+  font-size: 1.0625rem;
+}
+html[data-theme="side-by-side"] .mast a,
+html[data-theme="side-by-side"] .back,
+html[data-theme="side-by-side"] footer a,
+html[data-theme="side-by-side"] .intro a,
+html[data-theme="side-by-side"] .toc a,
+html[data-theme="side-by-side"] .next {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.8rem;
+}
+html[data-theme="side-by-side"] .mast a {
+  color: inherit;
+}
+html[data-theme="side-by-side"] .mast .brand {
+  margin-right: auto;
+  font-size: 1.5rem;
+  font-weight: 800;
+  gap: 0.6rem;
+  text-decoration: none;
+  line-height: 1.2;
+}
+html[data-theme="side-by-side"] .mast .brand:hover {
+  text-decoration: underline;
+}
+html[data-theme="side-by-side"] .options summary,
+html[data-theme="side-by-side"] .toc summary {
+  align-content: center;
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  padding-block: 0.45rem;
+}
+html[data-theme="side-by-side"] .options[open] {
+  flex-basis: 100%;
+}
+html[data-theme="side-by-side"] .options form {
+  padding: 1rem;
+  border: 2px solid var(--rule);
+  gap: 1.1rem;
+  margin-top: 0.6rem;
+}
+html[data-theme="side-by-side"] .options label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+html[data-theme="side-by-side"] footer {
+  margin-top: 4rem;
+  border-top: 1px solid var(--rule);
+  padding: 1.4rem 0 3.5rem;
+  font-size: 1rem;
+}
+html[data-theme="side-by-side"] footer nav {
+  margin-left: auto;
+}
+html[data-theme="side-by-side"] .intro {
+  display: grid;
+  align-items: center;
+  gap: 3%;
+  grid-template-columns: 1fr 1.15fr;
+}
+html[data-theme="side-by-side"] .intro img {
+  width: 100%;
+  height: auto;
+}
+html[data-theme="side-by-side"] .intro p {
+  margin-top: 1.25rem;
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+  line-height: 1.5;
+  max-width: 43ch;
+}
+html[data-theme="side-by-side"] .intro a {
+  margin-top: 0.65rem;
+}
+html[data-theme="side-by-side"] .reader main {
+  padding-block: 1.5rem;
+}
+html[data-theme="side-by-side"] .reader h1 {
+  max-width: 24ch;
+  margin: 1.6rem 0 2.25rem;
+}
+html[data-theme="side-by-side"] .reading {
+  display: grid;
+  grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.7fr);
+  gap: 6%;
+}
+html[data-theme="side-by-side"] .reading .rail {
+  align-self: start;
+}
+html[data-theme="side-by-side"] .toc {
+  font-size: 1.0625rem;
+  margin-bottom: 1rem;
+}
+html[data-theme="side-by-side"] .toc ol {
+  padding-left: 1.3rem;
+  margin-top: 0.5rem;
+}
+html[data-theme="side-by-side"] .toc li {
+  padding-block: 0.25rem;
+  line-height: 1.36;
+}
+html[data-theme="side-by-side"] .prose {
+  font: 1.25rem/1.72 var(--copy);
+  max-width: var(--measure);
+  min-width: 0;
+}
+html[data-theme="side-by-side"] .prose > * + * {
+  margin-top: 1.2em;
+}
+html[data-theme="side-by-side"] .prose h2 {
+  margin-top: 1.8em;
+}
+html[data-theme="side-by-side"] .prose h3 {
+  margin-top: 1.5em;
+}
+html[data-theme="side-by-side"] .prose pre,
+html[data-theme="side-by-side"] code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.91em;
+}
+html[data-theme="side-by-side"] .prose pre {
+  border-left: 0.25rem solid var(--link);
+  padding: 1rem;
+  background: var(--panel);
+}
+html[data-theme="side-by-side"] .prose blockquote {
+  margin-inline: 0;
+  border-left: 0.2em solid var(--link);
+  padding-left: 1em;
+}
+html[data-theme="side-by-side"] .prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font:
+    1rem/1.6 DM,
+    system-ui,
+    sans-serif;
+}
+html[data-theme="side-by-side"] .prose th,
+html[data-theme="side-by-side"] .prose td {
+  padding: 0.7em 0.55em 0.7em 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+html[data-theme="side-by-side"] .prose td:first-child {
+  width: 32%;
+}
+html[data-theme="side-by-side"] .prose ul,
+html[data-theme="side-by-side"] .prose ol {
+  padding-left: 1.25em;
+}
+html[data-theme="side-by-side"] .prose .end {
+  display: flex;
+  width: fit-content;
+  margin-top: 2em;
+}
+@media (max-width: 58rem) {
+  html[data-theme="side-by-side"] .reading,
+  html[data-theme="side-by-side"] .intro {
+    display: block;
+  }
+  html[data-theme="side-by-side"] .intro img {
+    max-width: 33rem;
+    display: block;
+    margin: 1.2rem auto 0;
+  }
+  html[data-theme="side-by-side"] .reading .rail {
+    margin-bottom: 1rem;
+  }
+  html[data-theme="side-by-side"] .reader h1 {
+    margin: 1rem 0 1.5rem;
+  }
+  html[data-theme="side-by-side"] footer nav {
+    margin-left: 0;
+  }
+}
+@media (max-width: 43rem) {
+  html[data-theme="side-by-side"] .mast {
+    padding-block: 0.7rem;
+    gap: 0.15rem 1rem;
+  }
+  html[data-theme="side-by-side"] .mast nav {
+    gap: 0.25rem 1rem;
+  }
+  html[data-theme="side-by-side"] .mast .brand {
+    font-size: 1.3rem;
+  }
+  html[data-theme="side-by-side"] .mast,
+  html[data-theme="side-by-side"] .toc {
+    font-size: 1rem;
+  }
+  html[data-theme="side-by-side"] .mast .brand {
+    flex-basis: 100%;
+  }
+  html[data-theme="side-by-side"] .prose {
+    font-size: 1.125rem;
+  }
+}
+html[data-theme="side-by-side"][data-colours='light'] body {
+  --ink: black;
+  --link: #00299c;
+  --rule: #363636;
+  --muted: #222;
+  --bg: white;
+  --panel: #eee;
+  --accent: #692200;
+  color-scheme: light;
+}
+html[data-theme="side-by-side"][data-colours='dark'] body {
+  --ink: white;
+  --link: #9df5ff;
+  --rule: #ddd;
+  --muted: #eee;
+  --bg: black;
+  --panel: #161616;
+  --accent: #ffde8a;
+  color-scheme: dark;
+}
+html[data-theme="side-by-side"][data-narrow] body {
+  --measure: 43ch;
+}
+html[data-theme="side-by-side"][data-spacing]
+  body
+  :is(h1, h2, h3, a, button, summary, p, li, label, td, th, select, input, small, em, strong) {
+  line-height: 1.75 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+html[data-theme="side-by-side"][data-spacing] p {
+  margin-bottom: 2em !important;
+}
+@media (forced-colors: active) {
+  html[data-theme="side-by-side"] :focus-visible {
+    outline: 4px solid Highlight !important;
+  }
+  html[data-theme="side-by-side"] button[aria-pressed='true'] {
+    outline: 3px double ButtonText;
+  }
+  html[data-theme="side-by-side"] button,
+  html[data-theme="side-by-side"] a,
+  html[data-theme="side-by-side"] summary {
+    forced-color-adjust: auto;
+  }
+}
+@media print {
+  html[data-theme="side-by-side"] header,
+  html[data-theme="side-by-side"] footer,
+  html[data-theme="side-by-side"] .skip,
+  html[data-theme="side-by-side"] .mark,
+  html[data-theme="side-by-side"] .back,
+  html[data-theme="side-by-side"] .next,
+  html[data-theme="side-by-side"] .save,
+  html[data-theme="side-by-side"] .tools,
+  html[data-theme="side-by-side"] .reading .rail {
+    display: none !important;
+  }
+  html[data-theme="side-by-side"] .reading {
+    display: block;
+  }
+  html[data-theme="side-by-side"] body {
+    background: white !important;
+    color: black !important;
+  }
+  html[data-theme="side-by-side"] .prose {
+    max-width: none;
+  }
+}
+html[data-theme="side-by-side"] .options,
+html[data-theme="side-by-side"] .options form,
+html[data-theme="side-by-side"] .options label,
+html[data-theme="side-by-side"] .mast > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+html[data-theme="side-by-side"] .options select {
+  max-width: 100%;
+  font: inherit;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+html[data-theme="side-by-side"] .options input[type='checkbox'] {
+  flex: none;
+}
+@media (max-width: 24rem) {
+  html[data-theme="side-by-side"] .options form {
+    padding: 0.65rem;
+  }
+  html[data-theme="side-by-side"] .options label:has(input) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  html[data-theme="side-by-side"] .mast .brand {
+    flex-basis: auto;
+  }
+}
+@media (max-width: 43rem) {
+  html[data-theme="side-by-side"] .mast nav {
+    margin-right: auto;
+  }
+  html[data-theme="side-by-side"] .mast {
+    gap: 0.15rem 0.8rem;
+  }
+}
+html[data-theme="side-by-side"] .more summary {
+  font-weight: 700;
+  min-height: 3rem;
+  align-content: center;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: var(--link);
+}
+html[data-theme="side-by-side"] {
+  scrollbar-gutter: stable;
+}
+html[data-theme="side-by-side"] body {
+  --bg: #fff;
+  --ink: #121d37;
+  --link: #123781;
+  --rule: #394359;
+  --panel: #efefef;
+}
+html[data-theme="side-by-side"] :where(main, header, footer) * {
+  min-inline-size: 0;
+}
+html[data-theme="side-by-side"] .mast .brand {
+  letter-spacing: -0.035em;
+  gap: 0.45em;
+}
+html[data-theme="side-by-side"] .mast nav:empty {
+  display: none;
+}
+html[data-theme="side-by-side"] .mast {
+  border-bottom: 2px solid var(--ink);
+  padding-block: 0.95rem;
+}
+html[data-theme="side-by-side"] .mast .options summary {
+  color: var(--ink);
+}
+html[data-theme="side-by-side"] .art {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+html[data-theme="side-by-side"] .symbol {
+  display: inline-block;
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  background: currentColor;
+}
+html[data-theme="side-by-side"] .arr {
+  flex: none;
+  line-height: 1;
+  font-weight: 600;
+}
+html[data-theme="side-by-side"] .back {
+  font-weight: 700;
+}
+html[data-theme="side-by-side"] .reading.single {
+  display: block;
+}
+html[data-theme="side-by-side"] .single .prose {
+  margin-inline: auto;
+}
+html[data-theme="side-by-side"] .rows {
+  list-style: none;
+  padding: 0;
+}
+html[data-theme="side-by-side"] .rows li {
+  border-bottom: 1px solid var(--rule);
+}
+html[data-theme="side-by-side"] .rows a {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  min-height: 3.25rem;
+  justify-content: space-between;
+  line-height: 1.25;
+  padding-block: 0.55rem;
+  font-weight: 690;
+  font-size: 1.32rem;
+  text-decoration: none;
+}
+html[data-theme="side-by-side"] .rows a :first-child {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.07em;
+}
+html[data-theme="side-by-side"] .rows a:hover :first-child {
+  text-decoration-thickness: 0.16em;
+}
+html[data-theme="side-by-side"] .rows p {
+  max-width: 56ch;
+  margin-bottom: 0.9rem;
+}
+html[data-theme="side-by-side"] .toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.8rem;
+}
+html[data-theme="side-by-side"] .toc li {
+  padding: 0;
+}
+html[data-theme="side-by-side"] .prose h2:target {
+  outline-offset: 0.2em;
+}
+html[data-theme="side-by-side"] .prose table {
+  table-layout: fixed;
+}
+html[data-theme="side-by-side"] .prose td,
+html[data-theme="side-by-side"] .prose th {
+  overflow-wrap: anywhere;
+}
+html[data-theme="side-by-side"] .prose pre {
+  max-inline-size: 100%;
+}
+html[data-theme="side-by-side"] .options select {
+  padding-inline: 0.25em;
+}
+html[data-theme="side-by-side"][data-large] .reading,
+html[data-theme="side-by-side"][data-spacing] .reading {
+  display: block;
+}
+html[data-theme="side-by-side"][data-large] .rail,
+html[data-theme="side-by-side"][data-spacing] .rail {
+  margin-bottom: 1.5rem;
+}
+html[data-theme="side-by-side"][data-spacing] :is(.rows a span, .questions summary) {
+  letter-spacing: 0.12em;
+  word-spacing: 0.16em;
+  line-height: 1.75;
+}
+@media (max-width: 43rem) {
+  html[data-theme="side-by-side"] .wrap {
+    width: 91%;
+  }
+  html[data-theme="side-by-side"] .mast {
+    padding-block: 0.65rem;
+    gap: 0.15rem 1rem;
+  }
+  html[data-theme="side-by-side"] .mast nav {
+    margin-right: auto;
+  }
+  html[data-theme="side-by-side"] footer {
+    margin-top: 2rem;
+  }
+  html[data-theme="side-by-side"] .rows a {
+    font-size: 1.15rem;
+  }
+  html[data-theme="side-by-side"] .reader main {
+    padding-block: 0.8rem;
+  }
+}
+@media (max-width: 24rem) {
+  html[data-theme="side-by-side"] .rows a .arr {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  html[data-theme="side-by-side"] .symbol {
+    display: none;
+  }
+}
+html[data-theme="side-by-side"][data-large] .mast .brand {
+  font-size: 1.1rem;
+}
+html[data-theme="side-by-side"][data-large] h1,
+html[data-theme="side-by-side"][data-spacing] h1 {
+  font-size: clamp(1.55rem, 5.6vw, 4.5rem);
+}
+html[data-theme="side-by-side"][data-large] .prose h2,
+html[data-theme="side-by-side"][data-spacing] .prose h2 {
+  font-size: 1.35rem;
+}
+@media (max-width: 28rem) {
+  html[data-theme="side-by-side"][data-large] .mast .symbol {
+    display: none;
+  }
+  html[data-theme="side-by-side"][data-large] .prose {
+    font-size: 1rem;
+  }
+  html[data-theme="side-by-side"][data-large] .options form {
+    padding: 0.35rem;
+  }
+}
+
+html[data-theme="side-by-side"] body {
+  --bg: #fffdf6;
+  --ink: #111d3b;
+  --rule: #111d3b;
+  --link: #163e93;
+  --panel: #fff0cb;
+}
+html[data-theme="side-by-side"] .symbol {
+  width: 1.35em;
+  height: 1.05em;
+  transform: skewY(-9deg);
+  background: linear-gradient(to right, #ffc836 45%, var(--ink) 45% 55%, #7bcfff 55%);
+  border: 0.13em solid;
+  border-radius: 0.1em;
+}
+html[data-theme="side-by-side"] .mast {
+  border-bottom: 0;
+}
+html[data-theme="side-by-side"] .welcome {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 2.8rem;
+  align-items: center;
+  margin: 2.4rem 0;
+}
+html[data-theme="side-by-side"] .welcome h1 {
+  font-size: clamp(3rem, 6vw, 5.75rem);
+  letter-spacing: -0.065em;
+  font-weight: 850;
+}
+html[data-theme="side-by-side"] .welcome p {
+  font-size: clamp(1.13rem, 1.6vw, 1.35rem);
+  line-height: 1.4;
+}
+html[data-theme="side-by-side"] .covers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 3px solid;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+html[data-theme="side-by-side"] .writing {
+  background: #ffd142;
+}
+html[data-theme="side-by-side"] .projects {
+  background: #88d9ff;
+}
+html[data-theme="side-by-side"] .cover {
+  padding: clamp(1rem, 2.6vw, 2.35rem);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+html[data-theme="side-by-side"] .cover + section {
+  border-left: 3px solid;
+}
+html[data-theme="side-by-side"] .cover h2 {
+  font-size: clamp(2.8rem, 4.6vw, 4rem);
+  letter-spacing: -0.06em;
+  font-weight: 840;
+}
+html[data-theme="side-by-side"] .cover a {
+  color: inherit;
+}
+html[data-theme="side-by-side"] .cover h2 a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  line-height: 1.15;
+}
+html[data-theme="side-by-side"] .cover h2 a:hover {
+  text-decoration: underline;
+}
+html[data-theme="side-by-side"] .cover h2 a::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+}
+html[data-theme="side-by-side"] .cover > p {
+  font-size: 1.2rem;
+  margin-top: 0.4rem;
+}
+html[data-theme="side-by-side"] .cover img {
+  margin: 1.1rem auto 1.6rem;
+  width: clamp(13rem, 21vw, 19rem);
+}
+html[data-theme="side-by-side"] .pick {
+  border-top: 2px solid;
+  padding-top: 0.8rem;
+  margin-top: auto;
+  min-height: 7rem;
+}
+html[data-theme="side-by-side"] .pick span {
+  font-weight: 600;
+  display: block;
+}
+html[data-theme="side-by-side"] .pick a {
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.24;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.8rem;
+}
+html[data-theme="side-by-side"] .group main {
+  max-width: 54rem;
+}
+html[data-theme="side-by-side"] .strip {
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  margin-block: 1rem;
+}
+html[data-theme="side-by-side"] .strip img {
+  width: 24%;
+}
+html[data-theme="side-by-side"] .headline {
+  border: 2px solid;
+  padding: clamp(1.2rem, 3vw, 2.6rem);
+  margin-block: 1rem 2.1rem;
+}
+html[data-theme="side-by-side"] .headline h1 {
+  margin: 0;
+}
+html[data-theme="side-by-side"] .toc summary,
+html[data-theme="side-by-side"] .prose h2 {
+  font-weight: 810;
+}
+html[data-theme="side-by-side"][data-colours] :is(.writing, .projects) {
+  background: var(--panel);
+}
+html[data-theme="side-by-side"][data-large] .covers,
+html[data-theme="side-by-side"][data-spacing] .covers {
+  display: block;
+}
+html[data-theme="side-by-side"][data-large] .cover + section,
+html[data-theme="side-by-side"][data-spacing] .cover + section {
+  border: 0;
+  border-top: 3px solid;
+}
+html[data-theme="side-by-side"][data-large] .cover img,
+html[data-theme="side-by-side"][data-spacing] .cover img,
+html[data-theme="side-by-side"][data-large] .strip img {
+  display: none;
+}
+html[data-theme="side-by-side"][data-large] .pick,
+html[data-theme="side-by-side"][data-spacing] .pick {
+  margin-top: 1rem;
+}
+@media (max-width: 48rem) {
+  html[data-theme="side-by-side"] .welcome {
+    margin: 1rem 0 1.3rem;
+    gap: 0.45rem;
+  }
+  html[data-theme="side-by-side"] .welcome h1 {
+    font-size: 2.55rem;
+  }
+  html[data-theme="side-by-side"] .welcome p {
+    font-size: 1.08rem;
+  }
+  html[data-theme="side-by-side"] .welcome br {
+    display: none;
+  }
+  html[data-theme="side-by-side"] .covers {
+    display: block;
+    box-shadow: 4px 4px 0;
+    border-width: 2px;
+  }
+  html[data-theme="side-by-side"] .cover {
+    display: grid;
+    grid-template-columns: 1fr 31%;
+    padding: 1rem 1.15rem;
+  }
+  html[data-theme="side-by-side"] .cover + section {
+    border: 0;
+    border-top: 2px solid;
+  }
+  html[data-theme="side-by-side"] .cover h2 {
+    font-size: 2.1rem;
+  }
+  html[data-theme="side-by-side"] .cover h2 a {
+    justify-content: start;
+    gap: 0.4em;
+  }
+  html[data-theme="side-by-side"] .cover > p {
+    line-height: 1.3;
+    font-size: 1.04rem;
+  }
+  html[data-theme="side-by-side"] .cover img {
+    grid-column: 2;
+    grid-row: 1/3;
+    align-self: center;
+    width: 100%;
+    margin: 0;
+  }
+  html[data-theme="side-by-side"] .pick {
+    grid-column: 1/-1;
+    min-height: 0;
+    margin-top: 0.75rem;
+    padding-top: 0.6rem;
+    border-width: 1px;
+  }
+  html[data-theme="side-by-side"] .pick span {
+    font-size: 1rem;
+  }
+  html[data-theme="side-by-side"] .pick a {
+    font-size: 1.17rem;
+    padding-top: 0.25rem;
+  }
+  html[data-theme="side-by-side"] .strip {
+    padding: 1rem;
+  }
+  html[data-theme="side-by-side"] .headline {
+    margin-bottom: 1.1rem;
+  }
+  html[data-theme="side-by-side"] .headline h1 {
+    font-size: 2rem;
+  }
+  html[data-theme="side-by-side"][data-large] .cover,
+  html[data-theme="side-by-side"][data-spacing] .cover {
+    display: block;
+  }
+}
+@media (max-width: 22rem) {
+  html[data-theme="side-by-side"] .cover {
+    display: block;
+  }
+  html[data-theme="side-by-side"] .cover img {
+    display: none;
+  }
+}
+html[data-theme="side-by-side"] .pick a {
+  display: inline-block;
+  padding-top: 0.28rem;
+  text-wrap: balance;
+}
+html[data-theme="side-by-side"] .headline:has(img) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+html[data-theme="side-by-side"] .headline img {
+  width: 8rem;
+  max-width: 28%;
+}
+html[data-theme="side-by-side"][data-large] .headline img,
+html[data-theme="side-by-side"][data-spacing] .headline img {
+  display: none;
+}
+html[data-theme="side-by-side"] .cover {
+  --pad: clamp(1rem, 2.6vw, 2.35rem);
+  padding: var(--pad);
+}
+html[data-theme="side-by-side"] .pick {
+  position: relative;
+}
+html[data-theme="side-by-side"] .pick a {
+  position: static;
+}
+html[data-theme="side-by-side"] .pick a:after {
+  content: '';
+  position: absolute;
+  inset: 0 calc(-1 * var(--pad)) calc(-1 * var(--pad));
+}
+@media (max-width: 48rem) {
+  html[data-theme="side-by-side"] .cover {
+    --pad: 1rem;
+  }
+}
+html[data-theme="side-by-side"][data-large] .cover h2,
+html[data-theme="side-by-side"][data-spacing] .cover h2 {
+  font-size: clamp(1.55rem, 6.5vw, 3.8rem);
+}
+html[data-theme="side-by-side"][data-large] .cover .arr,
+html[data-theme="side-by-side"][data-spacing] .cover .arr {
+  display: none;
+}
+
+@font-face{font-family:Win98UI;src:url('/fonts/ms-sans-serif.woff2') format('woff2');font-weight:400;font-display:swap}
+html[data-theme="windows-98"] #win98-root{--w98-gray:#c0c0c0;--w98-dark:#808080;--w98-blue:#000080;position:fixed;inset:0;z-index:100;background:#008080;color:#000;font:12px/1.4 Win98UI,'MS Sans Serif',Tahoma,Arial,sans-serif;overflow:hidden;isolation:isolate;letter-spacing:0;text-align:left;color-scheme:light}
+html[data-theme="windows-98"] #win98-root[hidden]{display:none!important}html[data-theme="windows-98"] #win98-root *{box-sizing:border-box}html[data-theme="windows-98"] #win98-root button,html[data-theme="windows-98"] #win98-root select,html[data-theme="windows-98"] #win98-root input{font:inherit;color:inherit;letter-spacing:0;border-radius:0}html[data-theme="windows-98"] #win98-root button{background:var(--w98-gray);border:0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;cursor:default;padding:5px 9px;min-height:25px}html[data-theme="windows-98"] #win98-root button:active,html[data-theme="windows-98"] #win98-root button[aria-pressed=true]{box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px #808080}html[data-theme="windows-98"] #win98-root button:focus-visible,html[data-theme="windows-98"] #win98-root select:focus-visible,html[data-theme="windows-98"] #win98-root a:focus-visible{outline:1px dotted #000;outline-offset:-5px}html[data-theme="windows-98"] #win98-root button:disabled{color:#808080;text-shadow:1px 1px #fff}html[data-theme="windows-98"] #win98-root h1,html[data-theme="windows-98"] #win98-root h2,html[data-theme="windows-98"] #win98-root h3,html[data-theme="windows-98"] #win98-root p{margin:0}html[data-theme="windows-98"] #win98-root svg{display:block;flex:none;shape-rendering:crispEdges}html[data-theme="windows-98"] #win98-root .w98-icon{width:32px;height:32px;image-rendering:pixelated}html[data-theme="windows-98"] #win98-root .w98-small-icon{width:16px;height:16px}html[data-theme="windows-98"] #win98-root [hidden]{display:none!important}
+html[data-theme="windows-98"] #win98-root .w98-desktop{position:absolute;inset:0 0 37px;overflow:hidden}html[data-theme="windows-98"] #win98-root .w98-desktop-icons{position:absolute;top:22px;left:16px;display:flex;flex-direction:column;gap:17px;width:86px}html[data-theme="windows-98"] #win98-root .w98-desktop-icon{display:flex;align-items:center;flex-direction:column;gap:6px;border:1px solid transparent;background:transparent;box-shadow:none;color:#fff;padding:7px 3px;font-size:11px;line-height:1.3;min-height:73px;text-align:center}html[data-theme="windows-98"] #win98-root .w98-desktop-icon:active{box-shadow:none}html[data-theme="windows-98"] #win98-root .w98-desktop-icon[aria-pressed=true] .w98-desktop-label{background:#000080;outline:1px dotted #fff}html[data-theme="windows-98"] #win98-root .w98-desktop-label{padding:1px 3px}html[data-theme="windows-98"] #win98-root .w98-desktop-note{position:absolute;right:31px;bottom:28px;color:#a7d0cf;text-align:right;font-size:11px;line-height:1.7;user-select:none}html[data-theme="windows-98"] #win98-root .w98-desktop-note strong{color:#d4e7e6;font-weight:400;font-size:13px}
+html[data-theme="windows-98"] #win98-root .w98-window{position:absolute;background:var(--w98-gray);padding:3px;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px #808080,inset 2px 2px #fff;display:flex;flex-direction:column;min-width:280px;min-height:190px;z-index:2;overflow:hidden}html[data-theme="windows-98"] #win98-root .w98-caption{height:25px;min-height:25px;display:flex;align-items:center;gap:5px;background:linear-gradient(90deg,#000080,#1084d0);color:white;padding:3px 3px 3px 4px;font-size:12px;font-weight:bold;user-select:none;touch-action:none;cursor:default}html[data-theme="windows-98"] #win98-root .w98-window:not([data-active=true]) .w98-caption{background:linear-gradient(90deg,#808080,#b5b5b5)}html[data-theme="windows-98"] #win98-root .w98-caption-name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1;min-width:0}html[data-theme="windows-98"] #win98-root .w98-caption-tools{display:flex;gap:2px;margin-left:auto}html[data-theme="windows-98"] #win98-root .w98-caption-tools button{height:18px;min-height:18px;width:19px;padding:0;display:grid;place-items:center;color:#000;font:bold 12px/1 Arial,sans-serif}html[data-theme="windows-98"] #win98-root .w98-caption-tools .w98-min-glyph{border-bottom:2px solid #000;width:7px;height:8px}html[data-theme="windows-98"] #win98-root .w98-caption-tools .w98-max-glyph{border:1px solid #000;border-top:3px solid #000;width:10px;height:9px}html[data-theme="windows-98"] #win98-root .w98-caption-tools .w98-close-glyph{font:bold 16px/1 Arial,sans-serif;margin-top:-1px}html[data-theme="windows-98"] #win98-root .w98-menu-bar{height:27px;min-height:27px;display:flex;align-items:center;gap:0;padding:1px 2px;border-bottom:1px solid #808080;box-shadow:0 1px #fff;position:relative;z-index:4}html[data-theme="windows-98"] #win98-root .w98-menu-bar>button{background:none;box-shadow:none;min-height:23px;height:23px;padding:2px 8px;font-size:12px}html[data-theme="windows-98"] #win98-root .w98-menu-bar>button:active,html[data-theme="windows-98"] #win98-root .w98-menu-bar>button[aria-expanded=true]{box-shadow:inset -1px -1px #fff,inset 1px 1px #808080}html[data-theme="windows-98"] #win98-root .w98-menu-bar>button:disabled{text-shadow:1px 1px white}html[data-theme="windows-98"] #win98-root .w98-toolbar{display:flex;align-items:center;gap:5px;padding:7px 6px;border-bottom:1px solid #808080;box-shadow:0 1px #fff;min-height:43px}html[data-theme="windows-98"] #win98-root .w98-toolbar button{display:flex;align-items:center;gap:6px;background:transparent;box-shadow:none;padding:4px 8px;min-height:28px}html[data-theme="windows-98"] #win98-root .w98-toolbar button:hover{box-shadow:inset -1px -1px #808080,inset 1px 1px #fff}html[data-theme="windows-98"] #win98-root .w98-toolbar button:active{box-shadow:inset 1px 1px #808080,inset -1px -1px #fff}html[data-theme="windows-98"] #win98-root .w98-toolbar .w98-tool-divider{height:26px;width:2px;background:#808080;box-shadow:1px 0 #fff;margin:0 3px}html[data-theme="windows-98"] #win98-root .w98-address-row{display:flex;gap:8px;align-items:center;padding:6px 5px;min-height:31px}html[data-theme="windows-98"] #win98-root .w98-address{background:white;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #000;min-height:23px;padding:3px 7px;flex:1;min-width:0;display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}html[data-theme="windows-98"] #win98-root .w98-status{display:flex;gap:3px;padding:3px 1px 0;min-height:25px;font-size:11px}html[data-theme="windows-98"] #win98-root .w98-status>span{box-shadow:inset 1px 1px #808080,inset -1px -1px white;padding:3px 6px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html[data-theme="windows-98"] #win98-root .w98-status>span:last-child{flex:0 0 160px}html[data-theme="windows-98"] #win98-root .w98-status-grip{position:absolute;bottom:4px;right:4px;width:12px;height:12px;background:repeating-linear-gradient(135deg,transparent,transparent 2px,#808080 2px,#808080 3px,#fff 3px,#fff 4px);clip-path:polygon(100% 0,100% 100%,0 100%)}
+html[data-theme="windows-98"] #win98-root .w98-explorer{left:15%;top:16%;width:min(850px,calc(100% - 155px));height:min(540px,calc(100% - 115px));z-index:4}html[data-theme="windows-98"] #win98-root .w98-explorer-body{background:#fff;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;flex:1;min-height:0;display:grid;grid-template-columns:180px 1fr;overflow:hidden}html[data-theme="windows-98"] #win98-root .w98-tree{border-right:1px solid #808080;padding:15px 10px;overflow:auto;background:#fff;font-size:12px}html[data-theme="windows-98"] #win98-root .w98-tree button{display:flex;align-items:center;gap:6px;min-height:29px;background:transparent;box-shadow:none;padding:3px 5px;text-align:left;white-space:nowrap}html[data-theme="windows-98"] #win98-root .w98-tree button:not(:first-child){padding-left:21px}html[data-theme="windows-98"] #win98-root .w98-tree button[aria-current=page]{background:#000080;color:#fff}html[data-theme="windows-98"] #win98-root .w98-folder-pane{padding:22px 24px;overflow:auto;min-width:0;scrollbar-gutter:stable}html[data-theme="windows-98"] #win98-root .w98-folder-heading{font-size:21px;font-family:Tahoma,Arial,sans-serif;font-weight:bold;line-height:1.2;padding-bottom:12px;border-bottom:1px solid #808080;margin-bottom:16px}html[data-theme="windows-98"] #win98-root .w98-folder-description{font-size:12px;line-height:1.6;color:#333;max-width:55ch;margin-bottom:20px}html[data-theme="windows-98"] #win98-root .w98-folder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin:10px 0 23px}html[data-theme="windows-98"] #win98-root .w98-folder-card{display:flex;align-items:start;gap:11px;background:transparent;box-shadow:none;text-align:left;padding:8px 5px;min-height:79px}html[data-theme="windows-98"] #win98-root .w98-folder-card:active{box-shadow:none}html[data-theme="windows-98"] #win98-root .w98-folder-card:hover .w98-file-name{text-decoration:underline}html[data-theme="windows-98"] #win98-root .w98-folder-card[aria-pressed=true]{background:#000080;color:#fff}html[data-theme="windows-98"] #win98-root .w98-folder-card .w98-file-copy{min-width:0;display:block}html[data-theme="windows-98"] #win98-root .w98-file-name{display:block;font-size:13px;line-height:1.4;font-weight:400}html[data-theme="windows-98"] #win98-root .w98-file-detail{display:block;font-size:11px;line-height:1.5;color:#555;margin-top:4px}html[data-theme="windows-98"] #win98-root [aria-pressed=true] .w98-file-detail{color:#fff}html[data-theme="windows-98"] #win98-root .w98-folder-subheading{font-weight:bold;padding:0 0 8px;border-bottom:1px solid #d0d0d0;font-size:12px}html[data-theme="windows-98"] #win98-root .w98-file-row{display:flex;align-items:center;gap:13px;box-shadow:none;background:none;width:100%;text-align:left;padding:12px 5px;min-height:69px}html[data-theme="windows-98"] #win98-root .w98-file-row:active{box-shadow:none}html[data-theme="windows-98"] #win98-root .w98-file-row[aria-pressed=true]{background:#000080;color:white}html[data-theme="windows-98"] #win98-root .w98-file-row .w98-file-name{font-size:12px}html[data-theme="windows-98"] #win98-root .w98-file-row .w98-file-detail{font-size:11px}html[data-theme="windows-98"] #win98-root .w98-folder-hint{margin-top:16px;font-size:11px;color:#555;line-height:1.5}html[data-theme="windows-98"] #win98-root .w98-folder-open{margin-top:13px;min-width:82px}
+html[data-theme="windows-98"] #win98-root .w98-welcome{left:calc(15% + 27px);top:8%;width:330px;height:218px;z-index:2}html[data-theme="windows-98"] #win98-root .w98-welcome-body{background:#fff;margin-top:4px;padding:17px;flex:1;overflow:auto;font:13px/1.65 'Courier New',monospace}html[data-theme="windows-98"] #win98-root .w98-welcome-body p+p{margin-top:10px}
+html[data-theme="windows-98"] #win98-root .w98-wordpad{left:22%;top:7%;width:min(900px,calc(100% - 155px));height:calc(100% - 65px);max-height:780px;z-index:8}html[data-theme="windows-98"] #win98-root .w98-wordpad[data-maximized=true]{inset:0;width:100%;height:100%;max-height:none}html[data-theme="windows-98"] #win98-root .w98-wordpad-toolbar{padding:5px 6px;min-height:37px}html[data-theme="windows-98"] #win98-root .w98-font-name{background:white;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;padding:4px 8px;min-width:120px;font-family:Arial,sans-serif;font-size:13px}html[data-theme="windows-98"] #win98-root .w98-font-size{background:white;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;padding:4px 8px;min-width:43px;font-family:Arial,sans-serif;font-size:13px}html[data-theme="windows-98"] #win98-root .w98-readonly{margin-left:auto;color:#444;font-size:11px}html[data-theme="windows-98"] #win98-root .w98-chapter-row{display:flex;align-items:center;gap:7px;padding:6px 8px;border-bottom:1px solid #808080;min-height:37px}html[data-theme="windows-98"] #win98-root .w98-chapter-row select{flex:1;max-width:320px;min-width:0;background:#fff;border:1px solid #808080;min-height:25px;padding:2px 4px}html[data-theme="windows-98"] #win98-root .w98-ruler{height:20px;min-height:20px;background:var(--w98-gray);padding:3px 34px 2px;font:10px/1 Arial,sans-serif;color:#333;overflow:hidden;white-space:nowrap;word-spacing:27px;user-select:none;border-bottom:1px solid #808080}html[data-theme="windows-98"] #win98-root .w98-document-scroll{background:#808080;overflow:auto;min-height:0;flex:1;scrollbar-gutter:stable;padding:15px 20px 30px;overscroll-behavior:contain;scroll-behavior:auto}html[data-theme="windows-98"] #win98-root .w98-document{background:#fff;min-height:100%;max-width:790px;margin:0 auto;padding:34px 40px 46px;box-shadow:1px 1px #000;font:17px/1.65 Arial,Helvetica,sans-serif;color:#151515;overflow-wrap:break-word}html[data-theme="windows-98"] #win98-root .w98-document-title{font:700 30px/1.13 Arial,sans-serif;letter-spacing:-.6px;margin-bottom:13px;max-width:24ch}html[data-theme="windows-98"] #win98-root .w98-document-date{font:12px/1.4 Win98UI,Tahoma,Arial,sans-serif;color:#444;margin-bottom:22px}html[data-theme="windows-98"] #win98-root .w98-document-loop{border-top:1px solid #af3027;border-bottom:1px solid #af3027;color:#8f251e;font:11px/1.6 Win98UI,Tahoma,Arial,sans-serif;padding:7px 0;margin-bottom:25px;display:flex;justify-content:space-between;gap:9px}html[data-theme="windows-98"] #win98-root .w98-article-body>p{margin:0 0 22px}html[data-theme="windows-98"] #win98-root .w98-article-body h2{font:700 24px/1.2 Arial,sans-serif;letter-spacing:-.35px;margin:38px 0 17px;scroll-margin-top:15px}html[data-theme="windows-98"] #win98-root .w98-article-body ul{padding-left:23px;margin:20px 0 26px}html[data-theme="windows-98"] #win98-root .w98-article-body li{margin:10px 0}html[data-theme="windows-98"] #win98-root .w98-article-body .table-scroll{max-width:100%;overflow:auto;margin:25px 0}html[data-theme="windows-98"] #win98-root .w98-article-body table{width:100%;border-collapse:collapse;font:14px/1.5 Arial,sans-serif;min-width:420px}html[data-theme="windows-98"] #win98-root .w98-article-body td,html[data-theme="windows-98"] #win98-root .w98-article-body th{padding:11px 9px;text-align:left;vertical-align:top;border-bottom:1px solid #aaa}html[data-theme="windows-98"] #win98-root .w98-article-body th{border-bottom:2px solid #333}html[data-theme="windows-98"] #win98-root .w98-article-body code{font:13px/1.6 'Courier New',monospace;background:#eee;padding:2px 3px;overflow-wrap:anywhere}html[data-theme="windows-98"] #win98-root .w98-article-body hr{border:0;border-top:1px solid #999;margin:30px 0}html[data-theme="windows-98"] #win98-root .w98-document-end{border-top:1px solid #999;padding-top:17px;margin-top:30px;font:12px/1.5 Win98UI,Tahoma,Arial,sans-serif}html[data-theme="windows-98"] #win98-root .w98-document-end button{margin-top:10px}
+html[data-theme="windows-98"] #win98-root .w98-taskbar{position:absolute;bottom:0;left:0;right:0;height:37px;background:#c0c0c0;box-shadow:inset 0 1px #fff,inset 0 2px #dfdfdf;z-index:50;display:flex;align-items:center;gap:5px;padding:4px 5px}html[data-theme="windows-98"] #win98-root .w98-start-button{font-weight:bold;display:flex;align-items:center;gap:5px;min-width:62px;height:29px}html[data-theme="windows-98"] #win98-root .w98-task-divider{width:3px;height:26px;box-shadow:inset 1px 0 #808080,inset -1px 0 #fff;margin:0 2px}html[data-theme="windows-98"] #win98-root .w98-task-button{display:flex;align-items:center;gap:6px;width:175px;text-align:left;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;height:28px}html[data-theme="windows-98"] #win98-root .w98-task-button span{overflow:hidden;text-overflow:ellipsis}html[data-theme="windows-98"] #win98-root .w98-task-button[aria-pressed=true]{background:repeating-conic-gradient(#fff 0 25%,#c0c0c0 0 50%) 0 0/2px 2px;font-weight:bold}html[data-theme="windows-98"] #win98-root .w98-clock{margin-left:auto;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;min-width:86px;height:27px;font-size:11px;padding:2px 7px}html[data-theme="windows-98"] #win98-root .w98-start-menu{position:absolute;left:5px;bottom:37px;width:250px;z-index:65;background:#c0c0c0;box-shadow:inset -1px -1px #000,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;padding:4px 4px 4px 29px}html[data-theme="windows-98"] #win98-root .w98-start-strip{position:absolute;left:3px;bottom:3px;top:3px;width:23px;background:#808080;color:#c0c0c0;writing-mode:vertical-rl;transform:rotate(180deg);font:bold 20px/1 Arial,sans-serif;letter-spacing:-.7px;padding:9px 2px}html[data-theme="windows-98"] #win98-root .w98-start-strip b{color:white}html[data-theme="windows-98"] #win98-root .w98-start-menu button{box-shadow:none;display:flex;align-items:center;gap:11px;background:none;text-align:left;width:100%;padding:10px 8px;min-height:39px}html[data-theme="windows-98"] #win98-root .w98-start-menu button:hover,html[data-theme="windows-98"] #win98-root .w98-start-menu button:focus-visible{background:#000080;color:#fff;outline:none}html[data-theme="windows-98"] #win98-root .w98-start-menu hr,html[data-theme="windows-98"] #win98-root .w98-menu-popup hr{border:0;border-top:1px solid #808080;box-shadow:0 1px #fff;margin:4px 2px}html[data-theme="windows-98"] #win98-root .w98-menu-popup{position:absolute;z-index:60;min-width:195px;max-width:calc(100% - 12px);background:#c0c0c0;padding:3px;box-shadow:inset -1px -1px #000,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}html[data-theme="windows-98"] #win98-root .w98-menu-popup button{display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;box-shadow:none;width:100%;text-align:left;min-height:27px;padding:5px 18px}html[data-theme="windows-98"] #win98-root .w98-menu-popup button:hover,html[data-theme="windows-98"] #win98-root .w98-menu-popup button:focus-visible{background:#000080;color:white;outline:none}html[data-theme="windows-98"] #win98-root .w98-menu-popup small{font:11px Win98UI,Tahoma,Arial,sans-serif;color:inherit}html[data-theme="windows-98"] #win98-root .w98-motion-outline,html[data-theme="windows-98"] #win98-root .w98-drag-outline{position:absolute;border:2px solid #ddd;outline:1px solid #000;mix-blend-mode:difference;pointer-events:none;z-index:90;background:transparent}html[data-theme="windows-98"] #win98-root .w98-drag-outline{border-style:dotted;mix-blend-mode:normal;border-color:#000;outline:1px dotted white}
+html[data-theme="windows-98"] #win98-root .w98-modal-shade{position:absolute;inset:0;z-index:100;display:grid;place-items:center;background:#00000013;padding:16px}html[data-theme="windows-98"] #win98-root .w98-properties{position:relative;left:auto;top:auto;width:410px;max-width:100%;min-height:0;max-height:calc(100dvh - 38px);overflow:auto;z-index:101}html[data-theme="windows-98"] #win98-root .w98-properties .w98-caption{cursor:default}html[data-theme="windows-98"] #win98-root .w98-properties-content{padding:15px 10px 10px}html[data-theme="windows-98"] #win98-root .w98-properties-tabs{display:flex;gap:0;padding-left:2px;position:relative;z-index:2}html[data-theme="windows-98"] #win98-root .w98-properties-tabs button{box-shadow:inset -1px 0 #808080,inset 1px 1px #fff;border:1px solid #808080;border-bottom:0;min-height:27px;padding:4px 13px;background:#c0c0c0}html[data-theme="windows-98"] #win98-root .w98-properties-tabs button[aria-pressed=true]{position:relative;margin-top:-2px;min-height:29px;box-shadow:inset 1px 1px #fff;top:1px}html[data-theme="windows-98"] #win98-root .w98-tab-panel{border:1px solid #808080;box-shadow:inset 1px 1px #fff;padding:20px 16px;min-height:310px}html[data-theme="windows-98"] #win98-root .w98-monitor-preview{width:188px;margin:0 auto 18px}html[data-theme="windows-98"] #win98-root .w98-monitor-bezel{background:#d7d3c8;padding:10px 12px 16px;box-shadow:inset 2px 2px #fff,inset -3px -3px #85837b;border:1px solid #555;border-radius:6px}html[data-theme="windows-98"] #win98-root .w98-monitor-screen{height:94px;background:#008080;border:3px inset #555;padding:12px 9px;position:relative;overflow:hidden}html[data-theme="windows-98"] #win98-root .w98-monitor-screen[data-preview=bauhaus]{background:#eee9dd}html[data-theme="windows-98"] #win98-root .w98-preview-window{position:absolute;inset:18px 10px 9px;background:#c0c0c0;box-shadow:inset 1px 1px #fff,inset -1px -1px #000;padding:2px;font:8px/1.3 Arial,sans-serif}html[data-theme="windows-98"] #win98-root .w98-preview-caption{background:#000080;color:white;padding:2px}html[data-theme="windows-98"] #win98-root .w98-preview-paper{background:#fff;padding:5px;margin-top:2px;font-size:8px}html[data-theme="windows-98"] #win98-root .w98-preview-bauhaus{border-left:3px solid #af3027;padding:4px;font:bold 12px/1.05 Arial,sans-serif;margin-top:5px}html[data-theme="windows-98"] #win98-root .w98-monitor-base{width:90px;margin:auto;height:10px;background:#c0c0b9;box-shadow:inset 1px 1px white,inset -1px -1px #666}html[data-theme="windows-98"] #win98-root .w98-theme-field{display:grid;gap:7px;font-size:12px}html[data-theme="windows-98"] #win98-root .w98-theme-field select{width:100%;background:#fff;border:1px solid #808080;padding:4px;min-height:28px}html[data-theme="windows-98"] #win98-root .w98-settings-description{font-size:11px;line-height:1.7;margin-top:15px;color:#333}html[data-theme="windows-98"] #win98-root .w98-check-row{display:flex;align-items:start;gap:9px;margin:9px 0 16px;font-size:12px;line-height:1.5}html[data-theme="windows-98"] #win98-root .w98-check-row input{width:14px;height:14px;margin:2px 0;accent-color:#000080;flex:none}html[data-theme="windows-98"] #win98-root .w98-properties-actions{display:flex;justify-content:end;gap:7px;padding:13px 0 0}html[data-theme="windows-98"] #win98-root .w98-properties-actions button{min-width:76px;min-height:27px}html[data-theme="windows-98"] #win98-root .w98-properties-actions button:first-child{outline:1px solid #000;outline-offset:1px}html[data-theme="windows-98"] #win98-root .w98-personal-preview{width:530px;max-width:calc(100% - 32px);height:auto;max-height:calc(100% - 80px);left:calc(50% - 265px);top:15%;z-index:80}html[data-theme="windows-98"] #win98-root .w98-personal-preview-body{background:#fff;padding:22px;margin-top:3px;overflow:auto;font:16px/1.65 Arial,sans-serif;min-height:160px}html[data-theme="windows-98"] #win98-root .w98-personal-preview-body h2,html[data-theme="windows-98"] #win98-root .w98-personal-preview-body h1{font:700 24px/1.2 Arial,sans-serif;margin-bottom:14px}html[data-theme="windows-98"] #win98-root .w98-personal-preview-body p{margin:0 0 15px}html[data-theme="windows-98"] #win98-root .w98-personal-preview-body ul{padding-left:21px}html[data-theme="windows-98"] #win98-root .w98-preview-close{padding:10px;text-align:right}html[data-theme="windows-98"] #win98-root .w98-preview-close button{min-width:78px}html[data-theme="windows-98"] #win98-root .w98-notification{position:absolute;right:16px;bottom:50px;z-index:85;max-width:290px;background:#ffffe1;border:1px solid #000;box-shadow:2px 2px #0003;padding:13px 15px;font-size:12px;line-height:1.6}html[data-theme="windows-98"] #win98-root .w98-notification button{display:block;margin-top:8px}html[data-theme="windows-98"] #win98-root[data-monitor=true]::after{content:'';position:absolute;inset:0;z-index:200;pointer-events:none;background:repeating-linear-gradient(0deg,#0000000c 0,#0000000c 1px,transparent 1px,transparent 3px);opacity:.45}html[data-theme="windows-98"] #win98-root .w98-sr-only{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:1000px) and (min-width:641px){html[data-theme="windows-98"] #win98-root .w98-explorer{left:115px;top:15%;width:calc(100% - 145px)}html[data-theme="windows-98"] #win98-root .w98-wordpad{left:135px;top:6%;width:calc(100% - 155px);height:calc(100% - 85px)}html[data-theme="windows-98"] #win98-root .w98-document{padding:29px 28px}html[data-theme="windows-98"] #win98-root .w98-tree{padding:13px 5px}html[data-theme="windows-98"] #win98-root .w98-explorer-body{grid-template-columns:145px 1fr}html[data-theme="windows-98"] #win98-root .w98-folder-pane{padding:20px 18px}html[data-theme="windows-98"] #win98-root .w98-folder-grid{gap:8px}html[data-theme="windows-98"] #win98-root .w98-file-detail{font-size:10px}}
+@media(max-width:640px){html[data-theme="windows-98"] #win98-root{font-size:13px}html[data-theme="windows-98"] #win98-root .w98-desktop{bottom:48px}html[data-theme="windows-98"] #win98-root .w98-desktop-icons,html[data-theme="windows-98"] #win98-root .w98-welcome,html[data-theme="windows-98"] #win98-root .w98-desktop-note{display:none!important}html[data-theme="windows-98"] #win98-root .w98-explorer,html[data-theme="windows-98"] #win98-root .w98-wordpad,html[data-theme="windows-98"] #win98-root .w98-wordpad[data-maximized=true]{inset:0;width:100%;height:100%;max-height:none;padding:3px;min-width:0;min-height:0}html[data-theme="windows-98"] #win98-root .w98-caption{height:42px;min-height:42px;padding:4px 3px 4px 7px;font-size:13px;gap:7px;touch-action:auto}html[data-theme="windows-98"] #win98-root .w98-caption-tools{gap:4px}html[data-theme="windows-98"] #win98-root .w98-caption-tools button{width:34px;height:33px;min-height:33px}html[data-theme="windows-98"] #win98-root .w98-caption-tools button[data-command=maximize]{display:none}html[data-theme="windows-98"] #win98-root .w98-caption-name{line-height:1.3}html[data-theme="windows-98"] #win98-root .w98-caption .w98-small-icon{width:18px;height:18px}html[data-theme="windows-98"] #win98-root .w98-menu-bar{height:34px;min-height:34px;gap:4px;padding:1px 3px}html[data-theme="windows-98"] #win98-root .w98-menu-bar>button{height:31px;min-height:31px;padding:4px 10px;font-size:13px}html[data-theme="windows-98"] #win98-root .w98-menu-bar>button:disabled{display:none}html[data-theme="windows-98"] #win98-root .w98-toolbar{padding:5px 4px;min-height:46px;gap:4px}html[data-theme="windows-98"] #win98-root .w98-toolbar button{min-height:37px;padding:5px 9px;font-size:12px}html[data-theme="windows-98"] #win98-root .w98-explorer .w98-toolbar button[data-action=properties]{margin-left:auto}html[data-theme="windows-98"] #win98-root .w98-toolbar .w98-tool-divider{margin:0}html[data-theme="windows-98"] #win98-root .w98-address-row{min-height:34px;padding:4px 5px;font-size:11px;gap:5px}html[data-theme="windows-98"] #win98-root .w98-address{min-height:26px}html[data-theme="windows-98"] #win98-root .w98-explorer-body{display:block;position:relative}html[data-theme="windows-98"] #win98-root .w98-tree{display:none}html[data-theme="windows-98"] #win98-root .w98-folder-pane{height:100%;padding:19px 16px 22px}html[data-theme="windows-98"] #win98-root .w98-folder-heading{font-size:22px;margin-bottom:13px;padding-bottom:12px}html[data-theme="windows-98"] #win98-root .w98-folder-description{font-size:13px;line-height:1.65;margin-bottom:18px}html[data-theme="windows-98"] #win98-root .w98-folder-grid{grid-template-columns:1fr;gap:10px;margin:12px 0 22px}html[data-theme="windows-98"] #win98-root .w98-folder-card{padding:10px 7px;min-height:80px;gap:15px}html[data-theme="windows-98"] #win98-root .w98-folder-card .w98-icon{width:36px;height:36px}html[data-theme="windows-98"] #win98-root .w98-file-name{font-size:14px}html[data-theme="windows-98"] #win98-root .w98-file-detail{font-size:12px;line-height:1.65}html[data-theme="windows-98"] #win98-root .w98-file-row{padding:13px 7px;gap:13px;min-height:79px}html[data-theme="windows-98"] #win98-root .w98-file-row .w98-file-name{font-size:13px}html[data-theme="windows-98"] #win98-root .w98-file-row .w98-file-detail{font-size:11px}html[data-theme="windows-98"] #win98-root .w98-folder-hint{font-size:11px}html[data-theme="windows-98"] #win98-root .w98-folder-open{min-height:41px}html[data-theme="windows-98"] #win98-root .w98-status{font-size:10px;min-height:26px}html[data-theme="windows-98"] #win98-root .w98-status>span:last-child{flex-basis:106px}html[data-theme="windows-98"] #win98-root .w98-wordpad-toolbar{min-height:41px;padding:4px}html[data-theme="windows-98"] #win98-root .w98-wordpad-toolbar button{font-size:12px;padding:5px 7px;min-height:33px}html[data-theme="windows-98"] #win98-root .w98-wordpad-toolbar .w98-tool-divider,html[data-theme="windows-98"] #win98-root .w98-font-size{display:none}html[data-theme="windows-98"] #win98-root .w98-font-name{min-width:64px;font-size:12px;padding:4px 7px}html[data-theme="windows-98"] #win98-root .w98-readonly{font-size:10px;line-height:1.2;max-width:48px}html[data-theme="windows-98"] #win98-root .w98-chapter-row{padding:6px 6px;gap:8px;min-height:44px;font-size:12px}html[data-theme="windows-98"] #win98-root .w98-chapter-row select{min-height:32px;font-size:12px;max-width:none;padding:4px}html[data-theme="windows-98"] #win98-root .w98-ruler{display:none}html[data-theme="windows-98"] #win98-root .w98-document-scroll{padding:0;background:#fff}html[data-theme="windows-98"] #win98-root .w98-document{padding:24px 18px 35px;box-shadow:none;font-size:17px;line-height:1.65;max-width:none}html[data-theme="windows-98"] #win98-root .w98-document-title{font-size:27px;line-height:1.15;letter-spacing:-.6px;max-width:25ch;margin-bottom:12px}html[data-theme="windows-98"] #win98-root .w98-document-date{font-size:11px;line-height:1.5;margin-bottom:19px}html[data-theme="windows-98"] #win98-root .w98-document-loop{font-size:10px;gap:5px;margin-bottom:23px}html[data-theme="windows-98"] #win98-root .w98-article-body h2{font-size:24px;margin-top:33px}html[data-theme="windows-98"] #win98-root .w98-taskbar{height:48px;padding:5px 4px;gap:5px}html[data-theme="windows-98"] #win98-root .w98-start-button{height:37px;min-width:63px;font-size:13px}html[data-theme="windows-98"] #win98-root .w98-task-button{height:36px;min-height:36px;flex:1;min-width:0;width:auto;font-size:11px;padding:5px 7px}html[data-theme="windows-98"] #win98-root .w98-task-divider{display:none}html[data-theme="windows-98"] #win98-root .w98-clock{min-width:52px;height:34px;font-size:10px;padding:3px 5px}html[data-theme="windows-98"] #win98-root .w98-clock .w98-small-icon{display:none}html[data-theme="windows-98"] #win98-root .w98-start-menu{bottom:48px;left:4px;width:275px;max-width:calc(100% - 8px)}html[data-theme="windows-98"] #win98-root .w98-start-menu button{min-height:47px;font-size:13px;padding:11px 9px}html[data-theme="windows-98"] #win98-root .w98-menu-popup{min-width:220px}html[data-theme="windows-98"] #win98-root .w98-menu-popup button{min-height:42px;font-size:13px;padding:8px 16px}html[data-theme="windows-98"] #win98-root .w98-modal-shade{padding:10px;background:#0003}html[data-theme="windows-98"] #win98-root .w98-properties{width:360px;max-height:calc(100dvh - 24px)}html[data-theme="windows-98"] #win98-root .w98-properties-content{padding:13px 8px 10px}html[data-theme="windows-98"] #win98-root .w98-properties-tabs button{padding:5px 11px;min-height:35px;font-size:13px}html[data-theme="windows-98"] #win98-root .w98-tab-panel{padding:19px 13px;min-height:307px}html[data-theme="windows-98"] #win98-root .w98-theme-field select{min-height:39px;font-size:13px}html[data-theme="windows-98"] #win98-root .w98-check-row{font-size:13px;gap:10px;min-height:44px;align-items:center}html[data-theme="windows-98"] #win98-root .w98-check-row input{width:18px;height:18px;margin:0}html[data-theme="windows-98"] #win98-root .w98-properties-actions{gap:7px;padding-top:15px}html[data-theme="windows-98"] #win98-root .w98-properties-actions button{min-width:73px;min-height:40px}html[data-theme="windows-98"] #win98-root .w98-personal-preview{left:3px;right:3px;top:3px;max-width:none;width:auto;max-height:calc(100% - 7px)}html[data-theme="windows-98"] #win98-root .w98-personal-preview-body{padding:22px 18px;font-size:17px}html[data-theme="windows-98"] #win98-root .w98-preview-close button{min-height:42px}html[data-theme="windows-98"] #win98-root .w98-notification{right:10px;left:10px;bottom:60px;max-width:none;font-size:13px}}
+@media(max-width:350px){html[data-theme="windows-98"] #win98-root .w98-caption-name{font-size:12px}html[data-theme="windows-98"] #win98-root .w98-explorer .w98-toolbar{gap:0}html[data-theme="windows-98"] #win98-root .w98-explorer .w98-toolbar button{padding:5px 7px;font-size:11px}html[data-theme="windows-98"] #win98-root .w98-wordpad-toolbar .w98-font-name{display:none}html[data-theme="windows-98"] #win98-root .w98-document{padding-left:15px;padding-right:15px}html[data-theme="windows-98"] #win98-root .w98-document-title{font-size:25px}html[data-theme="windows-98"] #win98-root .w98-document-loop{font-size:9px}html[data-theme="windows-98"] #win98-root .w98-clock{min-width:42px;font-size:9px}html[data-theme="windows-98"] #win98-root .w98-task-button .w98-small-icon{display:none}html[data-theme="windows-98"] #win98-root .w98-task-button{padding:5px;font-size:10px}html[data-theme="windows-98"] #win98-root .w98-status>span:last-child{flex-basis:88px}html[data-theme="windows-98"] #win98-root .w98-settings-description{font-size:12px}}
+
+/* Touch targets grow with the phone chrome instead of scaling the desktop down. */
+@media(max-width:640px){html[data-theme="windows-98"] #win98-root .w98-desktop{bottom:52px}html[data-theme="windows-98"] #win98-root .w98-caption{height:50px;min-height:50px}html[data-theme="windows-98"] #win98-root .w98-caption-tools button{width:44px;height:44px;min-height:44px}html[data-theme="windows-98"] #win98-root .w98-menu-bar{height:46px;min-height:46px}html[data-theme="windows-98"] #win98-root .w98-menu-bar>button{height:44px;min-height:44px}html[data-theme="windows-98"] #win98-root .w98-toolbar{min-height:52px}html[data-theme="windows-98"] #win98-root .w98-toolbar button{min-height:44px}html[data-theme="windows-98"] #win98-root .w98-wordpad-toolbar{min-height:49px}html[data-theme="windows-98"] #win98-root .w98-wordpad-toolbar button{min-height:44px}html[data-theme="windows-98"] #win98-root .w98-chapter-row{min-height:52px}html[data-theme="windows-98"] #win98-root .w98-chapter-row select{min-height:40px}html[data-theme="windows-98"] #win98-root .w98-taskbar{height:52px;padding:4px}html[data-theme="windows-98"] #win98-root .w98-start-button,html[data-theme="windows-98"] #win98-root .w98-task-button{height:44px;min-height:44px}html[data-theme="windows-98"] #win98-root .w98-start-menu{bottom:52px}html[data-theme="windows-98"] #win98-root .w98-properties-tabs button{min-height:44px}html[data-theme="windows-98"] #win98-root .w98-properties-actions button{min-height:44px}}
+
+html[data-theme="windows-98"] #win98-root .w98-modal-shade{background:transparent}
+/* A modal's intrinsic desktop width must not create an oversized grid track. */
+html[data-theme="windows-98"] #win98-root .w98-modal-shade{grid-template-columns:minmax(0,1fr)}
+html[data-theme="windows-98"] #win98-root .w98-properties{min-width:0;width:min(410px,100%);justify-self:center}
+@media(max-width:640px){html[data-theme="windows-98"] #win98-root .w98-properties{width:min(360px,100%)}}
+
+html[data-theme="windows-98"] #win98-root .w98-document-scroll:focus-visible{outline:1px dotted #000;outline-offset:-3px}
+
+/* Preview windows stay inside the non-scrolling desktop work area. */
+html[data-theme="windows-98"] #win98-root{overflow:clip}
+html[data-theme="windows-98"] #win98-root .w98-desktop{overflow:clip}
+html[data-theme="windows-98"] #win98-root .w98-personal-preview{max-height:calc(85% - 10px)}
+html[data-theme="windows-98"] #win98-root .w98-personal-preview-body{min-height:0}
+html[data-theme="windows-98"] #win98-root .w98-menu-popup{max-height:calc(100% - 45px);overflow:auto}
+html[data-theme="windows-98"] #win98-root .w98-start-menu{max-height:calc(100% - 45px);overflow:auto}
+@media(max-width:640px){html[data-theme="windows-98"] #win98-root .w98-personal-preview{max-height:calc(100% - 7px)}html[data-theme="windows-98"] #win98-root .w98-menu-popup,html[data-theme="windows-98"] #win98-root .w98-start-menu{max-height:calc(100% - 60px)}}
+html[data-theme="windows-98"] #win98-root .w98-personal-preview{z-index:12}
+
+/* Selection is announced as pressed without adding a beveled button frame. */
+html[data-theme="windows-98"] #win98-root .w98-desktop-icon[aria-pressed=true],html[data-theme="windows-98"] #win98-root .w98-file-row[aria-pressed=true]{box-shadow:none}
+
+/* 5 Nov refinement. Period sources and intentional touch/reading exceptions:
+   ../../windows98-research-2026-11-05.md. Approved Bauhaus is not affected. */
+html[data-theme="windows-98"] #win98-root .w98-format-bar{display:flex;align-items:center;gap:8px;padding:3px 6px;min-height:28px;border-bottom:1px solid #808080;box-shadow:0 1px #fff}
+html[data-theme="windows-98"] #win98-root .w98-type-controls{display:flex;gap:6px;min-width:0;align-items:center}
+html[data-theme="windows-98"] #win98-root .w98-type-field{min-width:0}
+html[data-theme="windows-98"] #win98-root .w98-type-font{width:196px}
+html[data-theme="windows-98"] #win98-root .w98-type-size{width:51px}
+html[data-theme="windows-98"] #win98-root .w98-type-combo{display:flex;align-items:center;justify-content:space-between;gap:4px;background:#fff;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff,inset 2px 2px #000,inset -2px -2px #dfdfdf;padding:2px 2px 2px 5px;width:100%;height:22px;min-height:22px;font:12px/1 Arial,sans-serif;text-align:left;white-space:nowrap;overflow:hidden}
+html[data-theme="windows-98"] #win98-root .w98-type-combo:active{box-shadow:inset 1px 1px #808080,inset -1px -1px #fff,inset 2px 2px #000,inset -2px -2px #dfdfdf}
+html[data-theme="windows-98"] #win98-root .w98-type-value{min-width:0;overflow:hidden;text-overflow:ellipsis}
+html[data-theme="windows-98"] #win98-root .w98-type-combo:focus-visible{outline:none}
+html[data-theme="windows-98"] #win98-root .w98-type-combo:focus-visible .w98-type-value{outline:1px dotted #fff;outline-offset:-1px;background:#000080;color:#fff}
+html[data-theme="windows-98"] #win98-root .w98-type-arrow{align-self:stretch;display:grid;place-items:center;flex:none;width:16px;background:#c0c0c0;box-shadow:inset -1px -1px #000,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;font-size:0}
+html[data-theme="windows-98"] #win98-root .w98-type-arrow::after{content:'';width:7px;height:4px;background:#000;clip-path:polygon(0 0,100% 0,50% 100%)}
+html[data-theme="windows-98"] #win98-root .w98-type-combo[aria-expanded=true] .w98-type-arrow{box-shadow:inset 1px 1px #000,inset -1px -1px #fff}
+html[data-theme="windows-98"] #win98-root .w98-type-list{position:absolute;z-index:75;border:1px solid #000;background:#fff;padding:1px;overflow:auto;overscroll-behavior:contain;box-shadow:none;scrollbar-gutter:stable}
+html[data-theme="windows-98"] #win98-root .w98-type-option{display:block;width:100%;background:#fff;border:0;box-shadow:none;min-height:20px;padding:2px 4px;font:12px/1.3 Arial,sans-serif;text-align:left;white-space:nowrap}
+html[data-theme="windows-98"] #win98-root .w98-type-option:active{box-shadow:none}
+html[data-theme="windows-98"] #win98-root .w98-type-option[data-active=true],html[data-theme="windows-98"] #win98-root .w98-type-option:hover{background:#000080;color:white;outline:none}
+html[data-theme="windows-98"] #win98-root .w98-wordpad-toolbar .w98-chapter-row{margin-left:8px;flex:1;min-width:0;padding:0;border:0;min-height:0}
+html[data-theme="windows-98"] #win98-root .w98-wordpad-toolbar .w98-chapter-row select{max-width:310px}
+html[data-theme="windows-98"] #win98-root .w98-ruler{height:24px;min-height:24px;padding:3px 20px 2px;word-spacing:normal}
+html[data-theme="windows-98"] #win98-root .w98-ruler-scale{position:relative;max-width:790px;height:17px;margin:0 auto;background:linear-gradient(90deg,#fff 0 40px,#fff 40px);border:1px solid #808080;display:flex;align-items:start;overflow:hidden;padding-left:40px}
+html[data-theme="windows-98"] #win98-root .w98-ruler-scale::before{content:'';position:absolute;inset:8px 0 0 40px;background:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 12px);opacity:.7}
+html[data-theme="windows-98"] #win98-root .w98-ruler-scale span{position:relative;display:block;flex:0 0 96px;text-align:right;font:9px/1 Arial,sans-serif;background:#fff;height:8px;padding-right:1px;color:#000}
+html[data-theme="windows-98"] #win98-root .w98-ruler-indent{position:absolute;left:36px;top:0;width:8px;height:15px;z-index:2;background:#c0c0c0;border:1px solid #000;clip-path:polygon(0 0,100% 0,100% 28%,50% 50%,100% 75%,100% 100%,0 100%,0 75%,50% 50%,0 28%)}
+html[data-theme="windows-98"] #win98-root .w98-close-glyph{font-size:0!important;width:8px;height:7px;margin:0!important;background:#000;clip-path:polygon(0 0,25% 0,50% 30%,75% 0,100% 0,100% 15%,65% 50%,100% 85%,100% 100%,75% 100%,50% 70%,25% 100%,0 100%,0 85%,35% 50%,0 15%)}
+html[data-theme="windows-98"] #win98-root .w98-wordpad[data-maximized=true] .w98-max-glyph{width:10px;height:9px;border:0;background:#000;clip-path:polygon(3px 0,10px 0,10px 7px,7px 7px,7px 9px,0 9px,0 2px,3px 2px,3px 3px,1px 3px,1px 8px,6px 8px,6px 4px,3px 4px,3px 2px,9px 2px,9px 6px,8px 6px,8px 1px,3px 1px)}
+/* A selected point value always maps to CSS points, including headings/tables. */
+html[data-theme="windows-98"] #win98-root .w98-document{font-family:var(--w98-reading-font,Arial,Helvetica,sans-serif);font-size:var(--w98-reading-size,17.333px);line-height:1.65}
+html[data-theme="windows-98"] #win98-root .w98-document-title{font-family:inherit;font-size:1.731em}
+html[data-theme="windows-98"] #win98-root .w98-article-body h2{font-family:inherit;font-size:1.385em}
+html[data-theme="windows-98"] #win98-root .w98-article-body table{font-family:inherit;font-size:.808em}
+/* Every text element on the paper follows the reading controls, including metadata.
+   Hierarchy stays proportional; the surrounding Windows interface keeps its UI type. */
+html[data-theme="windows-98"] #win98-root .w98-document-date{font-family:inherit;font-size:.6923em}
+html[data-theme="windows-98"] #win98-root .w98-document-loop{font-family:inherit;font-size:.6346em;flex-wrap:wrap;row-gap:.4em}
+html[data-theme="windows-98"] #win98-root .w98-document-end{font-family:inherit;font-size:.6923em}
+html[data-theme="windows-98"] #win98-root .w98-article-body code{font-family:inherit;font-size:.75em}
+html[data-theme="windows-98"] #win98-root .w98-document-scroll{overflow-y:scroll;overflow-anchor:none}
+html[data-theme="windows-98"] #win98-root :is(.w98-document-scroll,.w98-folder-pane,.w98-type-list,.w98-personal-preview-body)::-webkit-scrollbar{width:16px;height:16px;background:repeating-conic-gradient(#fff 0 25%,#c0c0c0 0 50%) 0 0/2px 2px}
+html[data-theme="windows-98"] #win98-root :is(.w98-document-scroll,.w98-folder-pane,.w98-type-list,.w98-personal-preview-body)::-webkit-scrollbar-thumb{background:#c0c0c0;box-shadow:inset 1px 1px #dfdfdf,inset -1px -1px #000,inset 2px 2px #fff,inset -2px -2px #808080;min-height:20px}
+html[data-theme="windows-98"] #win98-root :is(.w98-document-scroll,.w98-folder-pane,.w98-type-list,.w98-personal-preview-body)::-webkit-scrollbar-corner{background:#c0c0c0}
+@media(min-width:641px){
+ html[data-theme="windows-98"] #win98-root{font-size:11px}
+ html[data-theme="windows-98"] #win98-root .w98-desktop{bottom:28px}
+ html[data-theme="windows-98"] #win98-root .w98-desktop-icons{top:9px;left:4px;width:75px;gap:0}
+ html[data-theme="windows-98"] #win98-root .w98-desktop-icon{min-height:75px;padding:4px 1px;gap:3px;font-size:11px}
+ html[data-theme="windows-98"] #win98-root .w98-caption{height:18px;min-height:18px;padding:1px 2px;gap:3px;font-size:11px;line-height:1}
+ html[data-theme="windows-98"] #win98-root .w98-caption-tools{gap:0}
+ html[data-theme="windows-98"] #win98-root .w98-caption-tools button{width:16px;height:14px;min-height:14px}
+ html[data-theme="windows-98"] #win98-root .w98-caption-tools button[data-command=close]{margin-left:2px}
+ html[data-theme="windows-98"] #win98-root .w98-min-glyph{width:6px;height:7px}
+ html[data-theme="windows-98"] #win98-root .w98-max-glyph{width:9px;height:9px}
+ html[data-theme="windows-98"] #win98-root .w98-menu-bar{height:20px;min-height:20px;padding:0 2px}
+ html[data-theme="windows-98"] #win98-root .w98-menu-bar>button{height:18px;min-height:18px;padding:1px 6px;font-size:11px}
+ html[data-theme="windows-98"] #win98-root .w98-toolbar{min-height:28px;padding:1px 3px;gap:3px}
+ html[data-theme="windows-98"] #win98-root .w98-toolbar button{min-height:26px;padding:2px 6px;gap:4px}
+ html[data-theme="windows-98"] #win98-root .w98-tool-divider{height:20px}
+ html[data-theme="windows-98"] #win98-root .w98-chapter-row select{min-height:21px;font-size:11px}
+ html[data-theme="windows-98"] #win98-root .w98-address-row{min-height:25px;padding:2px 4px;gap:5px}
+ html[data-theme="windows-98"] #win98-root .w98-address{min-height:21px;padding:2px 4px}
+ html[data-theme="windows-98"] #win98-root .w98-status{min-height:20px;padding-top:2px}
+ html[data-theme="windows-98"] #win98-root .w98-status>span{padding:1px 3px}
+ html[data-theme="windows-98"] #win98-root .w98-taskbar{height:28px;padding:3px 2px 2px;gap:3px}
+ html[data-theme="windows-98"] #win98-root .w98-start-button{height:23px;min-height:23px;min-width:54px;padding:2px 4px;gap:3px}
+ html[data-theme="windows-98"] #win98-root .w98-task-button{height:22px;min-height:22px;width:160px;padding:2px 4px;gap:4px}
+ html[data-theme="windows-98"] #win98-root .w98-task-divider{height:21px;margin:0 1px}
+ html[data-theme="windows-98"] #win98-root .w98-clock{height:22px;min-width:75px;padding:1px 5px;gap:5px}
+ html[data-theme="windows-98"] #win98-root .w98-start-menu{bottom:28px;left:2px;width:228px}
+ html[data-theme="windows-98"] #win98-root .w98-start-menu button{min-height:36px;padding:4px 6px;gap:8px}
+ html[data-theme="windows-98"] #win98-root .w98-menu-popup button{min-height:20px;padding:2px 17px;font-size:11px}
+ html[data-theme="windows-98"] #win98-root .w98-properties-tabs button{min-height:23px;padding:3px 10px;font-size:11px}
+ html[data-theme="windows-98"] #win98-root .w98-properties-tabs button[aria-pressed=true]{min-height:25px}
+ html[data-theme="windows-98"] #win98-root .w98-properties-actions button{min-height:23px}
+}
+@media(max-width:640px){
+ html[data-theme="windows-98"] #win98-root .w98-wordpad-toolbar{padding:2px 4px;min-height:48px;gap:6px}
+ html[data-theme="windows-98"] #win98-root .w98-wordpad-toolbar>button{flex:none;padding:3px 6px}
+ html[data-theme="windows-98"] #win98-root .w98-wordpad-toolbar .w98-chapter-row{margin-left:0;gap:0}
+ html[data-theme="windows-98"] #win98-root .w98-chapter-row label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ html[data-theme="windows-98"] #win98-root .w98-wordpad-toolbar .w98-chapter-row select{min-height:44px;width:100%;max-width:none}
+ html[data-theme="windows-98"] #win98-root .w98-format-bar{padding:2px 4px;min-height:49px;gap:6px}
+ html[data-theme="windows-98"] #win98-root .w98-type-controls{flex:1;gap:6px}
+ html[data-theme="windows-98"] #win98-root .w98-type-font{flex:1;max-width:235px;width:auto}
+ html[data-theme="windows-98"] #win98-root .w98-type-size{width:62px;flex:none}
+ html[data-theme="windows-98"] #win98-root .w98-type-combo{min-height:44px;height:44px;font-size:14px}
+ html[data-theme="windows-98"] #win98-root .w98-type-arrow{width:24px}
+ html[data-theme="windows-98"] #win98-root .w98-type-option{min-height:44px;padding:12px 7px;font-size:14px}
+ html[data-theme="windows-98"] #win98-root .w98-format-bar .w98-readonly{display:none}
+ html[data-theme="windows-98"] #win98-root .w98-caption .w98-small-icon{width:16px;height:16px}
+ html[data-theme="windows-98"] #win98-root .w98-folder-card .w98-icon{width:32px;height:32px}
+ html[data-theme="windows-98"] #win98-root .w98-document-title{font-size:1.558em}
+}
+@media(max-width:350px){html[data-theme="windows-98"] #win98-root .w98-document-title{font-size:1.443em}}
+/* Explorer's large-icon view keeps selection on the filename, not a web card. */
+@media(min-width:641px){
+ html[data-theme="windows-98"] #win98-root .w98-folder-pane{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:start;gap:12px;padding:16px}
+ html[data-theme="windows-98"] #win98-root .w98-folder-heading{flex:0 0 100%;font:700 18px/1.15 Arial,sans-serif;padding-bottom:6px;margin-bottom:0}
+ html[data-theme="windows-98"] #win98-root .w98-folder-description{flex:0 0 100%;font-size:11px;margin-bottom:12px}
+ html[data-theme="windows-98"] #win98-root .w98-folder-grid{display:contents}
+ html[data-theme="windows-98"] #win98-root .w98-folder-card,html[data-theme="windows-98"] #win98-root .w98-file-row{display:flex;flex-direction:column;justify-content:start;align-items:center;gap:4px;width:116px;min-height:98px;padding:3px;margin:0;box-shadow:none;background:none;color:#000;border:0;text-align:center}
+ html[data-theme="windows-98"] #win98-root .w98-folder-card:active,html[data-theme="windows-98"] #win98-root .w98-file-row:active{box-shadow:none}
+ html[data-theme="windows-98"] #win98-root .w98-folder-card .w98-file-copy,html[data-theme="windows-98"] #win98-root .w98-file-row .w98-file-copy{display:block}
+ html[data-theme="windows-98"] #win98-root .w98-file-name{font-size:11px;line-height:1.4;padding:1px 2px;display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+ html[data-theme="windows-98"] #win98-root .w98-file-detail{display:none}
+ html[data-theme="windows-98"] #win98-root .w98-file-row[aria-pressed=true]{background:none;color:#000}
+ html[data-theme="windows-98"] #win98-root .w98-file-row[aria-pressed=true] .w98-file-name{background:#000080;color:#fff;outline:1px dotted #fff;outline-offset:-1px}
+ html[data-theme="windows-98"] #win98-root .w98-folder-subheading{display:none}
+ html[data-theme="windows-98"] #win98-root .w98-folder-hint{flex:0 0 100%;font-size:11px;margin-top:16px}
+}
+@media(max-width:640px){html[data-theme="windows-98"] #win98-root .w98-type-font{max-width:none}}
+/* Square combo drop button instead of the host browser's modern chevron. */
+html[data-theme="windows-98"] #win98-root :is(.w98-chapter-row,.w98-theme-field) select{appearance:none;border:0;border-radius:0;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff,inset 2px 2px #000,inset -2px -2px #dfdfdf;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17'%3E%3Cpath fill='%23c0c0c0' d='M0 0h17v17H0z'/%3E%3Cpath fill='%23fff' d='M0 0h17v1H1v16H0z'/%3E%3Cpath fill='%23000' d='M16 0h1v17H0v-1h16z'/%3E%3Cpath fill='%23808080' d='M15 1h1v15H1v-1h14z'/%3E%3Cpath d='M5 7h7l-3.5 4z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;background-size:17px 17px;padding-right:24px}
+@media(min-width:641px){html[data-theme="windows-98"] #win98-root .w98-folder-description{max-width:none}}
+/* Native 16/32px raster resources reserve their full pixel canvas before load. */
+html[data-theme="windows-98"] #win98-root :is(img.w98-icon,img.w98-small-icon){display:block;flex:none;object-fit:contain;image-rendering:pixelated;user-select:none}
+html[data-theme="windows-98"] #win98-root button:disabled img{filter:grayscale(1);opacity:.55}

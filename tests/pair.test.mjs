@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+import vm from 'node:vm';
+
+import ts from 'typescript';
+
+const code = await readFile(new URL('../components/pair/registry.ts', import.meta.url), 'utf8');
+const compiled = ts.transpileModule(code, {
+  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+}).outputText;
+const { choices, earlyScript, resolveWorld } = await import(
+  'data:text/javascript;base64,' + Buffer.from(compiled).toString('base64')
+);
+test('only the two connected worlds are selectable', () => {
+  const names = choices.map(([slug]) => slug);
+  assert.deepEqual(names, [
+    'side-by-side',
+    'windows-98',
+    'bauhaus',
+    'cyberpunk',
+    'geocities',
+    'solarized-dark',
+    'synthwave',
+  ]);
+  for (const slug of [null, 'windows98', 'windows-98', 'futurism', 'bad', ...names])
+    assert.equal(
+      resolveWorld(slug, names.slice(0, 2)),
+      ['windows98', 'windows-98'].includes(slug) ? 'windows-98' : 'side-by-side',
+    );
+});
+test('pre-paint resolution honours links and storage denial without writing', () => {
+  for (const [saved, search, expected] of [
+    ['windows98', '', 'windows-98'],
+    ['windows-98', '?world=futurism', 'side-by-side'],
+    ['solarized-dark', '', 'side-by-side'],
+    [null, '?world=windows98', 'windows-98'],
+    [null, '', 'side-by-side'],
+  ]) {
+    const root = { dataset: {}, style: { setProperty() {} }, toggleAttribute() {} };
+    const storage = {
+      getItem(key) {
+        if (saved === null) throw Error();
+        return key === 'site-theme' ? saved : null;
+      },
+    };
+    vm.runInNewContext(earlyScript(), {
+      window: { addEventListener() {} },
+      document: { documentElement: root },
+      history: {},
+      location: { search },
+      URLSearchParams,
+      localStorage: storage,
+      sessionStorage: storage,
+    });
+    assert.equal(root.dataset.theme, expected);
+  }
+});

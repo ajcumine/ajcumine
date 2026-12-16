@@ -29,7 +29,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 
 const WalkthroughPage = ({ content, game }: { content: string; game: string }) => (
   <Page>
-    <WalkthroughChecklist content={content} gameSlug={game} />
+    <WalkthroughChecklist key={game} content={content} gameSlug={game} />
   </Page>
 );
 

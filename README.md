@@ -1,1 +1,40 @@
-:wave:
+# Andy Cumine
+
+A personal website with equal room for professional work and personal interests. There are two connected themes. New visits start in Side by side. Windows 98 opens the same content in a desktop and WordPad. Five further designs are labelled as previews.
+
+Built with Next.js Pages Router, React, TypeScript, styled-components, and local fonts/assets. All published articles, projects, and walkthroughs keep their existing URLs.
+
+## Development
+
+Use the Node version in `.nvmrc` and the package-manager version in `package.json`.
+
+```sh
+pnpm install
+pnpm dev
+```
+
+## Checks
+
+```sh
+pnpm test
+pnpm lint
+pnpm exec tsc --noEmit
+pnpm build
+```
+
+With a server running on another port, validate published content with:
+
+```sh
+AUDIT_ORIGIN=http://localhost:3000 node scripts/audit-content.mjs
+```
+
+The audit checks every catalog route, server-rendered headings/code/content, internal links, heading IDs, and all 355 walkthrough controls.
+
+## Production preview
+
+```sh
+pnpm build
+pnpm start
+```
+
+No external service, API credential, or account is needed. Theme, display, and walkthrough preferences stay in the browser. See [THEMES.md](THEMES.md) for the active experience architecture and behavior.
