@@ -7,7 +7,8 @@ import { walkthroughEntries } from '../../data/site';
 const Walkthroughs = () => (
   <Page>
     <ContentIndex
-      title="Walkthroughs."
+      collection="walkthroughs"
+      title="Walkthroughs"
       eyebrow="Games / routes / long saves"
       description="Detailed game plans with checklists that remember your progress in this browser."
       entries={walkthroughEntries}

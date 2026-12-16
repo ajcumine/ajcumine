@@ -284,7 +284,7 @@ export function SignalReader({ path, children }: React.PropsWithChildren<{ path:
                 : name}
           </span>
           <Link href={work ? personal : featured} className="reading-other">
-            {work ? 'Personal ↗' : 'Work ↗'}
+            {work ? 'PokElm ↗' : 'Bug process ↗'}
           </Link>
         </nav>
         <div className="signal-wrap reading-layout">
@@ -313,7 +313,11 @@ export function SignalReader({ path, children }: React.PropsWithChildren<{ path:
               )}
               {children}
               <div className="signal-only article-footer">
-                <Link href="/">← Return to the collection</Link>
+                {path.startsWith('/walkthroughs/') ? (
+                  <Link href="/walkthroughs">← All walkthroughs</Link>
+                ) : (
+                  <Link href="/">← Return to the collection</Link>
+                )}
                 <span>Andy Cumine</span>
               </div>
             </div>

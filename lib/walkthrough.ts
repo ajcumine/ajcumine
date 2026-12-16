@@ -10,7 +10,8 @@ export type SectionBlock =
   | ChecklistBlock
   | { type: 'subheading' | 'text'; text: string }
   | { type: 'table'; headers: string[]; rows: string[][] }
-  | { type: 'ordered-list'; items: string[] };
+  | { type: 'ordered-list'; items: string[] }
+  | { type: 'bullet-list'; items: string[] };
 
 export interface WalkthroughSection {
   id: string;
@@ -50,7 +51,7 @@ export const parseWalkthrough = (content: string): WalkthroughData => {
   const sectionDuplicates = new Map<string, number>();
   let current: WalkthroughSection | undefined;
   let table: string[] = [];
-  let ordered: string[] = [];
+  let list: { type: 'ordered-list' | 'bullet-list'; items: string[] } | undefined;
   const parseRow = (line: string) =>
     line
       .replace(/^\||\|$/g, '')
@@ -63,9 +64,9 @@ export const parseWalkthrough = (content: string): WalkthroughData => {
         headers: parseRow(table[0] ?? ''),
         rows: table.slice(2).map(parseRow),
       });
-    if (ordered.length && current) current.blocks.push({ type: 'ordered-list', items: ordered });
+    if (list && current) current.blocks.push(list);
     table = [];
-    ordered = [];
+    list = undefined;
   };
   for (const line of content.split(/\r?\n/)) {
     const text = line.trim();
@@ -101,7 +102,7 @@ export const parseWalkthrough = (content: string): WalkthroughData => {
       continue;
     }
     if (text.startsWith('|')) {
-      if (ordered.length) flush();
+      if (list) flush();
       table.push(text);
       continue;
     }
@@ -126,8 +127,12 @@ export const parseWalkthrough = (content: string): WalkthroughData => {
       continue;
     }
     const numbered = text.match(/^\d+\.\s+(.+)$/);
-    if (numbered) {
-      ordered.push(numbered[1] ?? '');
+    const bullet = text.match(/^[-+*]\s+(.+)$/);
+    if (numbered || bullet) {
+      const type = numbered ? 'ordered-list' : 'bullet-list';
+      if (list?.type !== type) flush();
+      list ??= { type, items: [] };
+      list.items.push(numbered?.[1] ?? bullet?.[1] ?? '');
       continue;
     }
     flush();

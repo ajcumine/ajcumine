@@ -325,7 +325,7 @@ export function mountWriting(enabled: () => boolean) {
         return;
       if (
         !a.matches(
-          '.more-writing a,#reader[data-archive] .exp-content-link,.site-header .posts-link',
+          '.more-writing a,.edition-directory a,#reader .exp-content-link,.site-header .posts-link',
         )
       )
         return;

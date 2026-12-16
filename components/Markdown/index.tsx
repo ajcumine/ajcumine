@@ -5,6 +5,7 @@ import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
 import { sectionAnchor } from '../../lib/walkthrough';
+import { OverflowRegion } from '../OverflowRegion';
 import { Article, sourceBlocks } from '../pair/Article';
 
 import { ElmBlock } from './ElmBlock';
@@ -91,12 +92,18 @@ export const Markdown = ({
         );
       },
       table: ({ children }) => (
-        <div className="table-scroll" tabIndex={0} role="region" aria-label="Article table">
+        <OverflowRegion className="table-scroll" kind="table" label="Article table">
           <table>{children}</table>
-        </div>
+        </OverflowRegion>
       ),
       pre: ({ children, ...props }) => (
-        <div data-block={(props as Record<string, string>)['data-block']}>{children}</div>
+        <OverflowRegion
+          block={(props as Record<string, string>)['data-block']}
+          kind="code"
+          label="Code sample"
+        >
+          {children}
+        </OverflowRegion>
       ),
       code: ({ children, className }) => {
         const raw = String(children);
@@ -105,10 +112,7 @@ export const Markdown = ({
         const value = raw.replace(/\n$/, '');
         if (language === 'elm' && !embedded) return <ElmBlock source={value} />;
         return (
-          <pre
-            tabIndex={embedded ? 0 : undefined}
-            className={language === 'math' ? 'math-block' : undefined}
-          >
+          <pre className={language === 'math' ? 'math-block' : undefined}>
             <code>{value}</code>
           </pre>
         );

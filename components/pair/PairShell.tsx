@@ -15,7 +15,7 @@ import { FieldNotes, Station, Strings } from '../synth/Strings';
 import { Chooser } from './Chooser';
 import { Explorer, Taskbar } from './Desktop';
 import { bauhaus, cyberpunk, simple, solar, swap, synth, windows } from './registry';
-import { Covers, Footer, Mast } from './Side';
+import { Covers, Footer, Mast, PrintIndex } from './Side';
 import { rememberFocus, switchTo, useVisit } from './visit';
 
 export function PairShell({ title, children }: React.PropsWithChildren<{ title?: string }>) {
@@ -32,10 +32,7 @@ export function PairShell({ title, children }: React.PropsWithChildren<{ title?:
   const home = path === '/';
   const editorPath = router.pathname === '/404' ? '/404' : path;
   const entry = getEntryForPath(path),
-    name =
-      title ||
-      entry?.title ||
-      (router.pathname === '/404' ? 'This page has wandered off.' : 'Andy Cumine');
+    name = title || entry?.title || (router.pathname === '/404' ? 'Page not found' : 'Andy Cumine');
   const description =
     entry?.description ||
     'Software, teams, and side quests. Writing, projects, and personal interests from Andy Cumine.';
@@ -132,6 +129,7 @@ export function PairShell({ title, children }: React.PropsWithChildren<{ title?:
         </main>
         <Taskbar home={home} show={show} />
         <Footer />
+        {home && <PrintIndex />}
         {modal && <Chooser key={id} piece={name} reading={modal === 'reading'} close={close} />}
         <div role="status" className="visually-hidden" aria-atomic="true">
           {!modal && message}

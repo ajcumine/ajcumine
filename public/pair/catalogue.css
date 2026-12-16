@@ -1,0 +1,588 @@
+/* Shared documents keep their theme's own paper, type and link colour. */
+html[data-theme] #win98-root :is(.exp-index, .theme-directory, .missing-page, .reading-region) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+html[data-theme='side-by-side'] .exp-index[data-collection] .exp-link-copy {
+  min-width: 0;
+}
+html[data-theme='side-by-side'] .exp-index[data-collection] h1.strip {
+  text-wrap: balance;
+}
+html[data-theme='side-by-side']
+  .exp-index:is(
+    [data-collection='life'],
+    [data-collection='work'],
+    [data-collection='walkthroughs']
+  )
+  h1.strip {
+  font-size: clamp(1.45rem, 6.6vw, 3.6rem);
+  padding: 0.55em 0.6em;
+  line-height: 1.12;
+}
+html[data-theme='side-by-side'][data-large] .exp-index[data-collection] h1.strip {
+  font-size: 1.15rem;
+}
+html[data-theme='bauhaus'] .edition-directory {
+  display: flex;
+  gap: 0 2em;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--rule);
+  font-weight: 600;
+  margin-top: 1.1rem;
+}
+html[data-theme='bauhaus'] .edition-directory a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+}
+@media (max-width: 420px) {
+  html[data-theme='bauhaus'] .site-header nav {
+    gap: 9px;
+  }
+  html[data-theme='bauhaus'] .site-header a[data-focus='edition-article'] {
+    max-width: 4.4em;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.05;
+  }
+}
+html[data-theme] #win98-root .theme-directory {
+  margin: 1.2em 0 2em;
+}
+html[data-theme] #win98-root .theme-directory div {
+  display: grid;
+  grid-template-columns: minmax(8.8em, 26%) minmax(0, 1fr);
+  gap: 0.22em 1em;
+  padding: 0.85em 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+html[data-theme] #win98-root .theme-directory dt {
+  font-weight: 700;
+}
+html[data-theme] #win98-root .theme-directory dd {
+  margin: 0;
+  line-height: 1.55;
+}
+html[data-theme] #win98-root .exp-colophon h2 {
+  margin-top: 1.4em;
+  margin-bottom: 0.5em;
+}
+html[data-theme] #win98-root .exp-colophon p {
+  margin-block: 0.75em;
+}
+html[data-theme] #win98-root .exp-colophon a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+html[data-theme] #win98-root .missing-page {
+  max-width: 44em;
+  margin: auto;
+  padding-block: 1em;
+}
+html[data-theme] #win98-root .missing-page h1 {
+  margin: 0.25em 0 0.55em;
+}
+html[data-theme] #win98-root .missing-page .exp-index-description {
+  font: inherit;
+  line-height: 1.55;
+  margin-bottom: 1.25em;
+}
+html[data-theme] #win98-root .recovery-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr));
+  gap: 0 1.5em;
+}
+html[data-theme] #win98-root .recovery-links a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid currentColor;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  padding: 0.55em 0;
+  font-weight: 600;
+}
+@media (max-width: 780px) {
+  html[data-theme] #win98-root .theme-directory div {
+    grid-template-columns: 1fr;
+  }
+}
+/* WordPad's existing title class scales with the user's selected point size. */
+html[data-theme='windows-98'] #win98-root {
+  & .w98-document :is(.exp-index, .exp-colophon, .missing-page) {
+    font: inherit;
+    line-height: inherit;
+    letter-spacing: normal;
+    padding: 0;
+  }
+  & :is(.exp-index, .exp-colophon, .missing-page) .w98-document-title {
+    font-weight: bold;
+    letter-spacing: -0.025em;
+    line-height: 1.14;
+    margin: 0 0 0.45em;
+  }
+  & .exp-colophon h2 {
+    font: inherit;
+    font-size: 1.385em;
+    font-weight: bold;
+    line-height: 1.2;
+  }
+  &
+    .w98-document
+    :is(.exp-index, .exp-colophon, .missing-page)
+    :is(.exp-eyebrow, .index-stop, .exp-link-number, .exp-link-arrow, .exp-link-meta) {
+    display: none;
+  }
+  & .w98-document .exp-index-description {
+    font: inherit;
+    line-height: inherit;
+    margin: 0 0 0.8em;
+  }
+  & .w98-document .exp-link-list {
+    margin: 0;
+    border: 0;
+  }
+  & .w98-document .exp-content-link {
+    display: block;
+    font: inherit;
+    padding: 0.62em 0;
+    border-block: 0;
+    border-top: 1px solid silver;
+    letter-spacing: normal;
+    text-decoration: none;
+  }
+  & .w98-document .exp-link-title {
+    font: inherit;
+    font-weight: bold;
+    line-height: 1.28;
+    letter-spacing: normal;
+    text-decoration: underline;
+  }
+  & .w98-document .exp-link-description {
+    margin-top: 0.2em;
+    font: inherit;
+    color: black;
+    line-height: 1.45;
+  }
+}
+@media (max-height: 540px) and (pointer: coarse) {
+  html[data-theme='windows-98'] #win98-root .themes-task {
+    min-height: 40px;
+  }
+  html[data-theme='windows-98'] #win98-root .w98-taskbar {
+    min-height: 46px;
+  }
+  html[data-theme='windows-98'] #win98-root .w98-desktop {
+    bottom: 46px;
+  }
+}
+/* Scroll the content, never the page. Keep the cue outside the moving area. */
+html[data-theme] #win98-root .reading-region {
+  position: relative;
+  max-width: 100%;
+  margin: 2em 0 1.25em;
+  & .scroll-cue {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    font:
+      600 0.8em/1.25 system-ui,
+      sans-serif;
+    margin-bottom: 0.35em;
+    text-align: right;
+    white-space: nowrap;
+  }
+  & .reading-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+    margin: 0;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: auto;
+  }
+  & .reading-scroll:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  & .reading-scroll pre {
+    width: max-content;
+    min-width: 100%;
+    max-width: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+  }
+  & .reading-scroll pre,
+  & .reading-scroll pre code {
+    white-space: pre !important;
+    overflow-wrap: normal;
+  }
+  & .reading-scroll table {
+    display: table;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    overflow: visible;
+    margin: 0;
+    border-collapse: collapse;
+  }
+  & .reading-scroll :is(th, td) {
+    display: table-cell;
+    overflow-wrap: normal;
+    word-break: normal;
+    min-width: 0;
+    white-space: normal;
+    text-align: left;
+    vertical-align: top;
+  }
+  & .reading-scroll th {
+    font-weight: bold;
+  }
+  & .guide-table-scroll table {
+    font-size: 0.96em;
+    line-height: 1.4;
+  }
+  & .guide-table-scroll caption {
+    font: inherit;
+    font-size: 0.88em;
+    margin-bottom: 0.35em;
+    padding: 0;
+  }
+  & .guide-table-scroll :is(th, td) {
+    padding: 0.55em 0.5em;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  }
+}
+@media (max-width: 700px) {
+  html[data-theme] #win98-root .reading-region .reading-scroll {
+    & table {
+      font-size: 0.91em;
+      line-height: 1.42;
+    }
+    & :is(th, td) {
+      padding: 0.52em 0.36em;
+    }
+    & td:first-child,
+    & th:first-child {
+      padding-left: 0.15em;
+    }
+    & td:last-child,
+    & th:last-child {
+      padding-right: 0.15em;
+    }
+  }
+}
+/* Guide actions share a compact first row. Details, filters and recovery
+   expand in the document and still work inside WordPad's scroll pane. */
+html[data-theme] #win98-root .exp-walkthrough {
+  max-width: 48em;
+  margin: 0 auto;
+  line-height: 1.48;
+  padding-bottom: 1.2em;
+  & .guide-title {
+    font-size: clamp(1.38em, 3.1vw, 2.12em);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.56em;
+    text-wrap: balance;
+  }
+  & .guide-controls {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    max-width: 100%;
+    border-top: none;
+    border-bottom: 1px solid;
+    padding: 0;
+    margin: 0 0 0.3em;
+    gap: 0.55em;
+  }
+  & .guide-progress-label {
+    gap: 0.3em;
+    font-size: 0.9em;
+    line-height: 1.3;
+    margin-bottom: 0.32em;
+  }
+  & .guide-progress-track {
+    height: 0.35em;
+  }
+  & .guide-progress-fill {
+    background: currentColor;
+  }
+  & .guide-tools,
+  & .guide-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    flex-wrap: wrap;
+  }
+  & .guide-actions {
+    margin-top: -0.45em;
+    justify-content: space-between;
+  }
+  & .guide-key {
+    margin: 0;
+    font-size: inherit;
+    min-width: 0;
+  }
+  & .guide-key[open],
+  & .guide-reset-confirm {
+    flex-basis: 100%;
+  }
+  & .guide-key summary {
+    min-height: 44px;
+    padding: 0.55em 0;
+    line-height: 1.55;
+    font-size: 0.9em;
+    cursor: pointer;
+  }
+  & .guide-key p,
+  & .guide-reset-confirm p,
+  & .guide-empty p {
+    font: inherit;
+    margin: 0.6em 0;
+    line-height: 1.48;
+  }
+  & .guide-key-tags {
+    gap: 0.4em;
+  }
+  & :is(button, select, input:not([type='checkbox'])) {
+    font: inherit;
+    min-height: 44px;
+    padding: 0.45em 0.54em;
+    min-width: 0;
+    max-width: 100%;
+    letter-spacing: normal;
+  }
+  & :is(.guide-button, select) {
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  & .guide-controls > * {
+    min-width: 0;
+  }
+  & .guide-controls select {
+    height: max(44px, 2.65em);
+    max-width: 100%;
+    text-overflow: ellipsis;
+  }
+  & .guide-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  & .guide-tools select {
+    width: 100%;
+    min-width: 0;
+  }
+  & .guide-tools .guide-button {
+    padding-inline: 0.45em;
+  }
+  & .guide-state {
+    min-width: 0;
+  }
+  & .guide-tools .guide-button {
+    font-size: 0.93em;
+    font-weight: 600;
+  }
+  & .guide-tools .guide-button[aria-expanded='true'] {
+    background: var(--ink, #151515);
+    color: var(--bg, #fff);
+  }
+  & .guide-controls-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr));
+    gap: 0.5em;
+    padding-block: 0.4em;
+  }
+  & .guide-field {
+    font-size: 0.9em;
+    gap: 0.2em;
+    grid-column: auto;
+  }
+  & .guide-field :is(input, select) {
+    font-size: max(1.04em, 16px);
+  }
+  & .guide-inline-button {
+    padding: 0.35em 0;
+    font-size: 0.92em;
+  }
+  & .guide-inline-button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  & .guide-state {
+    font-size: 0.93em;
+    gap: 0.6em;
+  }
+  & .guide-empty {
+    font-size: 1em;
+    padding: 0.65em 0;
+  }
+  & .guide-section {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 38%, transparent);
+  }
+  & .guide-section > summary {
+    display: grid;
+    min-height: 52px;
+    grid-template-columns: 1em minmax(0, 1fr) auto;
+    gap: 0.48em;
+    padding: 0.72em 0;
+    line-height: 1.22;
+  }
+  & .guide-section > summary::before {
+    font-size: 1.3em;
+  }
+  & .guide-section > summary h2 {
+    font: inherit;
+    line-height: 1.24;
+    font-weight: 700;
+    font-size: 1.12em;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  & .guide-section-progress {
+    font-size: 0.84em;
+    font-variant-numeric: tabular-nums;
+  }
+  & .guide-section-content {
+    padding: 0 0 0.65em;
+  }
+  & .guide-item {
+    gap: 0.58em;
+    grid-template-columns: 22px minmax(0, 1fr);
+    padding: 0.73em 0;
+    min-height: 44px;
+    line-height: 1.52;
+    border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  }
+  & .guide-item input {
+    margin: 0.1em 0 0;
+    outline: 1px solid currentColor;
+    outline-offset: -1px;
+    accent-color: var(--link, navy);
+  }
+  & .guide-item input:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  & .guide-item.is-complete .guide-instruction {
+    opacity: 0.8;
+  }
+  & .guide-tag {
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    margin-right: 0.5em;
+    padding: 0.1em 0.35em;
+    box-decoration-break: clone;
+  }
+  & .guide-subheading {
+    font: inherit;
+    font-size: 1.08em;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 1em 0 0.5em;
+  }
+  & .guide-text,
+  & .guide-ordered-list {
+    margin: 0.5em 0 0.8em;
+    line-height: 1.5;
+  }
+  & ul.guide-ordered-list {
+    list-style: disc;
+  }
+  & .guide-ordered-list {
+    padding-left: 1.35em;
+  }
+  & .guide-ordered-list li + li {
+    margin-top: 0.5em;
+  }
+}
+html[data-theme='windows-98'] #win98-root .exp-walkthrough .guide-title {
+  font-size: 1.35em;
+}
+html[data-theme='synthwave'] #win98-root .exp-walkthrough .guide-title {
+  letter-spacing: 0;
+}
+html[data-theme='cyberpunk'] #win98-root .exp-walkthrough .guide-title {
+  font-size: 1.85em;
+}
+@media (max-width: 360px) {
+  html[data-theme] #win98-root .exp-walkthrough {
+    & .guide-title {
+      font-size: 1.31em;
+    }
+    & .guide-tools {
+      gap: 0.35em;
+    }
+    & .guide-section > summary {
+      padding-block: 0.48em;
+    }
+    & .guide-section > summary h2 {
+      font-size: 1.03em;
+    }
+    & .guide-tools .guide-button {
+      font-size: 0.89em;
+    }
+  }
+}
+html[data-theme='side-by-side']:is([data-large], [data-spacing]) #win98-root .guide-tools {
+  grid-template-columns: minmax(0, 1fr);
+}
+.print-index {
+  display: none;
+}
+@media print {
+  html[data-theme] #win98-root :is(.scroll-cue, .guide-back, .guide-controls) {
+    display: none !important;
+  }
+  html[data-theme] #win98-root .reading-region .reading-scroll {
+    overflow: visible;
+  }
+  html[data-theme] #win98-root .reading-region .reading-scroll :is(pre, pre code) {
+    white-space: pre-wrap !important;
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+  html[data-theme='windows-98'],
+  html[data-theme='windows-98'] body {
+    background: white !important;
+    overflow: visible !important;
+  }
+  html[data-theme='windows-98'] #win98-root.home {
+    min-height: 0;
+    color: black;
+  }
+  html[data-theme='windows-98'] #win98-root.home > :not(.print-index) {
+    display: none !important;
+  }
+  html[data-theme='windows-98'] #win98-root.home .print-index {
+    display: block;
+    font:
+      11pt/1.35 Arial,
+      sans-serif;
+    color: black;
+  }
+  .print-index strong {
+    font-size: 20pt;
+  }
+  .print-index h2 {
+    margin: 1em 0 0.5em;
+    font-size: 14pt;
+    border-bottom: 1px solid;
+  }
+  .print-index p {
+    break-inside: avoid;
+    margin: 0.5em 0;
+  }
+}
+
+/* Only the paper scrolls. A hidden overflow container can still scroll when
+   WebKit brings a form control into view, taking the title bar with it. */
+@media screen {
+  html[data-theme='windows-98'] #win98-root .w98-wordpad {
+    overflow: clip;
+  }
+}

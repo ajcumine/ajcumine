@@ -16,6 +16,14 @@ Side by side, Windows 98, Bauhaus, Cyberpunk, The Swap Sheet, Solarized and Synt
 - `data/site.ts` lists all published destinations. `components/Markdown` and `components/pair/Article.tsx` render the authored documents with anchors and reading positions.
 - `lib/walkthrough.ts` maps the old positional keys to stable instruction IDs. Keep `data/legacy-walkthrough-progress.json` fixed. Guide saves keep a positional copy for the previous deployment. Only saves marked as mirrored follow subsequent edits in the old build. Each game owns its own checkmarks and reset state.
 
+## Catalogue and walkthroughs · local milestone 4 proposal
+
+- The paired collection rows in Side by side cover Writing, Projects, Work, Life and Walkthroughs. Work uses yellow and personal collections use blue. The life index draws from both the walkthrough and project lists. Bauhaus adds a projects, walkthroughs and site directory beneath the writing list. Bug process and PokElm are featured shortcuts, distinct from the collection links.
+- The five indexes, colophon and missing page in WordPad use its document font and point-based title hierarchy. The print-only desktop index uses the same three lists as the site. The article layout retains its own controls.
+- Each guide has the authored title, progress, a jump menu, Find & filter, Guide notes, reset confirmation and Undo. Jump focuses the destination summary. The next checkbox follows in full keyboard navigation. Guide controls returns to the menu. Each world provides a route back to Walkthroughs. The notes explain saved progress. A zero-result message distinguishes reference notes from checklist items.
+- OverflowRegion wraps Markdown code, article tables and walkthrough tables. Each wide region shows directional guidance and a named keyboard stop. Table cells reflow before horizontal scrolling is needed. Never let a late cue change the vertical reading anchor.
+- Shared document styles are in `public/pair/catalogue.css`. Test both guides at 320px, with large text, keyboard, touch, reduced motion, interrupted switching and browser history. Check the two scrolling surfaces separately. The earlier implementation notes below are historical.
+
 ## History before the two-theme release
 
 The earlier implementation notes below describe the former site.

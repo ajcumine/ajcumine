@@ -30,7 +30,8 @@ import {
 import { arrive, depart, moveWindow } from './windowMotion';
 
 const homeFolders = ['/work', '/life'];
-const title = (href: string) => getEntryForPath(href)?.title || 'Andy Cumine';
+const title = (href: string) =>
+  getEntryForPath(href)?.title || (href === '/' ? 'Andy Cumine' : 'Page not found');
 const filename = (href: string) =>
   (href === '/blog/designing-a-bug-process' ? 'Bug process' : title(href)) + '.rtf';
 function Icon({ name, big = false }: { name: string; big?: boolean }) {
@@ -639,18 +640,34 @@ export function WordPad({
         </div>
         <div className="w98-toolbar w98-wordpad-toolbar">
           <button onClick={back}>← Collection</button>
-          {list.length > 0 && (
-            <div className="w98-chapter-row">
-              <label htmlFor="chapter">{guide ? 'Section' : 'In this article'}</label>
-              <select id="chapter" defaultValue="" onChange={(e) => chapter(e.target.value)}>
-                <option value="">Opening</option>
-                {list.map((x) => (
-                  <option key={x.id} value={(guide ? 'guide-' : '') + x.id}>
-                    {x.label}
-                  </option>
-                ))}
-              </select>
-            </div>
+          {guide ? (
+            <button
+              className="enhance"
+              onClick={() => {
+                const menu = document.querySelector<HTMLSelectElement>('.guide-jump');
+                const target = menu?.disabled
+                  ? document.querySelector<HTMLButtonElement>('[data-focus=guide-filters]')
+                  : menu;
+                target?.focus({ preventScroll: true });
+                target?.scrollIntoView({ block: 'center', behavior: 'instant' });
+              }}
+            >
+              Guide controls
+            </button>
+          ) : (
+            list.length > 0 && (
+              <div className="w98-chapter-row">
+                <label htmlFor="chapter">In this article</label>
+                <select id="chapter" defaultValue="" onChange={(e) => chapter(e.target.value)}>
+                  <option value="">Opening</option>
+                  {list.map((x) => (
+                    <option key={x.id} value={x.id}>
+                      {x.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )
           )}
         </div>
         <div className="w98-format-bar">
@@ -685,7 +702,11 @@ export function WordPad({
         <div className="w98-document wrap">
           {children}
           <div className="win w98-document-end">
-            End of document / Andy Cumine
+            {guide ? (
+              <Link href="/walkthroughs">← All walkthroughs</Link>
+            ) : (
+              'End of document / Andy Cumine'
+            )}
             <br />
             <button onClick={back}>Back to collection</button>
           </div>

@@ -7,7 +7,8 @@ import { workEntries } from '../data/site';
 const Work = () => (
   <Page>
     <ContentIndex
-      title="Work & ideas."
+      collection="work"
+      title="Work & ideas"
       eyebrow="Engineering / leadership / making"
       description="Notes from building software, leading teams, and learning new ways to do both."
       entries={workEntries}

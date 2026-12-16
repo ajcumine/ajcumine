@@ -218,7 +218,13 @@ export function SheetReader({
         {children}
         <nav className="sheet-only postscript" aria-label="Continue exploring">
           <Link href="/">← Back to the sheet</Link>
-          <Link href={other.path}>{work ? 'Visit PokElm' : 'Read the bug-process article'} →</Link>
+          {path.startsWith('/walkthroughs/') ? (
+            <Link href="/walkthroughs">All walkthroughs →</Link>
+          ) : (
+            <Link href={other.path}>
+              {work ? 'Visit PokElm' : 'Read the bug-process article'} →
+            </Link>
+          )}
         </nav>
       </div>
       {piece && world === swap && <Press key={piece.id + id} piece={piece} paused={paused} />}

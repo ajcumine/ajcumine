@@ -13,6 +13,8 @@ import {
   SectionBlock,
 } from '../lib/walkthrough';
 
+import { OverflowRegion } from './OverflowRegion';
+
 interface ProgressSnapshot {
   completed: ReadonlySet<string>;
   status: 'loading' | 'saved' | 'memory';
@@ -466,12 +468,19 @@ const inline = (text: string): React.ReactNode =>
 const blockText = (block: SectionBlock): string =>
   block.type === 'table'
     ? [...block.headers, ...block.rows.flat()].join(' ')
-    : block.type === 'ordered-list'
+    : block.type === 'ordered-list' || block.type === 'bullet-list'
       ? block.items.join(' ')
       : block.type === 'checklist'
         ? `${block.tag} ${block.text}`
         : block.text;
 
+// Focus and scroll together after the filtered list has settled. WordPad has
+// its own pane, and the other readers can have sticky navigation on both edges.
+function revealControl(control: HTMLElement | null) {
+  if (!control) return;
+  control.focus({ preventScroll: true });
+  control.scrollIntoView({ block: 'center', behavior: 'instant' });
+}
 type CompletionFilter = 'all' | 'remaining' | 'completed';
 
 export const WalkthroughChecklist = ({
@@ -490,6 +499,10 @@ export const WalkthroughChecklist = ({
   );
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<CompletionFilter>('all');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const jumpRef = useRef<HTMLSelectElement>(null);
+  const filterToggle = useRef<HTMLButtonElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetBackup, setResetBackup] = useState<ReadonlySet<string> | null>(null);
   const resetTriggerRef = useRef<HTMLButtonElement>(null);
@@ -532,12 +545,22 @@ export const WalkthroughChecklist = ({
     (total, section) => total + section.blocks.filter((block) => block.type === 'checklist').length,
     0,
   );
+  const filtering = !!term || filter !== 'all';
+  const showAll = () => {
+    setFilter('all');
+    setQuery('');
+    requestAnimationFrame(() =>
+      revealControl(filtersOpen ? searchRef.current : filterToggle.current),
+    );
+  };
   const tags = [...new Set(data.items.map((item) => item.tag))];
 
   const jumpToSection = (id: string) => {
     const section = document.getElementById(id);
-    if (section instanceof HTMLDetailsElement) section.open = true;
-    section?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (!(section instanceof HTMLDetailsElement)) return;
+    section.open = true;
+    section.querySelector('summary')?.focus({ preventScroll: true });
+    section.scrollIntoView({ block: 'start', behavior: 'instant' });
     window.history.replaceState(window.history.state, '', `#${id}`);
   };
   const resetActions = (
@@ -546,12 +569,13 @@ export const WalkthroughChecklist = ({
         {!confirmReset && (
           <button
             className="guide-inline-button"
+            aria-label="Reset guide progress…"
             ref={resetTriggerRef}
             type="button"
             disabled={completed === 0}
             onClick={() => setConfirmReset(true)}
           >
-            Reset guide progress…
+            Reset<span className="visually-hidden"> guide progress</span>…
           </button>
         )}
         {resetBackup && (
@@ -604,21 +628,20 @@ export const WalkthroughChecklist = ({
   );
   return (
     <Wrapper className="exp-walkthrough">
-      <span className="guide-eyebrow">Interactive walkthrough</span>
       <h1 className="guide-title" data-block="title" data-enter>
         {data.title}
       </h1>
-      {data.description && <p className="guide-description">{data.description}</p>}
+
       <p className="guide-fallback">
-        You can read the complete guide below. Progress cannot be saved while interactive controls
-        are unavailable.
+        {data.description && <>{data.description} </>}You can read the complete guide below.
+        Progress cannot be saved while interactive controls are unavailable.
       </p>
-      <div className="guide-controls" data-block="guide-controls">
+      <div className="guide-controls" data-block="guide-controls" id="guide-controls">
         <div>
           <div className="guide-progress-label">
-            <span>Overall progress</span>
+            <strong>Progress</strong>
             <span aria-live="polite" aria-atomic="true">
-              {completed} / {data.items.length} ({percent}%)
+              {completed} of {data.items.length} · {percent}%
             </span>
           </div>
           <div
@@ -633,16 +656,61 @@ export const WalkthroughChecklist = ({
             <span className="guide-progress-fill" style={{ width: `${percent}%` }} />
           </div>
         </div>
-        <div className="guide-controls-grid">
+        <div className="guide-tools">
+          <select
+            ref={jumpRef}
+            className="guide-jump"
+            data-focus="guide-jump"
+            aria-label="Jump to section"
+            value=""
+            disabled={!filteredSections.length}
+            onChange={(e) => jumpToSection(e.target.value)}
+          >
+            <option value="" disabled>
+              Jump to…
+            </option>
+            {filteredSections.map((section) => (
+              <option value={section.id} key={section.id}>
+                {section.title}
+              </option>
+            ))}
+          </select>
+          <button
+            className="guide-button"
+            type="button"
+            ref={filterToggle}
+            data-focus="guide-filters"
+            aria-expanded={filtersOpen}
+            aria-controls="guide-filters"
+            onClick={() => {
+              setFiltersOpen(!filtersOpen);
+              if (!filtersOpen) requestAnimationFrame(() => revealControl(searchRef.current));
+            }}
+          >
+            {filtersOpen ? 'Hide filters' : 'Find & filter'}
+          </button>
+        </div>
+        <div
+          className="guide-controls-grid"
+          hidden={!filtersOpen}
+          id="guide-filters"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape' && !query) {
+              setFiltersOpen(false);
+              filterToggle.current?.focus();
+            }
+          }}
+        >
           <label className="guide-field">
             Find a step
             <input
+              ref={searchRef}
               className="guide-input"
               data-focus="search"
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Quest, player, location, or tag…"
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={gameSlug === 'skyrim' ? 'Quest, location or tag' : 'Player, club or tag'}
             />
           </label>
           <label className="guide-field">
@@ -651,82 +719,64 @@ export const WalkthroughChecklist = ({
               className="guide-select"
               data-focus="filter"
               value={filter}
-              onChange={(event) => setFilter(event.target.value as CompletionFilter)}
+              onChange={(e) => setFilter(e.target.value as CompletionFilter)}
             >
               <option value="all">All steps</option>
               <option value="remaining">Remaining</option>
               <option value="completed">Completed</option>
             </select>
           </label>
-          <label className="guide-field">
-            Jump to section
-            <select
-              className="guide-select"
-              value=""
-              onChange={(event) => jumpToSection(event.target.value)}
-            >
-              <option value="" disabled>
-                Choose…
-              </option>
-              {filteredSections.map((section) => (
-                <option key={section.id} value={section.id}>
-                  {section.title}
-                </option>
-              ))}
-            </select>
-          </label>
         </div>
-        <div className="guide-state">
-          <span role="status">
-            {matchingItems} of {data.items.length} steps shown
-          </span>
-          {(query || filter !== 'all') && (
-            <button
-              className="guide-inline-button"
-              type="button"
-              onClick={() => {
-                setQuery('');
-                setFilter('all');
-              }}
-            >
-              Clear filters
-            </button>
-          )}
-          <span>
-            {progress.status === 'memory'
-              ? 'Saving is unavailable. Progress is kept for this visit.'
-              : progress.status === 'loading'
-                ? 'Loading saved progress…'
-                : 'Progress saved in this browser.'}
-          </span>
-        </div>
-        {resetActions}
-      </div>
-      <details className="guide-key">
-        <summary>Guide and annotation key</summary>
-        <p>
-          Each step has a category label. Check a step when you complete it. Your progress is shared
-          across themes and saved only in this browser.
-        </p>
-        <div className="guide-key-tags">
-          {tags.map((tag) => (
-            <span className="guide-tag" key={tag}>
-              {tag}
+        {filtering && (
+          <div className="guide-state">
+            <span role="status">
+              {matchingItems} of {data.items.length} steps shown
             </span>
-          ))}
+            {matchingItems > 0 && (
+              <button className="guide-inline-button" type="button" onClick={showAll}>
+                Clear filters
+              </button>
+            )}
+          </div>
+        )}
+        <div className="guide-actions">
+          <details className="guide-key">
+            <summary>Guide notes</summary>
+            {data.description && <p className="guide-description">{data.description}</p>}
+            <p>
+              Tick a step to mark it complete.{' '}
+              {progress.status === 'memory'
+                ? 'Progress lasts for this visit.'
+                : 'Your progress stays in this browser across themes.'}
+              The labels show the type of step.
+            </p>
+            <div className="guide-key-tags">
+              {tags.map((tag) => (
+                <span className="guide-tag" key={tag}>
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </details>
+          {resetActions}
         </div>
-      </details>
+        {progress.status === 'memory' && (
+          <p role="status">Saving is unavailable. Progress is kept for this visit.</p>
+        )}
+      </div>
       {matchingItems === 0 && (
         <div className="guide-empty">
-          <p>No steps match these filters.</p>
-          <button
-            type="button"
-            className="guide-inline-button"
-            onClick={() => {
-              setQuery('');
-              setFilter('all');
-            }}
-          >
+          <p>
+            {term
+              ? 'No steps match these filters.'
+              : filter === 'completed'
+                ? 'No steps completed yet.'
+                : 'All steps complete.'}
+          </p>
+          {filteredSections.length > 0 && (
+            <p>Reference notes are shown below. They don’t count towards progress.</p>
+          )}
+          <button type="button" className="guide-inline-button" onClick={showAll}>
             Show all steps
           </button>
         </div>
@@ -746,7 +796,7 @@ export const WalkthroughChecklist = ({
             id={section.id}
             open
           >
-            <summary data-block={section.id}>
+            <summary data-block={section.id} data-focus={section.id + '-summary'}>
               <h2>{section.title}</h2>
               {sectionItems.length > 0 && (
                 <span
@@ -790,17 +840,24 @@ export const WalkthroughChecklist = ({
                       {inline(block.text)}
                     </p>
                   );
-                if (block.type === 'ordered-list')
+                if (block.type === 'ordered-list' || block.type === 'bullet-list') {
+                  const List = block.type === 'ordered-list' ? 'ol' : 'ul';
                   return (
-                    <ol className="guide-ordered-list" key={blockIndex}>
+                    <List className="guide-ordered-list" key={blockIndex}>
                       {block.items.map((item, index) => (
                         <li key={index}>{inline(item)}</li>
                       ))}
-                    </ol>
+                    </List>
                   );
+                }
                 if (block.type === 'table')
                   return (
-                    <div className="guide-table-scroll" key={blockIndex}>
+                    <OverflowRegion
+                      kind="table"
+                      className="guide-table-scroll"
+                      label={section.title + ' reference table'}
+                      key={blockIndex}
+                    >
                       <table>
                         <caption>{section.title} / reference table</caption>
                         <thead>
@@ -822,10 +879,24 @@ export const WalkthroughChecklist = ({
                           ))}
                         </tbody>
                       </table>
-                    </div>
+                    </OverflowRegion>
                   );
                 return null;
               })}
+              <button
+                className="guide-inline-button guide-back enhance"
+                type="button"
+                onClick={() => {
+                  revealControl(jumpRef.current);
+                  window.history.replaceState(
+                    window.history.state,
+                    '',
+                    location.pathname + location.search,
+                  );
+                }}
+              >
+                ↑ Guide controls
+              </button>
             </div>
           </details>
         );

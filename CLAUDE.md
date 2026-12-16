@@ -11,7 +11,7 @@ pnpm lint      # Run ESLint
 pnpm format    # Run Prettier (auto-fix)
 ```
 
-No test suite exists in this project.
+Run `pnpm test` for the catalogue, parser, navigation and progress tests. Also run `pnpm lint`, `pnpm exec tsc --noEmit`, then `pnpm build`. Against a separately running local production server, use `AUDIT_ORIGIN=http://127.0.0.1:3000 node scripts/audit-content.mjs` with the correct port.
 
 ## Architecture
 
@@ -24,29 +24,15 @@ Blog posts and project pages are stored as Markdown files in `public/docs/`. Pag
 1. Create a `.md` file in `public/docs/blog/` or `public/docs/projects/`
 2. Create a corresponding page in `pages/blog/` or `pages/projects/` that reads the file via `getStaticProps`
 
-### Key components
+3. Add the entry once to the appropriate list in `data/site.ts`. Include an ISO writing date and keep the writing list in newest-first order. A post can ship without art. Review its title, description, link and return from each theme's homepage and Writing index.
+4. Walkthroughs use `pages/walkthroughs/[game].tsx`, `public/docs/walkthroughs/` and `walkthroughEntries`. A category and the instruction text determine each saved step ID. Never regenerate `data/legacy-walkthrough-progress.json`. Test changes against disposable progress fixtures.
 
-- `Page` — routes to a per-theme **Layout Shell** via an exhaustive `ThemeSlug` switch
-- `Markdown` — renders markdown string via `react-markdown` with custom styled-component overrides for all heading/paragraph/code/list elements; uses `react-syntax-highlighter` (Prism, a11yDark theme) for code blocks
-- `Typography` — base text component with variants (`h1`, `h2`, `h3`, `body`)
+### Active reading architecture
 
-### Theme system
-
-Seven switchable themes (Solarized Dark default, Cyberpunk, Windows 98, GeoCities, Bauhaus, Futurism, Synthwave), persisted to localStorage via `styles/ThemeContext.tsx`. Architecture per **ADR-0001** (`docs/adr/`):
-
-- **Tokens**: pure data in `styles/themes/*.ts` (`Theme` interface in `styles/theme.types.ts`)
-- **Variants**: per-component `Record<ThemeSlug, css>` maps in `.variants.ts` files alongside components
-- **Layout Shells**: per-theme page structure in `components/layouts/`, routed by `components/Page/index.tsx`
-- **Theme components**: stateful theme-specific components in `components/themes/<slug>/` (boot sequence, taskbar, outrun scene, etc.)
-- **Globals**: overlays/keyframes/cursors in `styles/globalVariants.ts` via `components/ThemeGlobalStyles.tsx`
-
-`THEMES.md` is the behavior manifest — update it when a theme's behavior changes. `CONTEXT.md` defines the domain vocabulary (Theme Variant, Layout Shell, Theme Component). All animation must respect `prefers-reduced-motion` (CSS media query, or `hooks/useReducedMotion.ts` for JS).
-
-### Styling
-
-- `styled-components` with SSR enabled via `next.config.js` compiler option
-- Responsive breakpoints (`size`) in `styles/variables.ts`; colors live in the theme system
-- Global CSS in `styles/globals.css`; Fira Code is the default site font (per-theme fonts vary)
+- `PairApp` and `PairShell` persist above Pages Router navigation. `Page` holds routed content. `components/pair/registry.ts` and the pre-paint script resolve a temporary world link, saved preference or Side by side. The active seven-theme behaviour is documented in [THEMES.md](THEMES.md). ADR-0001 describes the earlier architecture.
+- Keep `components/pair/position.ts` and `visit.ts` in sync with document anchors, focused controls and history. The reading container is the page or WordPad’s nested pane. Keep focus on screen when filtering or changing section. Respect system and site motion reduction.
+- The public styles in `public/pair/` are loaded through `_document.tsx`. The catalogue stylesheet follows each theme. Preserve the reviewed reading layouts and scope changes to the relevant page types.
+- `components/Markdown` renders server-readable documents, tables, maths and code. Elm highlighting is optional. `OverflowRegion` keeps horizontal movement local. `WalkthroughChecklist` owns filtering and progress, with stable instruction IDs from `lib/walkthrough.ts`.
 
 ### Linting / formatting
 

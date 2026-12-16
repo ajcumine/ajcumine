@@ -140,6 +140,31 @@ export function Covers({ show }: { show: Show }) {
     </div>
   );
 }
+// Print a reading list instead of the overlapping desktop windows.
+export function PrintIndex() {
+  return (
+    <div className="print-index">
+      <strong>Andy Cumine</strong>
+      <p>ajcumine.com</p>
+      {[
+        { name: 'Writing', entries: writingEntries },
+        { name: 'Projects', entries: projectEntries },
+        { name: 'Walkthroughs', entries: walkthroughEntries },
+      ].map(({ name, entries }) => (
+        <section key={name}>
+          <h2>{name}</h2>
+          {entries.map((e) => (
+            <p key={e.href}>
+              <b>{e.title}</b>
+              <br />
+              ajcumine.com{e.href}
+            </p>
+          ))}
+        </section>
+      ))}
+    </div>
+  );
+}
 export function Footer() {
   return (
     <footer className="wrap side">
@@ -149,6 +174,7 @@ export function Footer() {
         <Link href="/walkthroughs">Walkthroughs</Link>
         <Link href="/work">Work &amp; ideas</Link>
         <Link href="/life">Life &amp; side quests</Link>
+        <Link href="/colophon">About this site</Link>
       </nav>
     </footer>
   );
