@@ -81,7 +81,7 @@ export function Article({
         )}
         {list.length > 0 && (
           <details
-            className="sheet-only sheet-contents"
+            className="sheet-contents"
             onKeyDown={(event) => {
               if (event.key === 'Escape' && event.currentTarget.open) {
                 event.currentTarget.open = false;
@@ -89,7 +89,10 @@ export function Article({
               }
             }}
           >
-            <summary data-focus="sheet-contents">In this article</summary>
+            <summary data-focus="sheet-contents">
+              <span className="sheet-only">In this article</span>
+              <span className="wave-only">Sections in this piece</span>
+            </summary>
             <ol>
               {list.map((c) => (
                 <li key={c.id}>

@@ -16,6 +16,7 @@ import {
   simple,
   swap,
   solar,
+  synth,
   windows,
   type Settings,
   type World,
@@ -73,6 +74,7 @@ export const useVisit = () =>
 const entries = new Map<string, Entry>();
 const positions = new Map<string, Position>();
 let signalOpener = '',
+  waveOpener = '',
   sheetOpener = '';
 const uid = () => Math.random().toString(36).slice(2);
 const page = () => location.pathname;
@@ -106,7 +108,8 @@ function settle(position?: Position, fragment = '') {
       current.world === bauhaus ||
       current.world === cyberpunk ||
       current.world === swap ||
-      current.world === solar) &&
+      current.world === solar ||
+      current.world === synth) &&
     fragment &&
     document.getElementById(fragment);
   if (target) {
@@ -279,17 +282,19 @@ export function switchTo(world: World) {
   clean(true);
   const ok = write('site-theme', world);
   const name =
-    world === solar
-      ? 'Solarized'
-      : world === swap
-        ? 'The Swap Sheet'
-        : world === cyberpunk
-          ? 'Cyberpunk'
-          : world === bauhaus
-            ? 'Bauhaus'
-            : world === simple
-              ? 'Side by side'
-              : 'Windows 98';
+    world === synth
+      ? 'Synthwave'
+      : world === solar
+        ? 'Solarized'
+        : world === swap
+          ? 'The Swap Sheet'
+          : world === cyberpunk
+            ? 'Cyberpunk'
+            : world === bauhaus
+              ? 'Bauhaus'
+              : world === simple
+                ? 'Side by side'
+                : 'Windows 98';
   apply({
     id: uid(),
     world,
@@ -325,6 +330,7 @@ export function reopen(href: string) {
 }
 // Explorer folders share the homepage URL but have independent scroll panes.
 function positionKey(world: World) {
+  if (path === '/' && world === synth) return 'synth:home';
   if (path === '/' && world === solar) return 'solar:home';
   if (path === '/' && world === swap) return 'sheet:home';
   if (path === '/' && world === cyberpunk) return 'signal:home';
@@ -354,7 +360,8 @@ function enter(entry?: Entry, first = false) {
   const returningHome =
     path === '/' &&
     previous === world &&
-    (((world === cyberpunk || world === swap || world === solar) && from !== '/') ||
+    (((world === cyberpunk || world === swap || world === solar || world === synth) &&
+      from !== '/') ||
       (world === bauhaus && writingRoute(from, path)) ||
       (world === windows && from !== '/'));
   const position =
@@ -426,11 +433,13 @@ function enter(entry?: Entry, first = false) {
   }
   settle(position, fragment);
   const returningLink =
-    returningHome && current.world === swap
-      ? sheetOpener
-      : returningHome && current.world === cyberpunk
-        ? signalOpener
-        : '';
+    returningHome && current.world === synth
+      ? waveOpener
+      : returningHome && current.world === swap
+        ? sheetOpener
+        : returningHome && current.world === cyberpunk
+          ? signalOpener
+          : '';
   if (!first)
     focusAt(
       entry?.focus ||
@@ -483,11 +492,13 @@ export function start(router: NextRouter) {
     }, 100);
   };
   function leave() {
+    if (current.world === synth) window.dispatchEvent(new Event('strings:leave'));
     if (current.world === solar) window.dispatchEvent(new Event('pen:checkpoint'));
     interrupt();
     if (path === page() && !journey()?.busy()) {
       const entry = snapshot();
       store(entry);
+      if (path === '/' && current.world === synth) waveOpener = entry.focus || '';
       if (path === '/' && current.world === swap) sheetOpener = entry.focus || '';
       if (path === '/' && current.world === cyberpunk) signalOpener = entry.focus || '';
       if (entry.position) positions.set(positionKey(current.world), entry.position);
@@ -551,7 +562,7 @@ export function start(router: NextRouter) {
     }
     if (
       ((current.world === cyberpunk && link.closest('.reading-aside')) ||
-        (current.world === swap && panel) ||
+        ((current.world === swap || current.world === synth) && panel) ||
         (current.world === solar && link.closest('.readingnav'))) &&
       !reduced()
     ) {
@@ -588,7 +599,8 @@ export function start(router: NextRouter) {
       (current.world !== simple &&
         current.world !== cyberpunk &&
         current.world !== swap &&
-        current.world !== solar) ||
+        current.world !== solar &&
+        current.world !== synth) ||
       event.button ||
       event.ctrlKey ||
       event.metaKey ||
@@ -599,7 +611,7 @@ export function start(router: NextRouter) {
     if (event.target instanceof Element)
       event.target
         .closest<HTMLElement>(
-          '.solar-only a,.solar-document .exp-content-link, .sheet-only a, .sheet-reader .exp-content-link, .signal-only a, .signal-page .exp-content-link, .covers a, .shelves a, [data-collection] .exp-content-link',
+          '.wave-only a, .wave-paper .exp-content-link, .solar-only a,.solar-document .exp-content-link, .sheet-only a, .sheet-reader .exp-content-link, .signal-only a, .signal-page .exp-content-link, .covers a, .shelves a, [data-collection] .exp-content-link',
         )
         ?.focus({ preventScroll: true });
   };

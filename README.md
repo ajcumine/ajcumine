@@ -1,6 +1,6 @@
 # Andy Cumine
 
-A personal website with equal room for professional work and personal interests. New visits start in Side by side. Windows 98 opens documents in WordPad. Bauhaus presents the writing as a magazine with a chapter index. Cyberpunk pairs an illustrated city with a catalogue of writing and personal work. The Swap Sheet has two wooden stamps, a visitor slip and a complete post list. Solarized opens an editable drawing workspace with a searchable Explorer. Synthwave remains a preview.
+A personal website with equal room for professional work and personal interests. New visits start in Side by side. Windows 98 opens documents in WordPad. Bauhaus presents the writing as a magazine with a chapter index. Cyberpunk pairs an illustrated city with a catalogue of writing and personal work. The Swap Sheet has two wooden stamps, a visitor slip and a complete post list. Solarized opens an editable drawing workspace with a searchable Explorer. Synthwave turns the road into a playable instrument above the writing and personal projects.
 
 Built with Next.js Pages Router, React, TypeScript, styled-components, and local fonts/assets. All published articles, projects, and walkthroughs keep their existing URLs.
 

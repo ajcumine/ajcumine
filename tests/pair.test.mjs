@@ -12,7 +12,7 @@ const compiled = ts.transpileModule(code, {
 const { choices, connected, isConnected, earlyScript, resolveWorld } = await import(
   'data:text/javascript;base64,' + Buffer.from(compiled).toString('base64')
 );
-test('only the six connected worlds are selectable', () => {
+test('all seven worlds are selectable', () => {
   const names = choices.map(([slug]) => slug);
   assert.deepEqual(names, [
     'side-by-side',
@@ -23,7 +23,7 @@ test('only the six connected worlds are selectable', () => {
     'solarized-dark',
     'synthwave',
   ]);
-  assert.deepEqual(connected, names.slice(0, 6));
+  assert.deepEqual(connected, names);
   assert.deepEqual(names.filter(isConnected), connected);
   for (const slug of [null, 'windows98', 'windows-98', 'futurism', 'bad', ...names])
     assert.equal(
@@ -31,7 +31,8 @@ test('only the six connected worlds are selectable', () => {
       slug === 'bauhaus' ||
         slug === 'cyberpunk' ||
         slug === 'geocities' ||
-        slug === 'solarized-dark'
+        slug === 'solarized-dark' ||
+        slug === 'synthwave'
         ? slug
         : ['windows98', 'windows-98'].includes(slug)
           ? 'windows-98'
@@ -50,7 +51,8 @@ test('pre-paint resolution honours links and storage denial without writing', ()
     ['windows-98', '?world=futurism', 'side-by-side'],
     ['solarized-dark', '', 'solarized-dark'],
     ['geocities', '?world=solarized-dark', 'solarized-dark'],
-    ['synthwave', '', 'side-by-side'],
+    ['synthwave', '', 'synthwave'],
+    ['geocities', '?world=synthwave', 'synthwave'],
     [null, '?world=windows98', 'windows-98'],
     [null, '', 'side-by-side'],
   ]) {
@@ -78,7 +80,7 @@ test('pre-paint resolution honours links and storage denial without writing', ()
     assert.equal(root.dataset.theme, expected);
     assert.deepEqual(
       hints.map((h) => [h.tag, h.rel, h.as, h.crossOrigin, h.href]),
-      expected === 'cyberpunk'
+      expected === 'cyberpunk' || expected === 'synthwave'
         ? [['link', 'preload', 'font', 'anonymous', '/pair/signal/barlow-800.woff2']]
         : [],
     );
