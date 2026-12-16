@@ -14,12 +14,12 @@ export default function Colophon() {
           This is Andy Cumine&apos;s personal website. Professional writing, projects and personal
           interests share a home here.
         </p>
-        <h2>Three ways to read</h2>
+        <h2>Four ways to read</h2>
         <p>
           Side by side opens straight into my writing and projects. Windows 98 puts them on a
           desktop where you can open a document in WordPad. Bauhaus lays out my writing like a
-          magazine, with a chapter index for each article. Choose Themes to switch while reading.
-          The other four designs are previews.
+          magazine, with a chapter index for each article. Cyberpunk puts the stories on a city
+          street. Choose Themes to switch while reading. The other three designs are previews.
         </p>
         <p>
           Your browser remembers the theme you choose. A link to a particular theme opens it for
@@ -34,6 +34,7 @@ export default function Colophon() {
         <p>
           The site follows your system&apos;s reduced motion preference. You can also reduce motion
           in Reading options, in Display Properties on the desktop or with Reduce motion in Bauhaus.
+          In Cyberpunk, open Themes and select Reduce motion.
         </p>
         <h2>Walkthrough progress</h2>
         <p>
@@ -43,7 +44,7 @@ export default function Colophon() {
         <h2>Credits</h2>
         <p>
           The text uses <a href="https://github.com/googlefonts/dm-fonts">DM Sans</a>. Bauhaus also
-          uses Space Mono for labels. The desktop
+          uses Space Mono for labels. Cyberpunk uses Barlow Condensed and Space Mono. The desktop
           uses{' '}
           <a href="https://fontstruct.com/fontstructions/show/1384746/ms-sans-serif">
             MS Sans Serif by lou

@@ -5,10 +5,11 @@ import { useRouter } from 'next/router';
 
 import { getEntryForPath } from '../../data/site';
 import { EditionHeader, EditionPages } from '../edition/Edition';
+import { SignalHeader, SignalHome, SignalReader } from '../signal/Signal';
 
 import { Chooser } from './Chooser';
 import { Explorer, Taskbar } from './Desktop';
-import { bauhaus, simple, windows } from './registry';
+import { bauhaus, cyberpunk, simple, windows } from './registry';
 import { Covers, Footer, Mast } from './Side';
 import { rememberFocus, switchTo, useVisit } from './visit';
 
@@ -59,7 +60,15 @@ export function PairShell({ title, children }: React.PropsWithChildren<{ title?:
         <meta name="twitter:card" content="summary" />
         <meta
           name="theme-color"
-          content={world === bauhaus ? '#eee9dd' : world === windows ? '#008080' : '#fffdf6'}
+          content={
+            world === cyberpunk
+              ? '#f5fb26'
+              : world === bauhaus
+                ? '#eee9dd'
+                : world === windows
+                  ? '#008080'
+                  : '#fffdf6'
+          }
         />
         {router.pathname === '/404' && <meta name="robots" content="noindex" />}
       </Head>
@@ -84,14 +93,18 @@ export function PairShell({ title, children }: React.PropsWithChildren<{ title?:
         <button className="skip win" onClick={() => show()}>
           Themes
         </button>
+        <SignalHeader show={show} />
         <EditionHeader path={path} show={show} />
         <Mast home={home} show={show} />
         <main id="main-content" tabIndex={-1} className="w98-desktop">
           <Explorer home={home} show={show} />
           {home && <Covers show={show} />}
-          <EditionPages path={path} show={show}>
-            {children}
-          </EditionPages>
+          {home && <SignalHome />}
+          <SignalReader path={path}>
+            <EditionPages path={path} show={show}>
+              {children}
+            </EditionPages>
+          </SignalReader>
         </main>
         <Taskbar home={home} show={show} />
         <Footer />

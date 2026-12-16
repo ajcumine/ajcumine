@@ -3,6 +3,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   bauhaus,
   choices,
+  cyberpunk,
   defaults,
   isConnected,
   simple,
@@ -188,16 +189,24 @@ export function Chooser({
       setLoading(true);
       const image = new Image();
       image.src =
-        world === bauhaus
-          ? '/pair/edition-mark.svg'
-          : world === windows
-            ? '/pair/icons/start-16.png'
-            : '/pair/pen.svg';
+        world === cyberpunk
+          ? '/pair/signal/district-environment.png'
+          : world === bauhaus
+            ? '/pair/edition-mark.svg'
+            : world === windows
+              ? '/pair/icons/start-16.png'
+              : '/pair/pen.svg';
       let timeout = 0;
       try {
         const type = document.fonts
           .load(
-            world === bauhaus ? '550 42px Edition' : world === windows ? '11px Win98UI' : '18px DM',
+            world === cyberpunk
+              ? '800 48px SignalDisplay'
+              : world === bauhaus
+                ? '550 42px Edition'
+                : world === windows
+                  ? '11px Win98UI'
+                  : '18px DM',
           )
           .catch(() => []);
         await Promise.race([
@@ -397,6 +406,16 @@ export function Chooser({
                       ? 'Storage is unavailable. Changes last for this visit.'
                       : 'Choosing a theme remembers it in this browser.'}
                   </p>
+                  {state.world === cyberpunk && (
+                    <label className="signal-motion">
+                      <input
+                        type="checkbox"
+                        checked={!state.settings.motion}
+                        onChange={(event) => settings({ motion: !event.target.checked })}
+                      />{' '}
+                      Reduce motion
+                    </label>
+                  )}
                   {actions}
                   <CopyLinks />
                 </>

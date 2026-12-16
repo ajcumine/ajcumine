@@ -4,11 +4,13 @@ import type { NextRouter } from 'next/router';
 
 import { journey, feature } from '../edition/journey';
 import { mountWriting, writingRoute } from '../edition/writing';
+import { mountCut } from '../signal/cut';
 
 import { capture, focusAt, focusKey, restore, viewport, type Position } from './position';
 import {
   bauhaus,
   connected,
+  cyberpunk,
   defaults,
   resolveWorld,
   simple,
@@ -50,6 +52,7 @@ const base: State = {
   memory: false,
 };
 let current = base;
+let signal: ReturnType<typeof mountCut> | undefined;
 let writing: ReturnType<typeof mountWriting> | undefined;
 const listeners = new Set<() => void>();
 const subscribe = (fn: () => void) => {
@@ -66,6 +69,7 @@ export const useVisit = () =>
   );
 const entries = new Map<string, Entry>();
 const positions = new Map<string, Position>();
+let signalOpener = '';
 const uid = () => Math.random().toString(36).slice(2);
 const page = () => location.pathname;
 let path = '',
@@ -94,7 +98,9 @@ function settle(position?: Position, fragment = '') {
   // on a timer. During history restoration align that scroll with the saved
   // line, even if the reader stopped halfway through a chapter movement.
   const target =
-    (position || current.world === bauhaus) && fragment && document.getElementById(fragment);
+    (position || current.world === bauhaus || current.world === cyberpunk) &&
+    fragment &&
+    document.getElementById(fragment);
   if (target) {
     const paneTop = viewport().pane?.getBoundingClientRect().top || 0;
     const margin = target.getBoundingClientRect().top - paneTop;
@@ -163,7 +169,12 @@ function snapshot(position = capture(), focus = lastFocus || focusKey()): Entry 
   return entry;
 }
 function store(entry = snapshot()) {
-  if (current.ready && path === page()) history.replaceState({ ...history.state, pair: entry }, '');
+  if (!current.ready || path !== page()) return;
+  // Replaying a history entry also fires scroll events. Avoid spending
+  // WebKit's history write budget on a position we have already recorded.
+  const state = history.state;
+  if (state?.pair?.id === entry.id && JSON.stringify(state.pair) === JSON.stringify(entry)) return;
+  history.replaceState({ ...state, pair: entry }, '');
 }
 export function rememberFocus() {
   lastFocus = focusKey();
@@ -173,6 +184,7 @@ export function forgetFocus() {
 }
 export function settings(change: Partial<Settings>) {
   if (change.motion === false) {
+    signal?.stop();
     writing?.stop();
     journey()?.stop();
   }
@@ -233,6 +245,7 @@ function clean(push: boolean) {
   else history.replaceState(state, '', url);
 }
 export function switchTo(world: World) {
+  signal?.stop();
   writing?.stop();
   interrupt();
   journey()?.stop();
@@ -245,7 +258,14 @@ export function switchTo(world: World) {
   store(snapshot(position, focus));
   clean(true);
   const ok = write('site-theme', world);
-  const name = world === bauhaus ? 'Bauhaus' : world === simple ? 'Side by side' : 'Windows 98';
+  const name =
+    world === cyberpunk
+      ? 'Cyberpunk'
+      : world === bauhaus
+        ? 'Bauhaus'
+        : world === simple
+          ? 'Side by side'
+          : 'Windows 98';
   apply({
     id: uid(),
     world,
@@ -276,6 +296,7 @@ export function reopen(href: string) {
 }
 // Explorer folders share the homepage URL but have independent scroll panes.
 function positionKey(world: World) {
+  if (path === '/' && world === cyberpunk) return 'signal:home';
   return path === '/' && world === windows ? 'explorer:' + current.folder : path;
 }
 function updatePath(next: string) {
@@ -302,7 +323,9 @@ function enter(entry?: Entry, first = false) {
   const returningHome =
     path === '/' &&
     previous === world &&
-    ((world === bauhaus && writingRoute(from, path)) || (world === windows && from !== '/'));
+    ((world === cyberpunk && from !== '/') ||
+      (world === bauhaus && writingRoute(from, path)) ||
+      (world === windows && from !== '/'));
   const position =
     entry?.position ??
     (reopening === path || returningHome ? positions.get(positionKey(world)) : undefined);
@@ -318,6 +341,8 @@ function enter(entry?: Entry, first = false) {
 
   const fragment = location.hash.slice(1);
   const edition = current.world === bauhaus;
+  const cut = current.world === cyberpunk && previous === cyberpunk && !first && from !== path;
+  if (!cut) signal?.stop();
   const through = edition && previous === bauhaus && !first;
   // Preserve the source line on a history return. Chapter-to-chapter
   // history uses the same easing as a direct selection.
@@ -368,9 +393,15 @@ function enter(entry?: Entry, first = false) {
     });
   }
   settle(position, fragment);
+  const returningLink = returningHome && current.world === cyberpunk ? signalOpener : '';
   if (!first)
-    focusAt(entry?.focus || (path === '/' && current.world === windows ? current.selected : ''));
+    focusAt(
+      entry?.focus ||
+        returningLink ||
+        (path === '/' && current.world === windows ? current.selected : ''),
+    );
   store(snapshot(position ?? capture(), entry?.focus));
+  if (cut) signal?.arrive(from, path, current.id, !!entry, entry?.focus || returningLink);
   if (through) writing?.arrive(from, path, entry?.focus || '', current.id, !!entry);
   else writing?.stop();
 }
@@ -399,6 +430,7 @@ export function start(router: NextRouter) {
   // anchor captured by the head script, keeping the current preferences.
   const initial =
     history.state?.pair ?? (boot?.entry?.world === current.world ? boot.entry : undefined);
+  signal = mountCut(() => current.world === cyberpunk && !reduced());
   writing = mountWriting(() => current.world === bauhaus && !reduced());
   enter(initial, true);
   let popping: Entry | undefined;
@@ -418,6 +450,7 @@ export function start(router: NextRouter) {
     if (path === page() && !journey()?.busy()) {
       const entry = snapshot();
       store(entry);
+      if (path === '/' && current.world === cyberpunk) signalOpener = entry.focus || '';
       if (entry.position) positions.set(positionKey(current.world), entry.position);
     }
     lastFocus = '';
@@ -461,6 +494,12 @@ export function start(router: NextRouter) {
     const element = id && document.getElementById(id);
     if (!element || !id) return;
     event.preventDefault();
+    const panel = link.closest<HTMLDetailsElement>('.signal-chapters');
+    if (panel) {
+      // Store the visible opener so Back returns to the closed menu.
+      panel.open = false;
+      panel.querySelector('summary')?.focus({ preventScroll: true });
+    }
     leave();
     const as = location.pathname + location.search + '#' + id;
     if (location.hash !== '#' + id) {
@@ -469,6 +508,27 @@ export function start(router: NextRouter) {
     }
     if (journey()?.goSection(id)) {
       store();
+      return;
+    }
+    if (current.world === cyberpunk && link.closest('.reading-aside') && !reduced()) {
+      const start = scrollY;
+      const end = start + element.getBoundingClientRect().top - viewport().top - 16;
+      const duration = Math.min(880, 390 + Math.abs(end - start) * 0.105);
+      const began = performance.now();
+      let frame = 0;
+      animation(() => cancelAnimationFrame(frame));
+      element.focus({ preventScroll: true });
+      const move = (now: number) => {
+        const p = Math.min(1, Math.max(0, (now - began) / duration));
+        window.scrollTo({
+          top: start + ((end - start) * (1 - Math.cos(Math.PI * p))) / 2,
+          behavior: 'instant',
+        });
+        if (p < 1) frame = requestAnimationFrame(move);
+        else store();
+      };
+      store();
+      frame = requestAnimationFrame(move);
       return;
     }
     restore(undefined, id);
@@ -481,7 +541,7 @@ export function start(router: NextRouter) {
   // actual opener before the router snapshots the outgoing list.
   const focusLink = (event: MouseEvent) => {
     if (
-      current.world !== simple ||
+      (current.world !== simple && current.world !== cyberpunk) ||
       event.button ||
       event.ctrlKey ||
       event.metaKey ||
@@ -491,7 +551,9 @@ export function start(router: NextRouter) {
       return;
     if (event.target instanceof Element)
       event.target
-        .closest<HTMLElement>('.covers a, .shelves a, [data-collection] .exp-content-link')
+        .closest<HTMLElement>(
+          '.signal-only a, .signal-page .exp-content-link, .covers a, .shelves a, [data-collection] .exp-content-link',
+        )
         ?.focus({ preventScroll: true });
   };
   document.addEventListener('click', focusLink, true);
@@ -502,6 +564,7 @@ export function start(router: NextRouter) {
     pendingPath = routePath(url);
   };
   const beforeCommit = (url: string) => {
+    signal?.leave(path, routePath(url), focusKey(), current.id);
     writing?.leave(path, routePath(url), focusKey(), current.id);
   };
   const end = (url: string) => {
@@ -527,6 +590,7 @@ export function start(router: NextRouter) {
         end(url);
         return;
       }
+      signal?.stop();
       writing?.stop();
       pendingPath = '';
     }
@@ -566,6 +630,8 @@ export function start(router: NextRouter) {
     delete runtime.pairPop;
     document.removeEventListener('click', focusLink, true);
     document.removeEventListener('click', onFragment);
+    signal?.dispose();
+    signal = undefined;
     writing?.dispose();
     writing = undefined;
     router.events.off('beforeHistoryChange', beforeCommit);
