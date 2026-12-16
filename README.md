@@ -4,6 +4,10 @@ A personal website with equal room for professional work and personal interests.
 
 Built with Next.js Pages Router, React, TypeScript, styled-components, and local fonts/assets. All published articles, projects, and walkthroughs keep their existing URLs.
 
+## Design and project history
+
+The [private milestones repository](https://github.com/ajcumine/ajcumine-milestones) contains the production plan, design decisions, handovers, reviews, and release records for all seven themes.
+
 ## Development
 
 Use the Node version in `.nvmrc` and the package-manager version in `package.json`.
