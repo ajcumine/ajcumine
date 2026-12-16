@@ -2,6 +2,17 @@ import { journey } from '../edition/journey';
 // The viewport belongs to the current world. Offsets inside a line of text
 // survive rewrapping much better than scroll percentages across the document.
 export function viewport() {
+  if (document.documentElement.dataset.theme === 'cyberpunk') {
+    const top = document.querySelector('.signal-bar')?.getBoundingClientRect().height ?? 0;
+    const chapters = document.querySelector('.signal-chapters')?.getBoundingClientRect().height;
+    return {
+      pane: null,
+      top:
+        top +
+        (chapters ? document.querySelector('.reading-aside')!.getBoundingClientRect().height : 0),
+      y: window.scrollY,
+    };
+  }
   if (document.documentElement.dataset.theme === 'bauhaus') {
     const height = (q: string) => document.querySelector(q)?.getBoundingClientRect().height ?? 0;
     return { pane: null, top: height('.site-header') + height('#receipt'), y: window.scrollY };

@@ -12,7 +12,7 @@ const compiled = ts.transpileModule(code, {
 const { choices, connected, isConnected, earlyScript, resolveWorld } = await import(
   'data:text/javascript;base64,' + Buffer.from(compiled).toString('base64')
 );
-test('only the three connected worlds are selectable', () => {
+test('only the four connected worlds are selectable', () => {
   const names = choices.map(([slug]) => slug);
   assert.deepEqual(names, [
     'side-by-side',
@@ -23,13 +23,13 @@ test('only the three connected worlds are selectable', () => {
     'solarized-dark',
     'synthwave',
   ]);
-  assert.deepEqual(connected, names.slice(0, 3));
+  assert.deepEqual(connected, names.slice(0, 4));
   assert.deepEqual(names.filter(isConnected), connected);
   for (const slug of [null, 'windows98', 'windows-98', 'futurism', 'bad', ...names])
     assert.equal(
       resolveWorld(slug, connected),
-      slug === 'bauhaus'
-        ? 'bauhaus'
+      slug === 'bauhaus' || slug === 'cyberpunk'
+        ? slug
         : ['windows98', 'windows-98'].includes(slug)
           ? 'windows-98'
           : 'side-by-side',
@@ -39,6 +39,8 @@ test('pre-paint resolution honours links and storage denial without writing', ()
   for (const [saved, search, expected] of [
     ['windows98', '', 'windows-98'],
     ['bauhaus', '', 'bauhaus'],
+    ['windows-98', '?world=cyberpunk', 'cyberpunk'],
+    ['cyberpunk', '', 'cyberpunk'],
     ['windows-98', '?world=bauhaus', 'bauhaus'],
     ['windows-98', '?world=futurism', 'side-by-side'],
     ['solarized-dark', '', 'side-by-side'],
@@ -52,9 +54,14 @@ test('pre-paint resolution honours links and storage denial without writing', ()
         return key === 'site-theme' ? saved : null;
       },
     };
+    const hints = [];
     vm.runInNewContext(earlyScript(), {
       window: { addEventListener() {} },
-      document: { documentElement: root },
+      document: {
+        documentElement: root,
+        createElement: (tag) => ({ tag }),
+        head: { append: (node) => hints.push(node) },
+      },
       history: {},
       location: { search },
       URLSearchParams,
@@ -62,6 +69,12 @@ test('pre-paint resolution honours links and storage denial without writing', ()
       sessionStorage: storage,
     });
     assert.equal(root.dataset.theme, expected);
+    assert.deepEqual(
+      hints.map((h) => [h.tag, h.rel, h.as, h.crossOrigin, h.href]),
+      expected === 'cyberpunk'
+        ? [['link', 'preload', 'font', 'anonymous', '/pair/signal/barlow-800.woff2']]
+        : [],
+    );
   }
 });
 

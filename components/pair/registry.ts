@@ -7,12 +7,13 @@ export const choices = [
   ['solarized-dark', 'Solarized'],
   ['synthwave', 'Synthwave'],
 ] as const;
-export type World = (typeof choices)[0 | 1 | 2][0];
+export type World = (typeof choices)[0 | 1 | 2 | 3][0];
 export type Choice = (typeof choices)[number][0];
 export const simple = choices[0][0],
   windows = choices[1][0],
-  bauhaus = choices[2][0];
-export const connected: readonly World[] = [simple, windows, bauhaus];
+  bauhaus = choices[2][0],
+  cyberpunk = choices[3][0];
+export const connected: readonly World[] = [simple, windows, bauhaus, cyberpunk];
 export const isConnected = (id: Choice): id is World => connected.some((world) => world === id);
 
 // Self-contained so exactly the same resolver can run before CSS and React.
@@ -94,6 +95,16 @@ function bootstrap(
     if (points.includes(w.points)) prefs.points = w.points;
   } catch {
     /* Safe defaults for corrupt optional settings. */
+  }
+  // Load the diagonal titles before first paint without charging other worlds for them.
+  if (theme === 'cyberpunk') {
+    const font = document.createElement('link');
+    font.rel = 'preload';
+    font.as = 'font';
+    font.type = 'font/woff2';
+    font.crossOrigin = 'anonymous';
+    font.href = '/pair/signal/barlow-800.woff2';
+    document.head.append(font);
   }
   root.dataset.theme = theme;
   root.dataset.motion = prefs.motion ? 'on' : 'off';
