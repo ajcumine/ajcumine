@@ -8,6 +8,7 @@ import {
   isConnected,
   simple,
   swap,
+  solar,
   windows,
   type Choice,
   type World,
@@ -190,15 +191,17 @@ export function Chooser({
       setLoading(true);
       const image = new Image();
       image.src =
-        world === swap
-          ? '/pair/swap/bug-process.png'
-          : world === cyberpunk
-            ? '/pair/signal/district-environment.png'
-            : world === bauhaus
-              ? '/pair/edition-mark.svg'
-              : world === windows
-                ? '/pair/icons/start-16.png'
-                : '/pair/pen.svg';
+        world === solar
+          ? '/pair/solar/plot-bug-process.png'
+          : world === swap
+            ? '/pair/swap/bug-process.png'
+            : world === cyberpunk
+              ? '/pair/signal/district-environment.png'
+              : world === bauhaus
+                ? '/pair/edition-mark.svg'
+                : world === windows
+                  ? '/pair/icons/start-16.png'
+                  : '/pair/pen.svg';
       let timeout = 0;
       try {
         const type = document.fonts
@@ -419,7 +422,7 @@ export function Chooser({
                       ? 'Storage is unavailable. Changes last for this visit.'
                       : 'Choosing a theme remembers it in this browser.'}
                   </p>
-                  {(state.world === cyberpunk || state.world === swap) && (
+                  {(state.world === cyberpunk || state.world === swap || state.world === solar) && (
                     <label className="signal-motion">
                       <input
                         type="checkbox"

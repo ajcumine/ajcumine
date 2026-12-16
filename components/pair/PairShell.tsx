@@ -6,11 +6,14 @@ import { useRouter } from 'next/router';
 import { getEntryForPath } from '../../data/site';
 import { EditionHeader, EditionPages } from '../edition/Edition';
 import { SignalHeader, SignalHome, SignalReader } from '../signal/Signal';
+import { Plot } from '../solar/Plot';
+import { Reader } from '../solar/Reader';
+import { Workspace } from '../solar/Workspace';
 import { SheetBar, SheetHome, SheetReader } from '../swap/Sheet';
 
 import { Chooser } from './Chooser';
 import { Explorer, Taskbar } from './Desktop';
-import { bauhaus, cyberpunk, simple, swap, windows } from './registry';
+import { bauhaus, cyberpunk, simple, solar, swap, windows } from './registry';
 import { Covers, Footer, Mast } from './Side';
 import { rememberFocus, switchTo, useVisit } from './visit';
 
@@ -26,6 +29,7 @@ export function PairShell({ title, children }: React.PropsWithChildren<{ title?:
     return () => observer.disconnect();
   }, []);
   const home = path === '/';
+  const editorPath = router.pathname === '/404' ? '/404' : path;
   const entry = getEntryForPath(path),
     name =
       title ||
@@ -62,15 +66,17 @@ export function PairShell({ title, children }: React.PropsWithChildren<{ title?:
         <meta
           name="theme-color"
           content={
-            world === swap
-              ? '#fff2cd'
-              : world === cyberpunk
-                ? '#f5fb26'
-                : world === bauhaus
-                  ? '#eee9dd'
-                  : world === windows
-                    ? '#008080'
-                    : '#fffdf6'
+            world === solar
+              ? '#002b36'
+              : world === swap
+                ? '#fff2cd'
+                : world === cyberpunk
+                  ? '#f5fb26'
+                  : world === bauhaus
+                    ? '#eee9dd'
+                    : world === windows
+                      ? '#008080'
+                      : '#fffdf6'
           }
         />
         {router.pathname === '/404' && <meta name="robots" content="noindex" />}
@@ -96,6 +102,7 @@ export function PairShell({ title, children }: React.PropsWithChildren<{ title?:
         <button className="skip win" onClick={() => show()}>
           Themes
         </button>
+        <Workspace key={editorPath} path={editorPath} show={show} />
         <SheetBar path={path} show={show} />
         <SignalHeader show={show} />
         <EditionHeader path={path} show={show} />
@@ -105,13 +112,16 @@ export function PairShell({ title, children }: React.PropsWithChildren<{ title?:
           {home && <Covers show={show} />}
           {home && <SignalHome />}
           {home && <SheetHome />}
-          <SheetReader path={path} paused={!!modal}>
-            <SignalReader path={path}>
-              <EditionPages path={path} show={show}>
-                {children}
-              </EditionPages>
-            </SignalReader>
-          </SheetReader>
+          {home && <Plot />}
+          <Reader path={editorPath}>
+            <SheetReader path={path} paused={!!modal}>
+              <SignalReader path={path}>
+                <EditionPages path={path} show={show}>
+                  {children}
+                </EditionPages>
+              </SignalReader>
+            </SheetReader>
+          </Reader>
         </main>
         <Taskbar home={home} show={show} />
         <Footer />

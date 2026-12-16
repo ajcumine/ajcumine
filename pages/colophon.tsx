@@ -14,14 +14,14 @@ export default function Colophon() {
           This is Andy Cumine&apos;s personal website. Professional writing, projects and personal
           interests share a home here.
         </p>
-        <h2>Five ways to read</h2>
+        <h2>Six ways to read</h2>
         <p>
           Side by side opens straight into my writing and projects. Windows 98 puts them on a
           desktop where you can open a document in WordPad. Bauhaus lays out my writing like a
           magazine, with a chapter index for each article. Cyberpunk puts the stories on a city
           street. The Swap Sheet has a wooden stamp on the bug-process article and PokElm. You can
-          keep a PNG or collect both marks in this tab. Choose Themes to switch while reading. The
-          other two designs are previews.
+          keep a PNG or collect both marks in this tab. Choose Themes to switch while reading.
+          Solarized opens a workspace where you can draw and read. Synthwave is a preview.
         </p>
         <p>
           Your browser remembers the theme you choose. A link to a particular theme opens it for
@@ -36,7 +36,7 @@ export default function Colophon() {
         <p>
           The site follows your system&apos;s reduced motion preference. You can also reduce motion
           in Reading options, in Display Properties on the desktop or with Reduce motion in Bauhaus.
-          In Cyberpunk or The Swap Sheet, open Themes and select Reduce motion.
+          In Cyberpunk, The Swap Sheet or Solarized, open Themes and select Reduce motion.
         </p>
         <h2>Walkthrough progress</h2>
         <p>

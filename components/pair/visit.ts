@@ -15,6 +15,7 @@ import {
   resolveWorld,
   simple,
   swap,
+  solar,
   windows,
   type Settings,
   type World,
@@ -104,7 +105,8 @@ function settle(position?: Position, fragment = '') {
     (position ||
       current.world === bauhaus ||
       current.world === cyberpunk ||
-      current.world === swap) &&
+      current.world === swap ||
+      current.world === solar) &&
     fragment &&
     document.getElementById(fragment);
   if (target) {
@@ -277,21 +279,25 @@ export function switchTo(world: World) {
   clean(true);
   const ok = write('site-theme', world);
   const name =
-    world === swap
-      ? 'The Swap Sheet'
-      : world === cyberpunk
-        ? 'Cyberpunk'
-        : world === bauhaus
-          ? 'Bauhaus'
-          : world === simple
-            ? 'Side by side'
-            : 'Windows 98';
+    world === solar
+      ? 'Solarized'
+      : world === swap
+        ? 'The Swap Sheet'
+        : world === cyberpunk
+          ? 'Cyberpunk'
+          : world === bauhaus
+            ? 'Bauhaus'
+            : world === simple
+              ? 'Side by side'
+              : 'Windows 98';
   apply({
     id: uid(),
     world,
     // An inline copy of Learning Elm is part of this PokElm visit. Keep
     // the same text available when changing worlds midway through it.
-    notes: current.notes || (current.world === swap && page() === '/projects/pokelm'),
+    notes:
+      current.notes ||
+      ((current.world === swap || current.world === solar) && page() === '/projects/pokelm'),
     saved: world,
     memory: !ok,
     override: false,
@@ -319,6 +325,7 @@ export function reopen(href: string) {
 }
 // Explorer folders share the homepage URL but have independent scroll panes.
 function positionKey(world: World) {
+  if (path === '/' && world === solar) return 'solar:home';
   if (path === '/' && world === swap) return 'sheet:home';
   if (path === '/' && world === cyberpunk) return 'signal:home';
   return path === '/' && world === windows ? 'explorer:' + current.folder : path;
@@ -347,7 +354,7 @@ function enter(entry?: Entry, first = false) {
   const returningHome =
     path === '/' &&
     previous === world &&
-    (((world === cyberpunk || world === swap) && from !== '/') ||
+    (((world === cyberpunk || world === swap || world === solar) && from !== '/') ||
       (world === bauhaus && writingRoute(from, path)) ||
       (world === windows && from !== '/'));
   const position =
@@ -476,6 +483,7 @@ export function start(router: NextRouter) {
     }, 100);
   };
   function leave() {
+    if (current.world === solar) window.dispatchEvent(new Event('pen:checkpoint'));
     interrupt();
     if (path === page() && !journey()?.busy()) {
       const entry = snapshot();
@@ -543,7 +551,8 @@ export function start(router: NextRouter) {
     }
     if (
       ((current.world === cyberpunk && link.closest('.reading-aside')) ||
-        (current.world === swap && panel)) &&
+        (current.world === swap && panel) ||
+        (current.world === solar && link.closest('.readingnav'))) &&
       !reduced()
     ) {
       const start = scrollY;
@@ -576,7 +585,10 @@ export function start(router: NextRouter) {
   // actual opener before the router snapshots the outgoing list.
   const focusLink = (event: MouseEvent) => {
     if (
-      (current.world !== simple && current.world !== cyberpunk && current.world !== swap) ||
+      (current.world !== simple &&
+        current.world !== cyberpunk &&
+        current.world !== swap &&
+        current.world !== solar) ||
       event.button ||
       event.ctrlKey ||
       event.metaKey ||
@@ -587,7 +599,7 @@ export function start(router: NextRouter) {
     if (event.target instanceof Element)
       event.target
         .closest<HTMLElement>(
-          '.sheet-only a, .sheet-reader .exp-content-link, .signal-only a, .signal-page .exp-content-link, .covers a, .shelves a, [data-collection] .exp-content-link',
+          '.solar-only a,.solar-document .exp-content-link, .sheet-only a, .sheet-reader .exp-content-link, .signal-only a, .signal-page .exp-content-link, .covers a, .shelves a, [data-collection] .exp-content-link',
         )
         ?.focus({ preventScroll: true });
   };
