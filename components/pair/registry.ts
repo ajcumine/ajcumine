@@ -7,10 +7,13 @@ export const choices = [
   ['solarized-dark', 'Solarized'],
   ['synthwave', 'Synthwave'],
 ] as const;
-export type World = (typeof choices)[0 | 1][0];
+export type World = (typeof choices)[0 | 1 | 2][0];
 export type Choice = (typeof choices)[number][0];
 export const simple = choices[0][0],
-  windows = choices[1][0];
+  windows = choices[1][0],
+  bauhaus = choices[2][0];
+export const connected: readonly World[] = [simple, windows, bauhaus];
+export const isConnected = (id: Choice): id is World => connected.some((world) => world === id);
 
 // Self-contained so exactly the same resolver can run before CSS and React.
 export function resolveWorld(value: string | null, available: readonly string[]) {
@@ -102,7 +105,9 @@ function bootstrap(
   root.style.setProperty('--pair-size', prefs.size + '%');
   root.style.setProperty('--w98-reading-font', '"' + prefs.font + '", Arial, sans-serif');
   root.style.setProperty('--w98-reading-size', prefs.points + 'pt');
-  Object.assign(window, { pairBoot: { theme, prefs, saved, override: query.has('world') } });
+  Object.assign(window, {
+    pairBoot: { theme, prefs, saved, entry: history.state?.pair, override: query.has('world') },
+  });
 }
 
 export const earlyScript = () =>
@@ -111,5 +116,5 @@ export const earlyScript = () =>
   ')(' +
   resolveWorld.toString() +
   ',' +
-  [[simple, windows], defaults, fonts, sizes].map((x) => JSON.stringify(x)).join(',') +
+  [connected, defaults, fonts, sizes].map((x) => JSON.stringify(x)).join(',') +
   ');';

@@ -1,6 +1,15 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-import { choices, defaults, simple, windows, type Choice, type World } from './registry';
+import {
+  bauhaus,
+  choices,
+  defaults,
+  isConnected,
+  simple,
+  windows,
+  type Choice,
+  type World,
+} from './registry';
 import { forgetFocus, preference, settings, share, switchTo, useVisit } from './visit';
 
 export function Mark({ slug }: { slug: Choice }) {
@@ -149,11 +158,11 @@ export function Chooser({
   const [loading, setLoading] = useState(false),
     [failed, setFailed] = useState<World>();
   const request = useRef(0);
-  const preview = selected !== simple && selected !== windows;
+  const preview = !isConnected(selected);
   useLayoutEffect(() => {
     const el = dialog.current!;
     el.showModal();
-    const release = !win && !reading ? placeHomePicker(el) : undefined;
+    const release = state.world === simple && !reading ? placeHomePicker(el) : undefined;
     const stop = () => {
       request.current++;
       release?.();
@@ -161,7 +170,7 @@ export function Chooser({
       forgetFocus();
     };
     return stop;
-  }, [win, reading]);
+  }, [win, reading, state.world]);
   useEffect(() => {
     const leave = () => close();
     window.addEventListener('popstate', leave);
@@ -178,11 +187,18 @@ export function Chooser({
     if (world !== state.world) {
       setLoading(true);
       const image = new Image();
-      image.src = world === windows ? '/pair/icons/start-16.png' : '/pair/pen.svg';
+      image.src =
+        world === bauhaus
+          ? '/pair/edition-mark.svg'
+          : world === windows
+            ? '/pair/icons/start-16.png'
+            : '/pair/pen.svg';
       let timeout = 0;
       try {
         const type = document.fonts
-          .load(world === windows ? '11px Win98UI' : '18px DM')
+          .load(
+            world === bauhaus ? '550 42px Edition' : world === windows ? '11px Win98UI' : '18px DM',
+          )
           .catch(() => []);
         await Promise.race([
           Promise.all([image.decode(), type]),
@@ -251,7 +267,13 @@ export function Chooser({
       <div>
         <div className={win ? 'w98-caption' : 'dialog-top'}>
           <h2 id="chooser-title" className="w98-caption-name">
-            {win ? 'Display Properties' : reading ? 'Reading options' : 'Themes'}
+            {win
+              ? 'Display Properties'
+              : reading
+                ? 'Reading options'
+                : state.world === bauhaus
+                  ? 'Theme index'
+                  : 'Themes'}
           </h2>
           <button aria-label="Close" onClick={cancel}>
             {win ? '×' : 'Close'}
@@ -322,10 +344,10 @@ export function Chooser({
                             setFailed(undefined);
                           }}
                         >
-                          {choices.map(([id, name], i) => (
+                          {choices.map(([id, name]) => (
                             <option key={id} value={id}>
                               {name}
-                              {i > 1 ? ' · Preview only' : ''}
+                              {!isConnected(id) ? ' · Preview only' : ''}
                             </option>
                           ))}
                         </select>
@@ -334,7 +356,7 @@ export function Chooser({
                     </>
                   ) : (
                     <div className="theme-list">
-                      {choices.map(([id, name], i) => (
+                      {choices.map(([id, name]) => (
                         <button
                           key={id}
                           aria-current={state.world === id ? 'true' : undefined}
@@ -343,13 +365,22 @@ export function Chooser({
                             setLoading(false);
                             setFailed(undefined);
                             select(id);
-                            if (id === simple || id === windows) void choose(id);
+                            if (isConnected(id)) void choose(id);
                           }}
                         >
+                          {state.world === bauhaus && (
+                            <span className="plate-number">
+                              {String(choices.findIndex((c) => c[0] === id) + 1).padStart(2, '0')} /
+                            </span>
+                          )}
                           <Mark slug={id} />
                           <span>{name}</span>
                           <small>
-                            {i > 1 ? 'Preview only' : id === state.world ? 'Current' : 'Use theme'}
+                            {!isConnected(id)
+                              ? 'Preview only'
+                              : id === state.world
+                                ? 'Current'
+                                : 'Use theme'}
                           </small>
                         </button>
                       ))}

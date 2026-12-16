@@ -7,11 +7,14 @@ import React from 'react';
 import { AppProps } from 'next/app';
 
 import { PairApp } from '../components/pair/PairApp';
+import { PairShell } from '../components/pair/PairShell';
 
 export default function MyApp({ Component, pageProps }: AppProps) {
   return (
     <PairApp content={pageProps.content}>
-      <Component {...pageProps} />
+      <PairShell>
+        <Component {...pageProps} />
+      </PairShell>
     </PairApp>
   );
 }

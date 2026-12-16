@@ -2,7 +2,7 @@ import React from 'react';
 
 import Link from 'next/link';
 
-import { projectEntries, writingEntries } from '../../data/site';
+import { projectEntries, walkthroughEntries, writingEntries } from '../../data/site';
 
 import { Mark } from './Chooser';
 import { choices } from './registry';
@@ -45,6 +45,43 @@ export function Mast({ home, show }: { home: boolean; show: Show }) {
     </header>
   );
 }
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+function Shelf({ writing = false }: { writing?: boolean }) {
+  const entries = writing ? writingEntries.slice(1) : [...projectEntries, ...walkthroughEntries];
+  const index = writing ? '/blog' : '/projects';
+  return (
+    <section className="shelf">
+      <div className="shelf-heading">
+        <h2>{writing ? 'More writing' : 'Projects & guides'}</h2>
+        <Link href={index} data-focus={'shelf-' + index}>
+          {writing ? 'All ' + writingEntries.length + ' posts' : 'All projects'}{' '}
+          <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+      <ul role="list">
+        {entries.map(({ href, title, kind, writtenDate }) => (
+          <li key={href}>
+            <Link href={href} data-focus={'shelf-' + href}>
+              <span>{title}</span>
+              {writtenDate ? (
+                <time dateTime={writtenDate}>{dateFormat.format(new Date(writtenDate))}</time>
+              ) : kind !== 'writing' ? (
+                <small>{kind === 'project' ? 'Project' : 'Walkthrough'}</small>
+              ) : null}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function Covers({ show }: { show: Show }) {
   const invitation = (
     <button
@@ -95,6 +132,10 @@ export function Covers({ show }: { show: Show }) {
             </div>
           </section>
         ))}
+      </div>
+      <div className="shelves">
+        <Shelf writing />
+        <Shelf />
       </div>
     </div>
   );

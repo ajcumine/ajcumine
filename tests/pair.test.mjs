@@ -9,10 +9,10 @@ const code = await readFile(new URL('../components/pair/registry.ts', import.met
 const compiled = ts.transpileModule(code, {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
 }).outputText;
-const { choices, earlyScript, resolveWorld } = await import(
+const { choices, connected, isConnected, earlyScript, resolveWorld } = await import(
   'data:text/javascript;base64,' + Buffer.from(compiled).toString('base64')
 );
-test('only the two connected worlds are selectable', () => {
+test('only the three connected worlds are selectable', () => {
   const names = choices.map(([slug]) => slug);
   assert.deepEqual(names, [
     'side-by-side',
@@ -23,15 +23,23 @@ test('only the two connected worlds are selectable', () => {
     'solarized-dark',
     'synthwave',
   ]);
+  assert.deepEqual(connected, names.slice(0, 3));
+  assert.deepEqual(names.filter(isConnected), connected);
   for (const slug of [null, 'windows98', 'windows-98', 'futurism', 'bad', ...names])
     assert.equal(
-      resolveWorld(slug, names.slice(0, 2)),
-      ['windows98', 'windows-98'].includes(slug) ? 'windows-98' : 'side-by-side',
+      resolveWorld(slug, connected),
+      slug === 'bauhaus'
+        ? 'bauhaus'
+        : ['windows98', 'windows-98'].includes(slug)
+          ? 'windows-98'
+          : 'side-by-side',
     );
 });
 test('pre-paint resolution honours links and storage denial without writing', () => {
   for (const [saved, search, expected] of [
     ['windows98', '', 'windows-98'],
+    ['bauhaus', '', 'bauhaus'],
+    ['windows-98', '?world=bauhaus', 'bauhaus'],
     ['windows-98', '?world=futurism', 'side-by-side'],
     ['solarized-dark', '', 'side-by-side'],
     [null, '?world=windows98', 'windows-98'],
@@ -55,4 +63,24 @@ test('pre-paint resolution honours links and storage denial without writing', ()
     });
     assert.equal(root.dataset.theme, expected);
   }
+});
+
+test('the initial theme and reading anchor survive a router replacement on reload', () => {
+  const pair = { world: 'bauhaus', position: { block: 'paragraph', offset: 47, y: 1100 } };
+  const history = { state: { pair } },
+    window = { addEventListener() {} };
+  const root = { dataset: {}, style: { setProperty() {} }, toggleAttribute() {} };
+  const storage = { getItem: () => null };
+  vm.runInNewContext(earlyScript(), {
+    window,
+    history,
+    document: { documentElement: root },
+    location: { search: '' },
+    URLSearchParams,
+    localStorage: storage,
+    sessionStorage: storage,
+  });
+  history.state = {};
+  assert.equal(root.dataset.theme, 'bauhaus');
+  assert.deepEqual(window.pairBoot.entry.position, pair.position);
 });

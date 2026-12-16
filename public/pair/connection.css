@@ -267,3 +267,166 @@ html[data-theme=side-by-side] .mast .brand:focus {text-decoration:underline}
 @media(min-width:64rem) and (max-height:870px){
  html[data-theme=side-by-side] .welcome {margin-block:1.9rem}
 }
+
+/* Side by side uses the two illustrated covers and their collection strips. */
+html[data-theme=side-by-side] .shelves {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:2rem clamp(2rem,4vw,4rem);
+  margin-top:2.25rem;
+  line-height:1.4;
+}
+html[data-theme=side-by-side] .shelf-heading,
+html[data-theme=side-by-side] .shelf li a {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.2rem 1rem;
+}
+html[data-theme=side-by-side] .shelf-heading {
+  border-bottom:2px solid var(--ink);
+  padding-bottom:.45rem;
+}
+html[data-theme=side-by-side] .shelf h2 {
+  font-size:clamp(1.35rem,2.1vw,1.8rem);
+  letter-spacing:-.04em;
+}
+html[data-theme=side-by-side] .shelf-heading a {
+  display:inline-flex;
+  align-items:center;
+  gap:.45em;
+  font-size:1rem;
+  font-weight:700;
+  min-height:2.8rem;
+}
+html[data-theme=side-by-side] .shelf ul {
+  list-style:none;
+  padding:0;
+}
+html[data-theme=side-by-side] .shelf li {
+  border-bottom:1px solid var(--rule);
+}
+html[data-theme=side-by-side] .shelf li a {
+  min-height:3.6rem;
+  padding:.72rem 0;
+  font-weight:700;
+  text-decoration:none;
+}
+html[data-theme=side-by-side] .shelf li :is(small,time) {
+  color:var(--ink);
+  font-size:1rem;
+  font-weight:500;
+}
+html[data-theme=side-by-side] .shelf li a span,
+html[data-theme=side-by-side] .exp-index[data-collection] .exp-link-title {
+  text-decoration:underline;
+  text-underline-offset:.2em;
+  text-decoration-thickness:.07em;
+}
+html[data-theme=side-by-side] .shelf li a:hover span,
+html[data-theme=side-by-side] .exp-index[data-collection] a:hover .exp-link-title {
+  text-decoration-thickness:.16em;
+}
+html[data-theme=side-by-side] .exp-index[data-collection] {
+  max-width:54rem;
+  margin:0 auto;
+}
+html[data-theme=side-by-side] .reader main:has(.exp-index[data-collection]) {
+  padding-block:0;
+}
+html[data-theme=side-by-side] .exp-index[data-collection] :is(.exp-eyebrow,.index-stop,.exp-index-description,.exp-link-number,.exp-link-meta,.exp-link-arrow) {
+  display:none;
+}
+html[data-theme=side-by-side] .exp-index[data-collection] h1.strip {
+  margin-block:1rem;
+  max-width:none;
+  overflow-wrap:anywhere;
+  font-size:clamp(2.25rem,4.6vw,4.1rem);
+  letter-spacing:-.025em;
+  font-weight:750;
+}
+html[data-theme=side-by-side]:is([data-large],[data-spacing]) .exp-index[data-collection] h1.strip {
+  display:block;
+  font-size:clamp(1.4rem,5.6vw,4.1rem);
+  padding:.4em;
+}
+html[data-theme=side-by-side] .strip .art { width:24%; }
+html[data-theme=side-by-side] .exp-index[data-collection] .exp-link-list {
+  margin:0;
+  border:0;
+}
+html[data-theme=side-by-side] .exp-index[data-collection] .exp-content-link {
+  align-items:start;
+  justify-content:space-between;
+  text-decoration:none;
+  padding:0 0 .9rem;
+  border:0;
+  border-bottom:1px solid var(--rule);
+  gap:.7rem;
+  min-height:44px;
+}
+html[data-theme=side-by-side] .exp-index[data-collection] .exp-link-copy {
+  display:block;
+}
+html[data-theme=side-by-side] .exp-index[data-collection] :is(.exp-link-title,.arr) {
+  display:flex;
+  align-items:center;
+  min-height:3.25rem;
+  padding-block:.55rem;
+  font:690 1.32rem/1.25 DM,system-ui,sans-serif;
+  letter-spacing:normal;
+  transform:none;
+}
+html[data-theme=side-by-side] .exp-index[data-collection] .exp-link-description {
+  color:var(--ink);
+  font:inherit;
+  display:block;
+  max-width:56ch;
+  text-wrap:pretty;
+  margin:0;
+}
+html[data-theme=side-by-side]:is([data-large],[data-spacing]) .shelves {grid-template-columns:1fr}
+html[data-theme=side-by-side][data-narrow] .exp-index[data-collection] {max-width:var(--measure)}
+@media(max-width:48rem){
+  html[data-theme=side-by-side] .shelves {grid-template-columns:minmax(0,1fr);margin-top:1.5rem}
+  html[data-theme=side-by-side] .shelf li a {font-size:1.08rem}
+}
+@media(max-width:43rem){
+  html[data-theme=side-by-side] .exp-index[data-collection] :is(.exp-link-title,.arr) {font-size:1.15rem}
+}
+@media(max-width:24rem){
+  html[data-theme=side-by-side] .exp-index[data-collection] .arr {display:none}
+  html[data-theme=side-by-side] .shelf li a {flex-direction:column;align-items:start}
+  html[data-theme=side-by-side] .shelf-heading {column-gap:.4rem}
+  html[data-theme=side-by-side] .shelf-heading h2 {font-size:1.22rem}
+  html[data-theme=side-by-side] .shelf-heading a {font-size:.95rem}
+}
+
+/* The collection keeps both folders above the full set of writing files. */
+html[data-theme=windows-98] #win98-root .w98-folder-pane[data-collection] .w98-folder-subheading {
+  display:block;
+  flex-basis:100%;
+  border-bottom:1px solid #808080;
+  padding-bottom:5px;
+  font:bold 12px Arial,sans-serif;
+}
+html[data-theme=windows-98] #win98-root .w98-folder-pane .w98-file-copy {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+@media(min-width:641px) {
+  html[data-theme=windows-98] #win98-root .w98-folder-pane[data-collection] .w98-folder-card {min-height:62px}
+  html[data-theme=windows-98] #win98-root .w98-folder-pane[data-collection] .w98-file-row {width:110px}
+  html[data-theme=windows-98] #win98-root .w98-folder-pane[data-collection] .w98-folder-hint {margin-top:4px}
+}
+@media(max-width:640px) {
+  html[data-theme=windows-98] #win98-root .w98-folder-pane[data-collection] {padding:12px}
+  html[data-theme=windows-98] #win98-root .w98-folder-pane[data-collection] .w98-folder-heading {margin-bottom:6px;padding-bottom:6px}
+  html[data-theme=windows-98] #win98-root .w98-folder-pane[data-collection] .w98-folder-description {margin-bottom:8px}
+  html[data-theme=windows-98] #win98-root .w98-folder-pane .w98-folder-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:8px 0 14px}
+  html[data-theme=windows-98] #win98-root .w98-folder-pane .w98-folder-card {flex-direction:column;align-items:center;text-align:center;gap:4px;padding:4px 0;min-height:62px}
+  html[data-theme=windows-98] #win98-root .w98-folder-card .w98-file-detail {display:none}
+  html[data-theme=windows-98] #win98-root .w98-folder-pane[data-collection] .w98-file-row {min-height:60px;padding:8px 6px;gap:10px}
+  html[data-theme=windows-98] #win98-root .w98-folder-pane[data-collection] .w98-folder-subheading {margin-bottom:5px}
+}

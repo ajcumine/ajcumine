@@ -9,15 +9,39 @@ interface ContentIndexProps {
   description: string;
   eyebrow: string;
   entries: SiteEntry[];
+  collection?: 'writing' | 'projects';
 }
 
-export const ContentIndex = ({ title, description, eyebrow, entries }: ContentIndexProps) => (
-  <section className="exp-index">
+export const ContentIndex = ({
+  title,
+  description,
+  eyebrow,
+  entries,
+  collection,
+}: ContentIndexProps) => (
+  <section className="exp-index" data-collection={collection}>
+    {collection && (
+      <Link className="side back" href="/">
+        ← Home
+      </Link>
+    )}
     <span className="exp-eyebrow" data-enter>
       {eyebrow}
     </span>
-    <h1 className="exp-index-title" data-enter>
+    <h1
+      className={collection ? 'exp-index-title strip ' + collection : 'exp-index-title'}
+      data-enter
+    >
       {title}
+      {collection && (
+        <>
+          <span className="index-stop">.</span>
+          <span
+            aria-hidden="true"
+            className={'side art ' + (collection === 'writing' ? 'pen' : 'robot')}
+          />
+        </>
+      )}
     </h1>
     <p className="exp-index-description" data-enter>
       {description}
@@ -38,6 +62,11 @@ export const ContentIndex = ({ title, description, eyebrow, entries }: ContentIn
             <strong className="exp-link-title">{entry.title}</strong>
             <span className="exp-link-description">{entry.description}</span>
           </span>
+          {collection && (
+            <span className="side arr" aria-hidden="true">
+              →
+            </span>
+          )}
           <span className="exp-link-arrow" aria-hidden="true">
             ↗
           </span>

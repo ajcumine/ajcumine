@@ -4,10 +4,11 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 
 import { getEntryForPath } from '../../data/site';
+import { EditionHeader, EditionPages } from '../edition/Edition';
 
 import { Chooser } from './Chooser';
-import { Explorer, Taskbar, WordPad } from './Desktop';
-import { simple, windows } from './registry';
+import { Explorer, Taskbar } from './Desktop';
+import { bauhaus, simple, windows } from './registry';
 import { Covers, Footer, Mast } from './Side';
 import { rememberFocus, switchTo, useVisit } from './visit';
 
@@ -24,12 +25,20 @@ export function PairShell({ title, children }: React.PropsWithChildren<{ title?:
   }, []);
   const home = path === '/';
   const entry = getEntryForPath(path),
-    name = title || entry?.title || 'Andy Cumine';
+    name =
+      title ||
+      entry?.title ||
+      (router.pathname === '/404' ? 'This page has wandered off.' : 'Andy Cumine');
   const description =
     entry?.description ||
     'Software, teams, and side quests. Writing, projects, and personal interests from Andy Cumine.';
   const { world, message, settings, id } = useVisit();
   const [modal, setModal] = useState('');
+  const [page, setPage] = useState(path);
+  if (page !== path) {
+    setPage(path);
+    setModal('');
+  }
   const close = useCallback(() => setModal(''), []);
   const show = (reading = false) => {
     rememberFocus();
@@ -48,7 +57,10 @@ export function PairShell({ title, children }: React.PropsWithChildren<{ title?:
         <meta property="og:description" content={description} />
         <meta property="og:type" content={path.startsWith('/blog/') ? 'article' : 'website'} />
         <meta name="twitter:card" content="summary" />
-        <meta name="theme-color" content={world === windows ? '#008080' : '#fffdf6'} />
+        <meta
+          name="theme-color"
+          content={world === bauhaus ? '#eee9dd' : world === windows ? '#008080' : '#fffdf6'}
+        />
         {router.pathname === '/404' && <meta name="robots" content="noindex" />}
       </Head>
       <div id="win98-root" className={home ? 'home' : 'reader'} data-monitor={settings.monitor}>
@@ -72,17 +84,14 @@ export function PairShell({ title, children }: React.PropsWithChildren<{ title?:
         <button className="skip win" onClick={() => show()}>
           Themes
         </button>
+        <EditionHeader path={path} show={show} />
         <Mast home={home} show={show} />
         <main id="main-content" tabIndex={-1} className="w98-desktop">
           <Explorer home={home} show={show} />
-          {home ? (
-            <Covers show={show} />
-          ) : (
-            <WordPad path={path} show={show}>
-              {title && <h1>{title}</h1>}
-              {children}
-            </WordPad>
-          )}
+          {home && <Covers show={show} />}
+          <EditionPages path={path} show={show}>
+            {children}
+          </EditionPages>
         </main>
         <Taskbar home={home} show={show} />
         <Footer />
